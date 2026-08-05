@@ -1,24 +1,22 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
+            input: [
+                //css
+                'resources/scss/icons.scss',
+                'resources/scss/style.scss',
+
+                'node_modules/swiper/swiper-bundle.min.css',
+                'node_modules/jarallax/dist/jarallax.min.css',
+
+                //js
+                'resources/js/swiper.js',
+                'resources/js/app.js'
             ],
+            refresh: true,
         }),
-        tailwindcss(),
     ],
-    server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
-    },
 });
