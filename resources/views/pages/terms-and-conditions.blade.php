@@ -1,0 +1,41 @@
+@extends('layouts.base')
+
+@section('title', 'Terms & Conditions')
+
+@section('content')
+    <!-- Navbar Start -->
+    @include('partials.nav-dark')
+    <!-- Navbar End -->
+
+    <section class="pt-32 pb-20 bg-gray-50">
+        <div class="container max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-sm text-primary uppercase font-semibold tracking-wider">Legal</span>
+                <h1 class="text-4xl md:text-5xl/tight font-semibold text-black mt-4">Terms & Conditions</h1>
+                <p class="text-muted mt-4">Last updated: {{ date('F d, Y') }}</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-8 md:p-12">
+                <h2 class="text-2xl font-semibold text-black mb-4">1. Acceptance of Terms</h2>
+                <p class="text-muted mb-6">By installing or using our browser extension, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use the extension.</p>
+
+                <h2 class="text-2xl font-semibold text-black mb-4">2. License</h2>
+                <p class="text-muted mb-6">We grant you a limited, non-exclusive, non-transferable license to use the extension for personal or business purposes according to your selected plan.</p>
+
+                <h2 class="text-2xl font-semibold text-black mb-4">3. Payments and Refunds</h2>
+                <p class="text-muted mb-6">Paid plans are billed according to the pricing displayed at checkout. We offer a 14-day money-back guarantee on all paid plans.</p>
+
+                <h2 class="text-2xl font-semibold text-black mb-4">4. Prohibited Use</h2>
+                <p class="text-muted mb-6">You may not reverse-engineer, distribute, or resell the extension. You may not use the extension for illegal activities.</p>
+
+                <h2 class="text-2xl font-semibold text-black mb-4">5. Limitation of Liability</h2>
+                <p class="text-muted mb-6">To the maximum extent permitted by law, we are not liable for indirect, incidental, or consequential damages arising from your use of the extension.</p>
+
+                <h2 class="text-2xl font-semibold text-black mb-4">6. Changes to These Terms</h2>
+                <p class="text-muted">We may update these Terms & Conditions from time to time. Continued use of the extension after changes constitutes acceptance of the new terms.</p>
+            </div>
+        </div>
+    </section>
+
+    @include('partials.footer')
+@endsection

@@ -1,8 +1,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evea - | Tailwind App Landing Page Template</title>
-<meta name="description" content="A Fully Responsive Tailwind CSS Template, personal, agency, application, business, clean, creative, it solutions, startup, career, blog, modern, creative, multipurpose, portfolio, saas, software, tailwind css, etc."/>
-<meta name="keywords" content="Onepage, creative, modern, Tailwind CSS, multipurpose, clean"/>
+<title>@hasSection('title')@yield('title') | @endif{{ config('app.name', 'SoftTools') }}</title>
+<meta name="description" content="Organize your AI chats with folders, search, and smart tags. A browser extension for ChatGPT, Gemini, Claude, and Grok."/>
+<meta name="keywords" content="AI chat organizer, ChatGPT folders, browser extension, AI productivity"/>
 <meta name="author" content="SoftTools"/>
 
 <!-- favicon -->

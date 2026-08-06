@@ -29,37 +29,34 @@
             </div>
 
             <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Company</h4>
-
-                <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">About</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Services</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Portfolio</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Blog</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Contact</a></p>
-                </div>
-            </div>
-
-            <div class="col-span-1">
                 <h4 class="font-semibold text-gray-100 uppercase">Product</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Services</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">About Us</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">News & Stories</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'features') }}">Features</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'pricing') }}">Pricing</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'reviews') }}">Reviews</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'download') }}">Download</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'faq') }}">FAQ</a></p>
+                </div>
+            </div>
+
+            <div class="col-span-1">
+                <h4 class="font-semibold text-gray-100 uppercase">Company</h4>
+
+                <div class="mt-6 grid space-y-3">
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'blog') }}">Blog</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'contact') }}">Contact</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Roadmap</a></p>
                 </div>
             </div>
 
             <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Important Links</h4>
+                <h4 class="font-semibold text-gray-100 uppercase">Legal</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Our Journeys</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Roadmap</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Pricing Plans</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Privacy Policy </a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Terms & Conditions</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'privacy-policy') }}">Privacy Policy</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'terms-and-conditions') }}">Terms & Conditions</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'pricing') }}">Pricing Policy</a></p>
                 </div>
             </div>
         </div>
@@ -70,9 +67,7 @@
         <div class="container">
             <div class="flex justify-between items-center">
                 <p class="text-base text-white">
-                    <script>
-                        document.write(new Date().getFullYear())
-                    </script>© SoftTools
+                    {{ date('Y') }} © SoftTools. All rights reserved.
                 </p>
 
                 <div>
