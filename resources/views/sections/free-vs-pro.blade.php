@@ -17,7 +17,7 @@
                     <tr class="border-b border-slate-200 bg-slate-50/80">
                         <th class="px-6 py-4 text-sm font-semibold text-muted w-[36%]">Feature</th>
                         <th class="px-6 py-4 text-sm font-semibold text-black">Free</th>
-                        <th class="px-6 py-4 text-sm font-semibold text-primary">Pro — $6.99/mo</th>
+                        <th class="px-6 py-4 text-sm font-semibold text-primary">Pro — $6.99/mo · $49/yr · $79 one-time</th>
                     </tr>
                 </thead>
                 <tbody class="text-sm">

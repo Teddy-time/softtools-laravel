@@ -9,7 +9,7 @@
     @include('sections.platforms')
     @include('sections.feature-grid')
     @include('sections.how-it-works')
-    @include('sections.pricing')
+    @include('sections.pricing-plans')
     @include('sections.cta-banner')
 
     @include('partials.footer')
