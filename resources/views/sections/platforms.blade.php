@@ -7,7 +7,7 @@
                 Works inside ChatGPT, Gemini, and Claude
             </h2>
             <p class="text-base text-muted mt-3">
-                No separate app to learn. AI Folders appears in the sidebar of the sites you already use.
+                No separate app to learn. AI Folders appears in the sidebar of each site you already use. Folders and chats stay on that platform — back them up to move the same site’s structure to another computer.
             </p>
         </div>
 

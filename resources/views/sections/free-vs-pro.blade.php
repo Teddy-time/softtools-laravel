@@ -33,8 +33,8 @@
                     </tr>
                     <tr class="border-b border-slate-100">
                         <td class="px-6 py-4 font-medium text-dark">Prompt management</td>
-                        <td class="px-6 py-4 text-muted">5 saved prompts (basic text)</td>
-                        <td class="px-6 py-4 text-muted">Unlimited prompts + dynamic variables</td>
+                        <td class="px-6 py-4 text-muted">5 saved prompts (harvest &amp; reuse)</td>
+                        <td class="px-6 py-4 text-muted">Unlimited prompts (harvest &amp; reuse)</td>
                     </tr>
                     <tr class="border-b border-slate-100 bg-slate-50/40">
                         <td class="px-6 py-4 font-medium text-dark">Search</td>
@@ -43,8 +43,8 @@
                     </tr>
                     <tr>
                         <td class="px-6 py-4 font-medium text-dark">Backup</td>
-                        <td class="px-6 py-4 text-muted">Export &amp; import</td>
-                        <td class="px-6 py-4 text-muted">Export &amp; import</td>
+                        <td class="px-6 py-4 text-muted">Export &amp; import (same platform, computer to computer)</td>
+                        <td class="px-6 py-4 text-muted">Export &amp; import (same platform, computer to computer)</td>
                     </tr>
                 </tbody>
             </table>

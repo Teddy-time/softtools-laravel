@@ -74,15 +74,15 @@
                 <ul class="mt-6 space-y-3 text-muted">
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
-                        <span>Save your best prompts and reuse them in one click</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
                         <span>Harvest prompts from existing chats into your library</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
-                        <span>Browse all prompts from a floating panel across chats</span>
+                        <span>Search chats for references to a prompt you’ve saved</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Browse all prompts from a floating panel across chats on that site</span>
                     </li>
                 </ul>
             </div>
@@ -102,11 +102,11 @@
                 <ul class="mt-6 space-y-3 text-muted">
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
-                        <span>Export a backup of folders, chats, and preferences</span>
+                        <span>Export a backup of folders, chats, and preferences for that AI site</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
-                        <span>Import to merge or replace on another computer</span>
+                        <span>Import on another computer to merge or replace — same platform, not between AIs</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>

@@ -1,40 +1,47 @@
 @extends('layouts.base')
 
-@section('title', 'Reviews')
+@section('title', 'Reviews — What users say about AI Folders')
 
 @section('content')
-    <!-- Navbar Start -->
     @include('partials.nav-dark')
-    <!-- Navbar End -->
 
-    <!-- Chrome Web Store Rating -->
-    <section class="pt-32 pb-10 bg-gray-50">
-        <div class="container text-center max-w-2xl mx-auto">
-            <span class="text-sm text-primary uppercase font-semibold tracking-wider">Verified Reviews</span>
-            <h1 class="text-4xl md:text-5xl/tight font-semibold text-black mt-4">Loved by thousands of users</h1>
-            <div class="flex items-center justify-center gap-4 mt-6">
-                <div class="flex text-yellow-400">
-                    <i data-lucide="star" class="h-6 w-6 fill-current"></i>
-                    <i data-lucide="star" class="h-6 w-6 fill-current"></i>
-                    <i data-lucide="star" class="h-6 w-6 fill-current"></i>
-                    <i data-lucide="star" class="h-6 w-6 fill-current"></i>
-                    <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+    <!-- Reviews Hero Start -->
+    <section class="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white">
+        <div
+            class="absolute inset-0 bg-no-repeat bg-cover bg-center opacity-50 pointer-events-none"
+            style="background-image: url('/images/home/hero-atmosphere.jpg');"
+            aria-hidden="true"
+        ></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-white/20 to-white pointer-events-none" aria-hidden="true"></div>
+
+        <div class="container relative">
+            <div class="max-w-2xl mx-auto text-center">
+                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">AI Folders</p>
+                <h1 class="md:text-5xl/tight text-4xl text-dark tracking-normal font-bold mb-4 mt-3">
+                    What users say
+                </h1>
+                <p class="text-base md:text-lg font-medium text-muted leading-7 mt-4">
+                    Built for people who live in AI chats — organize ChatGPT, Claude, and Gemini without leaving the sidebar.
+                </p>
+                <div class="flex items-center justify-center gap-3 mt-6">
+                    <div class="flex text-yellow-400" aria-hidden="true">
+                        <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+                        <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+                        <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+                        <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+                        <i data-lucide="star" class="h-6 w-6 fill-current"></i>
+                    </div>
+                    <p class="text-lg font-medium text-dark">4.8/5 average rating</p>
                 </div>
-                <p class="text-lg font-medium text-black">4.8/5 from 2,000+ Chrome Web Store reviews</p>
-            </div>
-            <div class="mt-8">
-                <a href="{{ config('extension.chrome_store_url', '#') }}"
-                   @if(config('extension.chrome_store_url', '#') !== '#') target="_blank" rel="noopener" @endif
-                   class="py-2 px-6 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium inline-flex items-center gap-2">
-                    <i data-lucide="download-cloud" class="h-4 w-4"></i>
-                    Add to Chrome
-                </a>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
+                    @include('partials.store-badges', ['size' => 'lg'])
+                </div>
             </div>
         </div>
     </section>
+    <!-- Reviews Hero End -->
 
     @include('sections.testimonials')
-    @include('sections.clients')
     @include('sections.cta-banner')
 
     @include('partials.footer')

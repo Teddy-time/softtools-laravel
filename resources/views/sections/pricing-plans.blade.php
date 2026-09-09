@@ -21,7 +21,7 @@
     $proFeatures = [
         'Everything in Free',
         'Unlimited folders & sub-folders',
-        'Unlimited prompts + variables',
+        'Unlimited prompts',
         'Priority access to future platforms',
     ];
 
@@ -64,7 +64,7 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>
-                            <span class="text-sm font-medium text-black">5 saved prompts</span>
+                            <span class="text-sm font-medium text-black">5 saved prompts (harvest &amp; reuse)</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>
@@ -72,7 +72,7 @@
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>
-                            <span class="text-sm font-medium text-black">Export &amp; import backup</span>
+                            <span class="text-sm font-medium text-black">Backup between computers (same AI)</span>
                         </li>
                     </ul>
                 </div>

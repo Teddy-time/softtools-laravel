@@ -36,7 +36,7 @@
                 </div>
                 <h3 class="text-xl font-semibold pt-5 text-black">Organize once, find everything</h3>
                 <p class="text-base text-muted mt-2">
-                    Drag conversations into folders, save prompts you reuse, and back up your structure when you switch machines.
+                    Drag conversations into folders, harvest prompts you reuse, and back up that site’s structure when you switch machines.
                 </p>
             </div>
         </div>

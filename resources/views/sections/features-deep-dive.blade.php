@@ -131,9 +131,9 @@
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div>
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">05 — Prompts</span>
-                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Capture prompts once, reuse them from any chat</h3>
+                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Harvest prompts, then find where you used them</h3>
                 <p class="text-muted mt-4">
-                    Pull prompts out of conversations you already ran, keep them with a chat, or open All Prompts for a cross-chat library you can reuse later.
+                    Pull prompts out of conversations you already ran, keep them with a chat, or open All Prompts for a library across chats on that site. Search through chats for references to a prompt when you need the original thread.
                 </p>
                 <ul class="mt-6 space-y-3 text-muted">
                     <li class="flex items-start gap-3">
@@ -146,7 +146,7 @@
                     </li>
                     <li class="flex items-start gap-3">
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
-                        <span>All Prompts floating panel spans every chat you’ve saved from</span>
+                        <span>Search chats for references to a saved prompt</span>
                     </li>
                 </ul>
             </div>
@@ -169,7 +169,7 @@
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">06 — Settings &amp; backup</span>
                 <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Theme preference plus a portable backup file</h3>
                 <p class="text-muted mt-4">
-                    Settings lives under the header More menu. Pick how the panel looks, then export or import a backup when you switch computers or want to merge accounts.
+                    Settings lives under the header More menu. Pick how the panel looks, then export or import a backup when you switch computers. Backups restore folders and chats for that AI platform — they do not move chats between ChatGPT, Gemini, and Claude.
                 </p>
                 <ul class="mt-6 space-y-3 text-muted">
                     <li class="flex items-start gap-3">
