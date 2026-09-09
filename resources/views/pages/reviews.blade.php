@@ -23,7 +23,9 @@
                 <p class="text-lg font-medium text-black">4.8/5 from 2,000+ Chrome Web Store reviews</p>
             </div>
             <div class="mt-8">
-                <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2 px-6 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium inline-flex items-center gap-2">
+                <a href="{{ config('extension.chrome_store_url', '#') }}"
+                   @if(config('extension.chrome_store_url', '#') !== '#') target="_blank" rel="noopener" @endif
+                   class="py-2 px-6 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium inline-flex items-center gap-2">
                     <i data-lucide="download-cloud" class="h-4 w-4"></i>
                     Add to Chrome
                 </a>

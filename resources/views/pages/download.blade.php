@@ -15,12 +15,7 @@
                 <p class="text-lg text-muted mt-5">Add the extension to your browser and start organizing your AI chats immediately. No signup required.</p>
 
                 <div class="flex flex-wrap items-center justify-center gap-4 mt-9">
-                    <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">
-                        <img src="/images/store.png" class="h-14" alt="chrome web store">
-                    </a>
-                    <a href="https://microsoftedge.microsoft.com/addons" target="_blank" rel="noopener">
-                        <img src="/images/google.png" class="h-14" alt="edge addons">
-                    </a>
+                    @include('partials.store-badges', ['size' => 'lg'])
                 </div>
 
                 <div class="mt-6">

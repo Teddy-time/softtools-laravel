@@ -16,12 +16,7 @@
                     Trusted by 4,000+ installs with happy users
                 </p>
                 <div class="flex flex-wrap items-center gap-3 mt-8">
-                    <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">
-                        <img src="/images/store.png" class="h-14" alt="Add to Chrome">
-                    </a>
-                    <a href="https://microsoftedge.microsoft.com/addons" target="_blank" rel="noopener">
-                        <img src="/images/google.png" class="h-14" alt="Add to Edge">
-                    </a>
+                    @include('partials.store-badges', ['size' => 'lg'])
                 </div>
             </div>
 

@@ -42,12 +42,7 @@
         </div>
 
         <div class="flex flex-wrap justify-center gap-3 mt-12">
-            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">
-                <img src="/images/store.png" class="h-12" alt="Add to Chrome">
-            </a>
-            <a href="https://microsoftedge.microsoft.com/addons" target="_blank" rel="noopener">
-                <img src="/images/google.png" class="h-12" alt="Add to Edge">
-            </a>
+            @include('partials.store-badges')
         </div>
         <p class="text-center text-sm text-muted mt-4">Free plan included. No account required to start.</p>
     </div>

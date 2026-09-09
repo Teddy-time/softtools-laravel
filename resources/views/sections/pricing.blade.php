@@ -46,7 +46,9 @@
                     </ul>
                 </div>
                 <div class="px-8 pb-10">
-                    <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium w-full">
+                    <a href="{{ config('extension.chrome_store_url', '#') }}"
+                       @if(config('extension.chrome_store_url', '#') !== '#') target="_blank" rel="noopener" @endif
+                       class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium w-full">
                         Add to Chrome — Free
                     </a>
                 </div>
