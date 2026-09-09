@@ -9,7 +9,7 @@
             <div class="lg:ms-5 ms-8">
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider text-default-950">Focused on achieving</span>
                 <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">Achievement Via Our Distinct Methodology</h2>
-                <a href="{{ route('pages', 'features') }}" class="inline-flex items-center justify-center gap-3 text-sm font-medium text-black mt-6">
+                <a href="{{ route('features') }}" class="inline-flex items-center justify-center gap-3 text-sm font-medium text-black mt-6">
                     Learn More <i data-lucide="move-right"></i>
                 </a>
                 <hr class="border-gray-200 my-6">

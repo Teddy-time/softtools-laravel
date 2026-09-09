@@ -13,7 +13,7 @@
             <div class="flex flex-wrap items-center justify-center mt-8 gap-3">
                 @include('partials.store-badges')
             </div>
-            <a href="{{ route('pages', 'pricing') }}" class="mt-6 text-sm font-medium text-white/80 hover:text-white underline underline-offset-4 transition-colors">
+            <a href="{{ route('features') }}#compare" class="mt-6 text-sm font-medium text-white/80 hover:text-white underline underline-offset-4 transition-colors">
                 Compare Free vs Pro
             </a>
         </div>

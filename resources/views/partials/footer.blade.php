@@ -18,11 +18,11 @@
                 <h4 class="font-semibold text-gray-100 uppercase">Product</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'features') }}">Features</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'pricing') }}">Pricing</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'reviews') }}">Reviews</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'download') }}">Download</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'faq') }}">FAQ</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('features') }}">Features</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pricing') }}">Pricing</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('reviews') }}">Reviews</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('download') }}">Download</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('faq') }}">FAQ</a></p>
                 </div>
             </div>
 
@@ -30,8 +30,8 @@
                 <h4 class="font-semibold text-gray-100 uppercase">Company</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'blog') }}">Blog</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'contact') }}">Contact</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('blog') }}">Blog</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('contact') }}">Contact</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Roadmap</a></p>
                 </div>
             </div>
@@ -40,9 +40,9 @@
                 <h4 class="font-semibold text-gray-100 uppercase">Legal</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'privacy-policy') }}">Privacy Policy</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'terms-and-conditions') }}">Terms & Conditions</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pages', 'pricing') }}">Pricing Policy</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('privacy-policy') }}">Privacy Policy</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('terms-and-conditions') }}">Terms & Conditions</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pricing') }}">Pricing Policy</a></p>
                 </div>
             </div>
         </div>

@@ -19,7 +19,7 @@
                 </div>
 
                 <div class="mt-6">
-                    <a href="{{ route('pages', 'pricing') }}" class="text-sm font-medium text-primary hover:underline">Or view paid plans →</a>
+                    <a href="{{ route('pricing') }}" class="text-sm font-medium text-primary hover:underline">Or view paid plans →</a>
                 </div>
             </div>
         </div>

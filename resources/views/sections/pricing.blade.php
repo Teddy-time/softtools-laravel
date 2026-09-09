@@ -86,7 +86,7 @@
                     </ul>
                 </div>
                 <div class="px-8 pb-10">
-                    <a href="{{ route('pages', 'pricing') }}" class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">
+                    <a href="{{ route('pricing') }}" class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">
                         See full pricing
                     </a>
                 </div>

@@ -3,14 +3,12 @@
 @section('title', 'Features')
 
 @section('content')
-    <!-- Navbar Start -->
     @include('partials.nav-dark')
-    <!-- Navbar End -->
 
-    @include('sections.feature-grid')
-    @include('sections.feature-detail')
+    @include('sections.features-hero')
+    @include('sections.features-deep-dive')
+    @include('sections.free-vs-pro')
     @include('sections.cta-banner')
-    @include('sections.pricing')
 
     @include('partials.footer')
 @endsection

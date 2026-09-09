@@ -22,7 +22,7 @@
         <div class="container text-center max-w-xl mx-auto">
             <h2 class="text-3xl font-semibold text-black">Still have questions?</h2>
             <p class="text-muted mt-4 mb-8">Our team is here to help you get started.</p>
-            <a href="{{ route('pages', 'contact') }}" class="py-2 px-6 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium inline-flex items-center gap-2">
+            <a href="{{ route('contact') }}" class="py-2 px-6 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium inline-flex items-center gap-2">
                 Contact Support <i data-lucide="arrow-right" class="h-4 w-4"></i>
             </a>
         </div>
