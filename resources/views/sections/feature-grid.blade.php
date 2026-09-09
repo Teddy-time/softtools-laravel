@@ -12,7 +12,7 @@
         </div>
 
         {{-- Folders --}}
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-16">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-16">
             <div>
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">01 — Folders</span>
                 <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Hundreds of chats, zero structure?</h3>
@@ -32,14 +32,14 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/sidebar-panel.png" alt="AI Folders nested folders in the sidebar" class="w-full h-auto object-contain bg-slate-50">
+                <img src="/images/product/sidebar-panel.png" alt="AI Folders nested folders in the sidebar" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
         </div>
 
         {{-- Floating + organize --}}
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/floating-panel.png" alt="AI Folders floating panel" class="w-full h-auto object-contain bg-slate-50">
+                <img src="/images/product/floating-panel.png" alt="AI Folders floating panel" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
             <div class="order-1 lg:order-2">
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">02 — Workspace</span>
@@ -63,11 +63,11 @@
 
         {{-- Organize modal as supporting visual under workspace --}}
         <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
-            <img src="/images/product/organize-modal.png" alt="Organize folders and chats with drag and drop" class="w-full h-auto object-contain bg-slate-50">
+            <img src="/images/product/organize-modal.png" alt="Organize folders and chats with drag and drop" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
         </div>
 
         {{-- Prompts --}}
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div>
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">03 — Prompts</span>
                 <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Stop rewriting the same prompt</h3>
@@ -87,14 +87,14 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/extension-manager.png" alt="AI Folders extension manager and prompts" class="w-full h-auto object-contain bg-slate-50">
+                <img src="/images/product/extension-manager.png" alt="AI Folders extension manager and prompts" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
         </div>
 
         {{-- Backup --}}
-        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/backup-restore.png" alt="Backup and restore AI Folders data" class="w-full h-auto object-contain bg-slate-50">
+                <img src="/images/product/backup-restore.png" alt="Backup and restore AI Folders data" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
             <div class="order-1 lg:order-2">
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">04 — Backup</span>

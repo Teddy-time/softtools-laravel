@@ -1,5 +1,5 @@
 <!-- Hero Start -->
-<section class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white" id="home">
+<section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white" id="home">
     <div class="absolute inset-0 bg-[url(/images/home/bg-1.png)] bg-no-repeat bg-cover opacity-40 pointer-events-none"></div>
 
     <div class="container relative">
