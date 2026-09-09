@@ -3,28 +3,14 @@
     <div class="container">
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 pb-16 pt-16">
             <div class="col-span-full lg:col-span-2">
-                <div class="max-w-2xl mx-auto">
-                    <div class="flex items-center">
-                        <img src="/images/logo.png" alt="" class="h-10 me-5">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3">
+                        <img src="/images/logo.png" alt="AI Folders" class="h-10">
+                        <span class="text-xl font-bold text-white tracking-tight">AI Folders</span>
                     </div>
-                    <p class="text-gray-300 max-w-xs mt-6">This may include the company's address, phone number, email address, and links to social media profiles.</p>
-                </div>
-
-                <div class="mt-6 grid space-y-3">
-                    <a class="inline-flex items-center gap-x-4 text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail">
-                            <rect width="20" height="16" x="2" y="4" rx="2" />
-                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg>
-                        hello@example.com
-                    </a>
-
-                    <a class="inline-flex items-center gap-x-4 text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone">
-                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                        </svg>
-                        (888) 253 145 148
-                    </a>
+                    <p class="text-gray-300 max-w-xs mt-6">
+                        Organize ChatGPT, Gemini, and Claude conversations into folders — without leaving the sites you already use.
+                    </p>
                 </div>
             </div>
 

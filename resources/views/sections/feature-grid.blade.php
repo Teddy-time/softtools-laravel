@@ -1,93 +1,120 @@
-<!-- Services / Feature Grid Start -->
-<section id="services" class="py-20">
+<!-- Features Start -->
+<section id="features" class="py-20">
     <div class="container">
         <div class="max-w-2xl mx-auto text-center">
-            <span class="text-sm text-primary uppercase font-semibold tracking-wider text-default-950">Services</span>
-            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">Build a customer - centric marketing strategy</h2>
-            <p class="text-base font-medium mt-4 text-muted">Ligula risus auctor tempus magna feugit lacinia.</p>
+            <span class="text-sm text-primary uppercase font-semibold tracking-wider">Features</span>
+            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
+                The filing system your AI chats are missing
+            </h2>
+            <p class="text-base font-medium mt-4 text-muted">
+                Drag chats into folders, float the panel when you need space, save prompts, and back up your structure.
+            </p>
         </div>
 
-        <div class="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-x-3 gap-y-6 md:gap-y-12 lg:gap-y-24 md:pt-20 pt-12">
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="menu" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Market Research</h1>
-                <p class="text-base text-gray-600 mt-2">Gain a comprehensive understanding of your industry landscape.</p>
+        {{-- Folders --}}
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-16">
+            <div>
+                <span class="text-sm font-semibold text-primary uppercase tracking-wider">01 — Folders</span>
+                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Hundreds of chats, zero structure?</h3>
+                <ul class="mt-6 space-y-3 text-muted">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Create folders and nested subfolders with color dots for quick scanning</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Drag and drop chats where they belong — without leaving the site</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Search folders and chats by title in seconds</span>
+                    </li>
+                </ul>
             </div>
-
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="lightbulb" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">User Experience</h1>
-                <p class="text-base text-gray-600 mt-2">Evaluate the viability and potential of new products or services.</p>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                <img src="/images/product/sidebar-panel.png" alt="AI Folders nested folders in the sidebar" class="w-full h-auto object-contain bg-slate-50">
             </div>
+        </div>
 
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="bar-chart-big" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Digital Marketing</h1>
-                <p class="text-base text-gray-600 mt-2">Benchmark your performance against competitors, identify strengths.</p>
+        {{-- Floating + organize --}}
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+            <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                <img src="/images/product/floating-panel.png" alt="AI Folders floating panel" class="w-full h-auto object-contain bg-slate-50">
             </div>
-
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="codepen" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">SEO Services</h1>
-                <p class="text-base text-gray-600 mt-2">Anticipate market shifts and emerging trends to stay ahead of the curve.</p>
+            <div class="order-1 lg:order-2">
+                <span class="text-sm font-semibold text-primary uppercase tracking-wider">02 — Workspace</span>
+                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Sidebar too narrow? Float it.</h3>
+                <ul class="mt-6 space-y-3 text-muted">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Open a movable floating panel with the same folder tree</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Use the organize modal to reassign chats across folders with drag and drop</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Pin the extension manager for a wider view of unassigned chats</span>
+                    </li>
+                </ul>
             </div>
+        </div>
 
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="shield" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Market Research</h1>
-                <p class="text-base text-gray-600 mt-2">Our market research services are designed to provide maximum value.</p>
+        {{-- Organize modal as supporting visual under workspace --}}
+        <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
+            <img src="/images/product/organize-modal.png" alt="Organize folders and chats with drag and drop" class="w-full h-auto object-contain bg-slate-50">
+        </div>
+
+        {{-- Prompts --}}
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+            <div>
+                <span class="text-sm font-semibold text-primary uppercase tracking-wider">03 — Prompts</span>
+                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Stop rewriting the same prompt</h3>
+                <ul class="mt-6 space-y-3 text-muted">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Save your best prompts and reuse them in one click</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Harvest prompts from existing chats into your library</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Browse all prompts from a floating panel across chats</span>
+                    </li>
+                </ul>
             </div>
-
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="rocket" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Software Development</h1>
-                <p class="text-base text-gray-600 mt-2">We go beyond data collection to provide actionable insights.</p>
+            <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                <img src="/images/product/extension-manager.png" alt="AI Folders extension manager and prompts" class="w-full h-auto object-contain bg-slate-50">
             </div>
+        </div>
 
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="layers-2" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Affiliate Marketing</h1>
-                <p class="text-base text-gray-600 mt-2">We understand that every business is unique. That's why we offer.</p>
+        {{-- Backup --}}
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mt-20">
+            <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+                <img src="/images/product/backup-restore.png" alt="Backup and restore AI Folders data" class="w-full h-auto object-contain bg-slate-50">
             </div>
-
-            <div class="text-center">
-                <div class="flex items-center justify-center">
-                    <div class="items-center justify-center flex bg-primary/10 rounded-[49%_80%_40%_90%_/_50%_30%_70%_80%] h-20 w-20 border">
-                        <i data-lucide="webcam" class="h-10 w-10 text-primary"></i>
-                    </div>
-                </div>
-                <h1 class="text-xl font-semibold pt-4">Website Development</h1>
-                <p class="text-base text-gray-600 mt-2">In today's competitive market, timing is everything. Our efficient.</p>
+            <div class="order-1 lg:order-2">
+                <span class="text-sm font-semibold text-primary uppercase tracking-wider">04 — Backup</span>
+                <h3 class="text-2xl md:text-3xl font-semibold text-black mt-3">Move machines without losing your structure</h3>
+                <ul class="mt-6 space-y-3 text-muted">
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Export a backup of folders, chats, and preferences</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Import to merge or replace on another computer</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Light and dark themes that follow the host site when you want</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
-<!-- Services / Feature Grid End -->
+<!-- Features End -->

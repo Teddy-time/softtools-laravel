@@ -1,108 +1,95 @@
-<!-- Pricing Start -->
+<!-- Pricing Teaser Start -->
 <section id="pricing" class="py-20">
     <div class="container">
         <div class="max-w-2xl mx-auto text-center">
-            <div>
-                <span class="text-sm text-primary uppercase font-semibold tracking-wider text-default-950">Pricing</span>
-            </div>
-            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">Get the power of the professional services with the simple price</h2>
+            <span class="text-sm text-primary uppercase font-semibold tracking-wider">Pricing</span>
+            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
+                Start free. Upgrade when you outgrow three folders.
+            </h2>
+            <p class="text-base font-medium mt-4 text-muted">
+                Breadth on Free. Depth on Pro. Full comparison on the pricing page.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 mt-8">
-            <div class="flex justify-center">
-                <div id="toggle-count" class="p-1 inline-block border border-gray-200 rounded-lg">
-                    <span class="relative inline-block">
-                        <input id="toggle-count-monthly" name="toggle-count" type="radio" class="absolute top-0 end-0 size-full border-transparent bg-transparent bg-none text-white rounded-lg cursor-pointer focus:border-0 focus:ring-transparent focus:ring-offset-transparent" checked>
-                        <label for="toggle-count-monthly" class="inline-block py-2 px-5 rounded-s-md uppercase text-sm font-semibold">Monthly</label>
-                    </span>
-                    <span class="relative inline-block">
-                        <input id="toggle-count-annual" name="toggle-count" type="radio" class="absolute top-0 end-0 size-full border-transparent bg-transparent bg-none text-white rounded-lg cursor-pointer focus:border-0 focus:ring-transparent focus:ring-offset-transparent">
-                        <label for="toggle-count-annual" class="inline-block py-2 px-5 rounded-e-md uppercase text-sm font-semibold">Annual</label>
-                    </span>
+        <div class="grid md:grid-cols-2 gap-8 mt-14 max-w-4xl mx-auto">
+            {{-- Free --}}
+            <div class="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-lg overflow-hidden">
+                <div class="px-8 pt-10 pb-6">
+                    <h3 class="text-2xl font-semibold text-black">Free</h3>
+                    <p class="text-muted text-sm mt-1">Prove the workflow on every platform</p>
+                    <div class="mt-6 flex items-baseline gap-1">
+                        <span class="text-5xl font-bold text-black">$0</span>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 flex-1">
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">ChatGPT, Claude &amp; Gemini</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Up to 3 folders, 1 sub-folder</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">5 saved prompts</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Title search</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Export &amp; import backup</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="px-8 pb-10">
+                    <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium w-full">
+                        Add to Chrome — Free
+                    </a>
                 </div>
             </div>
 
-            <p class="text-muted text-base mx-auto mt-5">Save up to 15% with Annual Plan.</p>
-
-            <div id="StarterContent">
-                <div class="mt-14" id="start-month" role="tabpanel" aria-labelledby="start-month-tab">
-                    <div class="grid lg:grid-cols-3 grid-cols-1 gap-10">
-                        <div class="flex flex-col shadow-2xl rounded-xl bg-white overflow-hidden">
-                            <div class="text-center pt-10">
-                                <img src="/images/vector/vector-1.png" class="h-28 w-28 mx-auto" alt="email">
-                                <h5 class="text-2xl font-semibold text-black">Standard</h5>
-                                <h2 class="text-5xl mt-5 mb-1 items-center align-middle">
-                                    <sup class="text-3xl align-middle">$</sup>
-                                    <span data-hs-toggle-count='{"target": "#toggle-count", "min": 49, "max": 199}'>49</span>
-                                </h2>
-                                <span class="text-base font-medium text-muted">per month</span>
-                            </div>
-                            <div class="px-5 py-5 mx-auto">
-                                <ul class="text-center">
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">1 Gb Storage</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">3 Domain Names</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">5 FTP Users</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="x" class="text-muted text-lg align-middle me-2"></i><h5 class="font-medium text-muted">Free Support</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="x" class="text-muted text-lg align-middle me-2"></i><h5 class="font-medium text-muted">Free SSL Certificate</h5></li>
-                                </ul>
-                            </div>
-                            <div class="flex justify-center px-10 pb-10">
-                                <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">Get Standard</a>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col shadow-2xl rounded-xl bg-white overflow-hidden relative">
-                            <div class="absolute top-0 right-0 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-bl-lg">Most Popular</div>
-                            <div class="text-center pt-10">
-                                <img src="/images/vector/vector-2.png" class="h-28 w-28 mx-auto" alt="vector-2">
-                                <h5 class="text-2xl font-semibold text-black">Premium</h5>
-                                <h2 class="text-5xl mt-5 mb-1 items-center align-middle">
-                                    <sup class="text-3xl align-middle">$</sup>
-                                    <span data-hs-toggle-count='{"target": "#toggle-count", "min": 78, "max": 299}'>78</span>
-                                </h2>
-                                <span class="text-base font-medium text-muted">per month</span>
-                            </div>
-                            <div class="px-5 py-5 mx-auto">
-                                <ul class="text-center text-black">
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">1 Gb Storage</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">3 Domain Names</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">5 FTP Users</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">Free Support</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="x" class="text-muted text-lg align-middle me-2"></i><h5 class="font-medium text-muted">Free SSL Certificate</h5></li>
-                                </ul>
-                            </div>
-                            <div class="flex justify-center px-10 pb-10">
-                                <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">Get Premium</a>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col shadow-2xl rounded-xl bg-white overflow-hidden">
-                            <div class="text-center pt-10">
-                                <img src="/images/vector/vector-3.png" class="h-28 w-28 mx-auto" alt="vector-3">
-                                <h5 class="text-2xl font-semibold text-black">Enterprise</h5>
-                                <h2 class="text-5xl mt-5 mb-1 items-center align-middle">
-                                    <sup class="text-3xl align-middle">$</sup>
-                                    <span data-hs-toggle-count='{"target": "#toggle-count", "min": 99, "max": 399}'>99</span>
-                                </h2>
-                                <span class="text-base font-medium text-muted">per month</span>
-                            </div>
-                            <div class="px-5 py-5 mx-auto">
-                                <ul class="text-center text-black">
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">1 Gb Storage</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">3 Domain Names</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">5 FTP Users</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">Free Support</h5></li>
-                                    <li class="flex items-center justify-start py-2"><i data-lucide="check" class="text-primary text-lg align-middle me-2"></i><h5 class="font-medium">Free SSL Certificate</h5></li>
-                                </ul>
-                            </div>
-                            <div class="flex justify-center px-10 pb-10">
-                                <a href="https://chromewebstore.google.com" target="_blank" rel="noopener" class="py-2 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">Get Enterprise</a>
-                            </div>
-                        </div>
+            {{-- Pro --}}
+            <div class="flex flex-col rounded-2xl border-2 border-primary bg-white shadow-xl overflow-hidden relative">
+                <div class="absolute top-0 right-0 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-bl-lg">Most popular</div>
+                <div class="px-8 pt-10 pb-6">
+                    <h3 class="text-2xl font-semibold text-black">Pro</h3>
+                    <p class="text-muted text-sm mt-1">Unlimited structure for daily power users</p>
+                    <div class="mt-6 flex items-baseline gap-1">
+                        <span class="text-5xl font-bold text-black">$6.99</span>
+                        <span class="text-base font-medium text-muted">/ month</span>
                     </div>
+                </div>
+                <div class="px-8 pb-8 flex-1">
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Everything in Free</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Unlimited folders &amp; sub-folders</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Unlimited prompts + dynamic variables</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-dark">Priority access to future platforms</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="px-8 pb-10">
+                    <a href="{{ route('pages', 'pricing') }}" class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium w-full">
+                        See full pricing
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </section>
-<!-- Pricing End-->
+<!-- Pricing Teaser End -->

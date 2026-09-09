@@ -4,8 +4,9 @@
         
         <div class="flex lg:flex-nowrap flex-wrap items-center">
 
-            <a href="{{ route('home') }}" class="flex items-center">
-                <img src="/images/logo.png" class="h-9 flex" alt="SoftTools">
+            <a href="{{ route('home') }}" class="flex items-center gap-2">
+                <img src="/images/logo.png" class="h-9 flex" alt="AI Folders">
+                <span class="text-lg font-bold text-dark tracking-tight hidden sm:inline">AI Folders</span>
             </a>
 
             <div class="lg:hidden flex items-center ms-auto px-2.5">

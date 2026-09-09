@@ -1,8 +1,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@hasSection('title')@yield('title') | @endif{{ config('app.name', 'SoftTools') }}</title>
-<meta name="description" content="Organize your AI chats with folders, search, and smart tags. A browser extension for ChatGPT, Gemini, Claude, and Grok."/>
-<meta name="keywords" content="AI chat organizer, ChatGPT folders, browser extension, AI productivity"/>
+<title>@hasSection('title')@yield('title') | @endif{{ 'AI Folders' }}</title>
+<meta name="description" content="AI Folders is a browser extension that organizes ChatGPT, Gemini, and Claude chats into folders — with prompts, search, and backup. Free to install."/>
+<meta name="keywords" content="AI Folders, ChatGPT folders, Gemini folders, Claude folders, AI chat organizer, browser extension"/>
 <meta name="author" content="SoftTools"/>
 
 <!-- favicon -->

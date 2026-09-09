@@ -1,50 +1,37 @@
 <!-- Hero Start -->
-<section class="relative pt-32 pb-32 overflow-x-hidden from-slate-500/10 bg-[url(/public/images/home/bg-1.png)] bg-no-repeat bg-cover" id="home">
-    <div class="container">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 items-center">
-            <div class="text-sm py-20 px-10">
-                <span class="inline-flex py-2 text-lg text-black font-medium items-center justify-center rounded-full">
-                    <i data-lucide="minus"></i> The Best Online Furniture Store
-                </span>
-                <h1 class="md:text-6xl/tight text-4xl text-dark tracking-normal leading-normal font-bold mb-4 mt-6">
-                    The Best Selection of <span class="text-primary"> Furniture Online </span>
+<section class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white" id="home">
+    <div class="absolute inset-0 bg-[url(/images/home/bg-1.png)] bg-no-repeat bg-cover opacity-40 pointer-events-none"></div>
+
+    <div class="container relative">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+            <div class="max-w-xl">
+                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">AI Folders</p>
+                <h1 class="md:text-5xl/tight text-4xl text-dark tracking-normal font-bold mb-4 mt-3">
+                    The folders ChatGPT, Gemini, and Claude forgot to build
                 </h1>
-                <p class="text-base font-medium text-muted leading-7 mt-5 capitalize">
-                    Online furniture apps simplify home shopping with convenience, variety, and affordability. Browse easily, compare prices.
+                <p class="text-base md:text-lg font-medium text-muted leading-7 mt-4">
+                    Stop scrolling through hundreds of chats. Organize conversations into folders inside the AI sites you already use — free to install.
                 </p>
-                <div class="flex flex-wrap items-center justify-center gap-3 lg:justify-normal mt-9">
+                <p class="text-sm font-medium text-dark/70 mt-4">
+                    Trusted by 4,000+ installs with happy users
+                </p>
+                <div class="flex flex-wrap items-center gap-3 mt-8">
                     <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">
-                        <img src="/images/store.png" class="h-14" alt="chrome web store">
+                        <img src="/images/store.png" class="h-14" alt="Add to Chrome">
                     </a>
                     <a href="https://microsoftedge.microsoft.com/addons" target="_blank" rel="noopener">
-                        <img src="/images/google.png" class="h-14" alt="edge addons">
+                        <img src="/images/google.png" class="h-14" alt="Add to Edge">
                     </a>
                 </div>
             </div>
 
-            <div class="mt-4 pt-2 sm:mt-0 sm:pt-0 relative">
-                <img src="/images/furniture.png" alt="" class="h-[600px] max-w-full mx-auto">
-
-                <div class="absolute bottom-3/4 -end-14 2xl:end-8 hidden xl:block">
-                    <div class="flex items-center gap-2 p-2 pe-6 rounded-full bg-white shadow-2xl">
-                        <div class="rounded-full bg-primary h-9 w-9 items-center justify-center flex">
-                            <i data-lucide="codesandbox" class="h-6 w-6 text-white"></i>
-                        </div>
-                        <div class="">
-                            <h6 class="text-base font-medium text-default-900">Express Delivery Service</h6>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="absolute bottom-28 start-6 hidden xl:block">
-                    <div class="flex items-center gap-2 p-2 pe-6 rounded-full bg-white shadow-2xl">
-                        <div class="rounded-full bg-primary h-9 w-9 items-center justify-center flex">
-                            <i data-lucide="headset" class="h-6 w-6 text-white"></i>
-                        </div>
-                        <div class="">
-                            <h6 class="text-base font-medium text-default-900">24x7 Customer Support</h6>
-                        </div>
-                    </div>
+            <div class="relative">
+                <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80 bg-white">
+                    <img
+                        src="/images/product/sidebar-panel.png"
+                        alt="AI Folders sidebar panel organizing chats into colored folders"
+                        class="w-full h-auto max-h-[560px] object-contain object-top bg-slate-50"
+                    >
                 </div>
             </div>
         </div>

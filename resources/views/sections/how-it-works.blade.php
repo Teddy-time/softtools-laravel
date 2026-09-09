@@ -1,51 +1,55 @@
 <!-- How It Works Start -->
-<section id="about" class="py-20">
+<section id="how-it-works" class="py-20 bg-slate-50/80">
     <div class="container">
-        <div class="grid lg:grid-cols-2 items-center gap-6">
-            <div class="lg:ms-5 ms-8">
-                <div>
-                    <span class="text-sm text-primary uppercase font-semibold tracking-wider text-default-950">Get Started</span>
+        <div class="max-w-2xl mx-auto text-center">
+            <span class="text-sm text-primary uppercase font-semibold tracking-wider">How it works</span>
+            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
+                From install to organized in about a minute
+            </h2>
+            <p class="text-base font-medium mt-4 text-muted">
+                There is no separate app to learn. AI Folders loads inside the AI chat you already use.
+            </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 grid-cols-1 gap-10 mt-14 max-w-5xl mx-auto">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center justify-center bg-primary/10 rounded-full h-16 w-16 border border-primary/20">
+                    <span class="text-xl font-bold text-primary">1</span>
                 </div>
-                <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">Get Started In Minutes: Download The App, Create Your Profile</h2>
-                <p class="text-base font-normal text-muted mt-6">Digital payment has revolutionized the way we make financial transactions today. With our platform you can enjoy the convenience of making secure & hassle-free payments online.</p>
-
-                <div class="grid lg:grid-cols-3 grid-cols-1 gap-8 mt-9">
-                    <div class="">
-                        <div class="flex items-center justify-start">
-                            <div class="items-center justify-center flex bg-green-50 rounded-full h-20 w-20 border border-dashed border-green-50">
-                                <i data-lucide="smartphone" class="h-8 w-8 text-black"></i>
-                            </div>
-                        </div>
-                        <h1 class="text-xl font-semibold pt-6">1. Download</h1>
-                        <p class="text-base text-gray-600 font-normal mt-2">Join the millions already benefitting from.</p>
-                    </div>
-
-                    <div class="">
-                        <div class="flex items-center justify-start">
-                            <div class="items-center justify-center flex bg-red-50 rounded-full h-20 w-20 border border-dashed border-red-50">
-                                <i data-lucide="file-text" class="h-8 w-8 text-black"></i>
-                            </div>
-                        </div>
-                        <h1 class="text-xl font-semibold pt-6">2. Set Profile</h1>
-                        <p class="text-base text-gray-600 font-normal mt-2">Join the millions already benefitting from.</p>
-                    </div>
-
-                    <div class="">
-                        <div class="flex items-center justify-start">
-                            <div class="items-center justify-center flex bg-primary/10 rounded-full h-20 w-20 border border-dashed border-primary/10">
-                                <i data-lucide="rocket" class="h-8 w-8 text-black"></i>
-                            </div>
-                        </div>
-                        <h1 class="text-xl font-semibold pt-6">3. Start</h1>
-                        <p class="text-base text-gray-600 font-normal mt-2">Join the millions already benefitting from.</p>
-                    </div>
-                </div>
+                <h3 class="text-xl font-semibold pt-5 text-black">Add it to Chrome or Edge</h3>
+                <p class="text-base text-muted mt-2">
+                    One click from the Chrome Web Store or Edge Add-ons. Works on Chrome, Edge, Brave, and other Chromium browsers.
+                </p>
             </div>
-
-            <div class="flex items-center">
-                <img src="/images/feature-iphone.png" class="h-[600px] rounded-xl mx-auto" alt="feature-image">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center justify-center bg-primary/10 rounded-full h-16 w-16 border border-primary/20">
+                    <span class="text-xl font-bold text-primary">2</span>
+                </div>
+                <h3 class="text-xl font-semibold pt-5 text-black">Open ChatGPT, Gemini, or Claude</h3>
+                <p class="text-base text-muted mt-2">
+                    The AI Folders panel appears in the sidebar automatically — folders above your chat list, search one click away.
+                </p>
+            </div>
+            <div class="text-center lg:text-left">
+                <div class="inline-flex items-center justify-center bg-primary/10 rounded-full h-16 w-16 border border-primary/20">
+                    <span class="text-xl font-bold text-primary">3</span>
+                </div>
+                <h3 class="text-xl font-semibold pt-5 text-black">Organize once, find everything</h3>
+                <p class="text-base text-muted mt-2">
+                    Drag conversations into folders, save prompts you reuse, and back up your structure when you switch machines.
+                </p>
             </div>
         </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-12">
+            <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">
+                <img src="/images/store.png" class="h-12" alt="Add to Chrome">
+            </a>
+            <a href="https://microsoftedge.microsoft.com/addons" target="_blank" rel="noopener">
+                <img src="/images/google.png" class="h-12" alt="Add to Edge">
+            </a>
+        </div>
+        <p class="text-center text-sm text-muted mt-4">Free plan included. No account required to start.</p>
     </div>
 </section>
 <!-- How It Works End -->
