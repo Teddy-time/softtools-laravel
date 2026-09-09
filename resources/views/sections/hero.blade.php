@@ -1,6 +1,11 @@
 <!-- Hero Start -->
 <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white" id="home">
-    <div class="absolute inset-0 bg-[url(/images/home/bg-1.png)] bg-no-repeat bg-cover opacity-40 pointer-events-none"></div>
+    <div
+        class="absolute inset-0 bg-no-repeat bg-cover bg-center opacity-70 pointer-events-none"
+        style="background-image: url('/images/home/hero-atmosphere.jpg');"
+        aria-hidden="true"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/15 to-white pointer-events-none" aria-hidden="true"></div>
 
     <div class="container relative">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
@@ -23,9 +28,11 @@
             <div class="relative">
                 <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80 bg-white">
                     <img
-                        src="/images/product/sidebar-panel.png"
-                        alt="AI Folders sidebar panel organizing chats into colored folders"
-                        class="w-full h-auto max-h-[560px] object-contain object-top bg-slate-50"
+                        src="/images/home/workspace-mood.jpg"
+                        alt="Working at a desk with chats organized in a sidebar on an ultrawide monitor"
+                        class="w-full h-auto max-h-[560px] object-cover object-center"
+                        width="1456"
+                        height="815"
                     >
                 </div>
             </div>
