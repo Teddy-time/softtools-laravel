@@ -7,8 +7,15 @@
     @include('partials.nav-dark')
     <!-- Navbar End -->
 
-    <section class="pt-32 pb-20 overflow-x-hidden from-slate-500/10 bg-[url(/public/images/home/bg-1.png)] bg-no-repeat bg-cover">
-        <div class="container">
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-100 via-white to-white">
+        <div
+            class="absolute inset-0 bg-no-repeat bg-cover bg-center opacity-70 pointer-events-none"
+            style="background-image: url('/images/home/hero-atmosphere.jpg');"
+            aria-hidden="true"
+        ></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/15 to-white pointer-events-none" aria-hidden="true"></div>
+
+        <div class="container relative">
             <div class="max-w-2xl mx-auto text-center">
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider">Get Started Free</span>
                 <h1 class="text-4xl md:text-6xl/tight font-bold text-black mt-6">Install in Seconds</h1>

@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PricingController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('pages.index'))->name('home');
+Route::get('/', [PricingController::class, 'home'])->name('home');
 
 Route::view('/features', 'pages.features')->name('features');
-Route::view('/pricing', 'pages.pricing')->name('pricing');
+Route::get('/pricing', [PricingController::class, 'show'])->name('pricing');
+Route::get('/checkout/success', [PricingController::class, 'success'])->name('checkout.success');
 Route::view('/reviews', 'pages.reviews')->name('reviews');
 Route::view('/faq', 'pages.faq')->name('faq');
 Route::view('/contact', 'pages.contact')->name('contact');

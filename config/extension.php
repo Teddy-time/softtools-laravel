@@ -29,4 +29,18 @@ return [
     'pro_yearly_url' => env('PRO_YEARLY_URL', '#'),
     'pro_lifetime_url' => env('PRO_LIFETIME_URL', '#'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Paddle price IDs (AI Folders Pro)
+    |--------------------------------------------------------------------------
+    |
+    | Sandbox/live price identifiers from the Paddle catalog. Used to open
+    | guest overlay checkout on the pricing page.
+    |
+    */
+
+    'paddle_price_pro_monthly' => env('PADDLE_PRICE_PRO_MONTHLY'),
+    'paddle_price_pro_yearly' => env('PADDLE_PRICE_PRO_YEARLY'),
+    'paddle_price_pro_lifetime' => env('PADDLE_PRICE_PRO_LIFETIME'),
+
 ];

@@ -6,7 +6,12 @@
     @include('partials.nav-dark')
 
     @include('sections.pricing-hero')
-    @include('sections.pricing-plans', ['sectionId' => 'plans'])
+    @include('sections.pricing-plans', [
+        'sectionId' => 'plans',
+        'checkoutMonthly' => $checkoutMonthly,
+        'checkoutYearly' => $checkoutYearly,
+        'checkoutLifetime' => $checkoutLifetime,
+    ])
     @include('sections.pricing-trust')
     @include('sections.cta-banner')
 

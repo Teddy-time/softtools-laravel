@@ -18,6 +18,8 @@
 
     @include('partials.script-file')
 
+    @paddleJS
+
 </body>
 
 </html>

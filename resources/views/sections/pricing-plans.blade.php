@@ -1,22 +1,10 @@
 @php
     $sectionId = $sectionId ?? 'pricing';
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
-    $proCheckoutFallback = config('extension.pro_checkout_url', '#');
-    if ($proCheckoutFallback === '#' || $proCheckoutFallback === '') {
-        $proCheckoutFallback = $chromeStoreUrl;
-    }
 
-    $resolveCheckout = function (string $key) use ($proCheckoutFallback): string {
-        $url = config("extension.{$key}", '#');
-        if ($url === '#' || $url === '') {
-            return $proCheckoutFallback;
-        }
-        return $url;
-    };
-
-    $proMonthlyUrl = $resolveCheckout('pro_monthly_url');
-    $proYearlyUrl = $resolveCheckout('pro_yearly_url');
-    $proLifetimeUrl = $resolveCheckout('pro_lifetime_url');
+    $checkoutMonthly = $checkoutMonthly ?? null;
+    $checkoutYearly = $checkoutYearly ?? null;
+    $checkoutLifetime = $checkoutLifetime ?? null;
 
     $proFeatures = [
         'Everything in Free',
@@ -107,11 +95,15 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    <a href="{{ $proMonthlyUrl }}"
-                       @if($proMonthlyUrl !== '#') target="_blank" rel="noopener" @endif
-                       class="{{ $btnSolid }}">
-                        Get Pro — $6.99/mo
-                    </a>
+                    @if ($checkoutMonthly)
+                        <x-paddle-button :checkout="$checkoutMonthly" class="{{ $btnSolid }}">
+                            Get Pro — $6.99/mo
+                        </x-paddle-button>
+                    @else
+                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
+                            Get Pro — $6.99/mo
+                        </span>
+                    @endif
                 </div>
             </div>
 
@@ -141,11 +133,15 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    <a href="{{ $proYearlyUrl }}"
-                       @if($proYearlyUrl !== '#') target="_blank" rel="noopener" @endif
-                       class="{{ $btnSolid }}">
-                        Get Pro — $49/yr
-                    </a>
+                    @if ($checkoutYearly)
+                        <x-paddle-button :checkout="$checkoutYearly" class="{{ $btnSolid }}">
+                            Get Pro — $49/yr
+                        </x-paddle-button>
+                    @else
+                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
+                            Get Pro — $49/yr
+                        </span>
+                    @endif
                 </div>
             </div>
 
@@ -172,11 +168,15 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    <a href="{{ $proLifetimeUrl }}"
-                       @if($proLifetimeUrl !== '#') target="_blank" rel="noopener" @endif
-                       class="{{ $btnSolid }}">
-                        Get Lifetime — $79
-                    </a>
+                    @if ($checkoutLifetime)
+                        <x-paddle-button :checkout="$checkoutLifetime" class="{{ $btnSolid }}">
+                            Get Lifetime — $79
+                        </x-paddle-button>
+                    @else
+                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
+                            Get Lifetime — $79
+                        </span>
+                    @endif
                 </div>
             </div>
         </div>
