@@ -26,7 +26,7 @@
                 <p class="text-muted mb-6">We implement industry-standard security measures to protect your data during transmission and storage.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">4. Your Rights</h2>
-                <p class="text-muted mb-6">You may request access, correction, or deletion of your personal data by contacting us.</p>
+                <p class="text-muted mb-6">You may request access, correction, or deletion of your personal data by contacting us at <a href="mailto:{{ config('contact.email') }}" class="text-primary hover:underline">{{ config('contact.email') }}</a>.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">5. Changes to This Policy</h2>
                 <p class="text-muted">We may update this Privacy Policy from time to time. We will notify you of any significant changes.</p>

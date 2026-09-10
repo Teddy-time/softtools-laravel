@@ -30,7 +30,6 @@
                 <h4 class="font-semibold text-gray-100 uppercase">Company</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('blog') }}">Blog</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('contact') }}">Contact</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Roadmap</a></p>
                 </div>
