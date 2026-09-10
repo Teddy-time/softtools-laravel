@@ -20,6 +20,8 @@
 
     @paddleJS
 
+    @stack('scripts')
+
 </body>
 
 </html>

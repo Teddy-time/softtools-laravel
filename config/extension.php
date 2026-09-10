@@ -43,4 +43,12 @@ return [
     'paddle_price_pro_yearly' => env('PADDLE_PRICE_PRO_YEARLY'),
     'paddle_price_pro_lifetime' => env('PADDLE_PRICE_PRO_LIFETIME'),
 
+    /*
+    |--------------------------------------------------------------------------
+    | License seats
+    |--------------------------------------------------------------------------
+    */
+
+    'license_max_activations' => (int) env('LICENSE_MAX_ACTIVATIONS', 4),
+
 ];

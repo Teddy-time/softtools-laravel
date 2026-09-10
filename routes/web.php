@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PricingController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +10,7 @@ Route::get('/', [PricingController::class, 'home'])->name('home');
 Route::view('/features', 'pages.features')->name('features');
 Route::get('/pricing', [PricingController::class, 'show'])->name('pricing');
 Route::get('/checkout/success', [PricingController::class, 'success'])->name('checkout.success');
+Route::post('paddle/webhook', PaddleWebhookController::class)->name('cashier.webhook');
 Route::view('/reviews', 'pages.reviews')->name('reviews');
 Route::view('/faq', 'pages.faq')->name('faq');
 Route::view('/contact', 'pages.contact')->name('contact');

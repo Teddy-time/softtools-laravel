@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\LicenseService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Laravel\Paddle\Checkout;
 
 class PricingController extends Controller
 {
+    public function __construct(protected LicenseService $licenses) {}
+
     public function home(): View
     {
         return view('pages.index', $this->checkoutData());
@@ -17,9 +21,22 @@ class PricingController extends Controller
         return view('pages.pricing', $this->checkoutData());
     }
 
-    public function success(): View
+    public function success(Request $request): View
     {
-        return view('pages.checkout-success');
+        $transactionId = $request->query('_ptxn') ?: $request->query('transaction_id');
+        $licenseKey = null;
+
+        if (is_string($transactionId) && $transactionId !== '') {
+            $license = $this->licenses->findByTransactionId($transactionId);
+            if ($license?->isActive()) {
+                $licenseKey = $license->key;
+            }
+        }
+
+        return view('pages.checkout-success', [
+            'transactionId' => is_string($transactionId) ? $transactionId : null,
+            'licenseKey' => $licenseKey,
+        ]);
     }
 
     /**
