@@ -8,6 +8,7 @@ use App\Models\LicenseActivation;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Laravel\Paddle\Cashier;
@@ -181,6 +182,14 @@ class LicenseService
                     'paddle_subscription_id' => $subscriptionId,
                     'paddle_transaction_id' => $transactionId,
                     'expires_at' => $plan === License::PLAN_LIFETIME ? null : $expiresAt,
+                ]);
+
+                Log::channel('activations')->info($license->key, [
+                    'event' => 'issued',
+                    'plan' => $license->plan,
+                    'email' => $user->email,
+                    'paddle_subscription_id' => $subscriptionId,
+                    'paddle_transaction_id' => $transactionId,
                 ]);
             }
 
