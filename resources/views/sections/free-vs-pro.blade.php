@@ -7,7 +7,7 @@
                 Free vs Pro
             </h2>
             <p class="text-base font-medium mt-4 text-muted">
-                Breadth on Free — every platform. Depth on Pro — unlimited folders and prompts when you outgrow the limits.
+                Breadth on Free — every platform. Depth on Pro — unlimited folders, chats, and prompts when you outgrow the limits.
             </p>
         </div>
 
@@ -32,16 +32,21 @@
                         <td class="px-6 py-4 text-muted">Unlimited folders &amp; sub-folders</td>
                     </tr>
                     <tr class="border-b border-slate-100">
+                        <td class="px-6 py-4 font-medium text-dark">Chats in folders</td>
+                        <td class="px-6 py-4 text-muted">Up to 25 chats assigned across all folders</td>
+                        <td class="px-6 py-4 text-muted">Unlimited</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 bg-slate-50/40">
                         <td class="px-6 py-4 font-medium text-dark">Prompt management</td>
                         <td class="px-6 py-4 text-muted">5 saved prompts (harvest &amp; reuse)</td>
                         <td class="px-6 py-4 text-muted">Unlimited prompts (harvest &amp; reuse)</td>
                     </tr>
-                    <tr class="border-b border-slate-100 bg-slate-50/40">
+                    <tr class="border-b border-slate-100">
                         <td class="px-6 py-4 font-medium text-dark">Search</td>
                         <td class="px-6 py-4 text-muted">Title search</td>
                         <td class="px-6 py-4 text-muted">Title search</td>
                     </tr>
-                    <tr>
+                    <tr class="border-b border-slate-100 bg-slate-50/40">
                         <td class="px-6 py-4 font-medium text-dark">Backup</td>
                         <td class="px-6 py-4 text-muted">Export &amp; import (same platform, computer to computer)</td>
                         <td class="px-6 py-4 text-muted">Export &amp; import (same platform, computer to computer)</td>

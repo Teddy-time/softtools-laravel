@@ -54,7 +54,7 @@
                     </h3>
                     <div id="accordion-faq-body-3" class="hidden" aria-labelledby="accordion-faq-heading-3">
                         <div class="px-6 pb-6">
-                            <p class="text-muted text-base font-normal">Free includes support for ChatGPT, Gemini, and Claude, plus up to 3 folders, 1 sub-folder, 5 saved prompts, title search, and backup export/import for the same platform.</p>
+                            <p class="text-muted text-base font-normal">Free includes support for ChatGPT, Gemini, and Claude, plus up to 3 folders, 1 sub-folder, up to 25 chats assigned across all folders, 5 saved prompts, title search, and backup export/import for the same platform.</p>
                         </div>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                     </h3>
                     <div id="accordion-faq-body-4" class="hidden" aria-labelledby="accordion-faq-heading-4">
                         <div class="px-6 pb-6">
-                            <p class="text-muted text-base font-normal">Pro unlocks unlimited folders and sub-folders, unlimited prompts, and priority access to future platforms and model integrations.</p>
+                            <p class="text-muted text-base font-normal">Pro unlocks unlimited folders and sub-folders, unlimited chats in folders, unlimited prompts, and priority access to future platforms and model integrations.</p>
                         </div>
                     </div>
                 </div>

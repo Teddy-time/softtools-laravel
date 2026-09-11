@@ -15,7 +15,7 @@
             <div>
                 <i data-lucide="folder-tree" class="h-10 w-10 text-primary mx-auto mb-3"></i>
                 <h4 class="text-lg font-semibold text-black">Upgrade when ready</h4>
-                <p class="text-sm text-muted mt-1">Hit the three-folder limit? Pro unlocks unlimited structure and prompts.</p>
+                <p class="text-sm text-muted mt-1">Hit the three-folder or 25-chat limit? Pro unlocks unlimited structure, chats, and prompts.</p>
             </div>
         </div>
     </div>

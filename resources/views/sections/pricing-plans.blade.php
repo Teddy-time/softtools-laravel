@@ -9,6 +9,7 @@
     $proFeatures = [
         'Everything in Free',
         'Unlimited folders & sub-folders',
+        'Unlimited chats in folders',
         'Unlimited prompts',
         'Priority access to future platforms',
     ];
@@ -49,6 +50,10 @@
                         <li class="flex items-start gap-2">
                             <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>
                             <span class="text-sm font-medium text-black">Up to 3 folders, 1 sub-folder</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-black">Up to 25 chats assigned across all folders</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i data-lucide="check" class="h-4 w-4 text-primary shrink-0 mt-0.5"></i>

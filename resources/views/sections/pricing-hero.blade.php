@@ -14,7 +14,7 @@
                 Simple plans. Start free.
             </h1>
             <p class="text-base md:text-lg font-medium text-muted leading-7 mt-4">
-                Get ChatGPT, Claude, and Gemini on Free. Upgrade to Pro — $6.99/mo, $49/yr (Save 42%), or $79 one-time lifetime — when you need unlimited folders and prompts.
+                Get ChatGPT, Claude, and Gemini on Free. Upgrade to Pro — $6.99/mo, $49/yr (Save 42%), or $79 one-time lifetime — when you need unlimited folders, chats, and prompts.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 mt-8">
                 @include('partials.store-badges', ['size' => 'lg'])
