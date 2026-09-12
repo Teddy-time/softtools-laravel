@@ -1,7 +1,7 @@
 <!-- Footer Start -->
 <footer class="bg-[#17243A]">
     <div class="container">
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 pb-16 pt-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6 pb-16 pt-16">
             <div class="col-span-full lg:col-span-2">
                 <div class="max-w-2xl">
                     <div class="flex items-center gap-3">
@@ -27,21 +27,10 @@
             </div>
 
             <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Company</h4>
-
-                <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('contact') }}">Contact</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="#">Roadmap</a></p>
-                </div>
-            </div>
-
-            <div class="col-span-1">
                 <h4 class="font-semibold text-gray-100 uppercase">Legal</h4>
 
                 <div class="mt-6 grid space-y-3">
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('privacy-policy') }}">Privacy Policy</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('terms-and-conditions') }}">Terms & Conditions</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pricing') }}">Pricing Policy</a></p>
                 </div>
             </div>
         </div>

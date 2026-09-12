@@ -40,7 +40,11 @@
                         <span class="text-xl font-bold text-primary">1</span>
                     </div>
                     <h3 class="text-xl font-semibold text-black">Click Install</h3>
-                    <p class="text-muted mt-2">Click the Chrome Web Store or Edge Add-ons button above.</p>
+                    @if(config('extension.show_edge_store', false))
+                        <p class="text-muted mt-2">Click the Chrome Web Store or Edge Add-ons button above.</p>
+                    @else
+                        <p class="text-muted mt-2">Click the Chrome Web Store button above.</p>
+                    @endif
                 </div>
                 <div class="text-center p-6 rounded-xl border border-gray-200">
                     <div class="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">

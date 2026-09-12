@@ -4,6 +4,7 @@
 @php
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $edgeStoreUrl = config('extension.edge_store_url', '#');
+    $showEdge = $showEdge ?? config('extension.show_edge_store', false);
     $size = $size ?? 'md'; // md | lg
     $isLg = $size === 'lg';
     $uid = 'sb' . substr(md5(uniqid((string) mt_rand(), true)), 0, 8);
@@ -36,6 +37,7 @@
     </span>
 </a>
 
+@if($showEdge)
 <a href="{{ $edgeStoreUrl }}"
    @if($edgeStoreUrl !== '#') target="_blank" rel="noopener" @endif
    class="store-badge inline-flex items-center {{ $badgeClass }} rounded-[10px] text-white no-underline shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -62,3 +64,4 @@
         <span class="{{ $titleClass }} font-semibold tracking-tight mt-1" style="color:#fff">Edge Add-ons</span>
     </span>
 </a>
+@endif
