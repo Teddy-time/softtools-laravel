@@ -330,6 +330,7 @@ class LicenseService
             config('extension.paddle_price_pro_monthly') => License::PLAN_MONTHLY,
             config('extension.paddle_price_pro_yearly') => License::PLAN_YEARLY,
             config('extension.paddle_price_pro_lifetime') => License::PLAN_LIFETIME,
+            config('extension.paddle_price_pro_test') => License::PLAN_MONTHLY,
             default => null,
         };
     }

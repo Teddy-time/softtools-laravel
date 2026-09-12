@@ -43,6 +43,9 @@ return [
     'paddle_price_pro_yearly' => env('PADDLE_PRICE_PRO_YEARLY'),
     'paddle_price_pro_lifetime' => env('PADDLE_PRICE_PRO_LIFETIME'),
 
+    // Unlisted /livetest smoke charge — never use for public pricing CTAs
+    'paddle_price_pro_test' => env('PADDLE_PRICE_PRO_TEST'),
+
     /*
     |--------------------------------------------------------------------------
     | License seats
