@@ -1,19 +1,16 @@
-name: Build deploy branch
+name: Deploy to cPanel
 
 on:
   push:
     branches: [master]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
-  group: deploy-branch
+  group: cpanel-deploy
   cancel-in-progress: true
 
 jobs:
-  build-and-publish:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -50,31 +47,27 @@ jobs:
           npm install
           npm run build
 
-      - name: Publish deploy branch
-        env:
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: |
-          set -euo pipefail
-
-          git checkout --orphan deploy-build
-          git reset
-
-          # Track normal source files (respects .gitignore)
-          git add -A
-
-          # Force-add production artifacts that are gitignored on master
-          git add -f vendor public/build
-
-          # Never ship local secrets or tooling caches if present
-          git rm -r --cached --ignore-unmatch .env .env.* node_modules .cursor .vscode 2>/dev/null || true
-
-          if git diff --cached --quiet; then
-            echo "Nothing to commit for deploy branch"
-            exit 1
-          fi
-
-          git commit -m "build: cPanel deploy from ${GITHUB_SHA}"
-          git push origin HEAD:deploy --force
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # App root on the server, e.g. /home/soft/repositories/softtools/ or /repositories/softtools/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Use "ftps" if your host requires FTP over TLS
+          protocol: ftp
+          # Do not wipe the remote tree (protects server .env and uploads)
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.env
+            **/.env.*
+            **/node_modules/**
+            **/tests/**
+            **/.cursor/**
+            **/.vscode/**
+            **/phpunit.xml
+            **/README.md
