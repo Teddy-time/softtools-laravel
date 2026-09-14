@@ -31,6 +31,7 @@
 
                 <div class="mt-6 grid space-y-3">
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('privacy-policy') }}">Privacy Policy</a></p>
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('terms-and-conditions') }}">Terms & Conditions</a></p>
                 </div>
             </div>
         </div>

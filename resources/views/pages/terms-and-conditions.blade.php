@@ -17,13 +17,13 @@
 
             <div class="bg-white rounded-xl shadow p-8 md:p-12">
                 <h2 class="text-2xl font-semibold text-black mb-4">1. Acceptance of Terms</h2>
-                <p class="text-muted mb-6">By installing or using our browser extension, you agree to be bound by these Terms & Conditions. If you do not agree, please do not use the extension.</p>
+                <p class="text-muted mb-6">By installing or using our browser extension, you agree to be bound by these Terms & Conditions and our <a href="{{ route('privacy-policy') }}" class="text-primary hover:underline">Privacy Policy</a>. If you do not agree, please do not use the extension.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">2. License</h2>
                 <p class="text-muted mb-6">We grant you a limited, non-exclusive, non-transferable license to use the extension for personal or business purposes according to your selected plan.</p>
 
-                <h2 class="text-2xl font-semibold text-black mb-4">3. Payments and Refunds</h2>
-                <p class="text-muted mb-6">Paid plans are billed according to the pricing displayed at checkout. We offer a 14-day money-back guarantee on all paid plans.</p>
+                <h2 class="text-2xl font-semibold text-black mb-4">3. Payments & Subscriptions</h2>
+                <p class="text-muted mb-6">Paid plans are billed according to the pricing displayed at checkout. All purchases are final. You may cancel recurring subscriptions at any time through your Paddle receipt link or buyer portal to prevent future renewals.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">4. Prohibited Use</h2>
                 <p class="text-muted mb-6">You may not reverse-engineer, distribute, or resell the extension. You may not use the extension for illegal activities.</p>
