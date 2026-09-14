@@ -53,10 +53,13 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # App root on the server, e.g. /home/soft/repositories/softtools/ or /repositories/softtools/
+          # FTP account home is already softtools → use /
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # Use "ftps" if your host requires FTP over TLS
-          protocol: ftp
+          # cPanel commonly needs FTPS (FTP over TLS). Change to "ftp" if your host only allows plain FTP.
+          protocol: ftps
+          port: 21
+          security: loose
+          timeout: 190000
           # Do not wipe the remote tree (protects server .env and uploads)
           dangerous-clean-slate: false
           exclude: |
