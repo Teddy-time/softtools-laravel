@@ -55,10 +55,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           # FTP account home is already softtools → use /
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # cPanel commonly needs FTPS (FTP over TLS). Change to "ftp" if your host only allows plain FTP.
-          protocol: ftps
+          # Plain FTP: FTPS was connecting then server closed TLS (FIN). cPanel often allows FTP on :21.
+          protocol: ftp
           port: 21
-          security: loose
           timeout: 190000
           # Do not wipe the remote tree (protects server .env and uploads)
           dangerous-clean-slate: false
