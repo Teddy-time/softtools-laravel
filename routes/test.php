@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Route;
 | Smoke / live test routes
 |--------------------------------------------------------------------------
 |
-| Loaded from routes/web.php when enabled. Comment out that require on
-| production when you are not actively testing.
+| Loaded from routes/web.php when that require is uncommented.
+| Works on local and production. Keep it commented when not testing.
 |
 */
 
