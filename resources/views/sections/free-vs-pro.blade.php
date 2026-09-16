@@ -56,11 +56,19 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3 mt-10">
-            <a href="{{ config('extension.chrome_store_url', '#') }}"
-               @if(config('extension.chrome_store_url', '#') !== '#') target="_blank" rel="noopener" @endif
-               class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium">
-                Add to Chrome — Free
-            </a>
+            @if (config('extension.under_verification'))
+                <button type="button"
+                        class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium"
+                        data-verification-modal-open>
+                    Add to Chrome — Free
+                </button>
+            @else
+                <a href="{{ config('extension.chrome_store_url', '#') }}"
+                   @if(config('extension.chrome_store_url', '#') !== '#') target="_blank" rel="noopener" @endif
+                   class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-primary hover:bg-primary hover:text-white transition-all duration-500 font-medium">
+                    Add to Chrome — Free
+                </a>
+            @endif
             <a href="{{ route('pricing') }}"
                class="py-2.5 px-6 inline-flex rounded-md text-base items-center justify-center border border-primary text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium">
                 See Pro pricing

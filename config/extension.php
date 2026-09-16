@@ -17,6 +17,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Store / checkout gate while Google verifies the extension
+    |--------------------------------------------------------------------------
+    |
+    | When true, Chrome Web Store badges and Get Pro / Get Lifetime buttons
+    | show a verification modal instead of opening the store or Paddle.
+    | Set EXTENSION_UNDER_VERIFICATION=false once the listing is approved.
+    |
+    */
+
+    'under_verification' => filter_var(
+        env('EXTENSION_UNDER_VERIFICATION', true),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
+    /*
+    |--------------------------------------------------------------------------
     | Pro checkout
     |--------------------------------------------------------------------------
     |

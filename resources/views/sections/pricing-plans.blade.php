@@ -1,6 +1,7 @@
 @php
     $sectionId = $sectionId ?? 'pricing';
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
+    $underVerification = config('extension.under_verification', false);
 
     $checkoutMonthly = $checkoutMonthly ?? null;
     $checkoutYearly = $checkoutYearly ?? null;
@@ -70,11 +71,19 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    <a href="{{ $chromeStoreUrl }}"
-                       @if($chromeStoreUrl !== '#') target="_blank" rel="noopener" @endif
-                       class="{{ $btnOutline }}">
-                        Add to Chrome — Free
-                    </a>
+                    @if ($underVerification)
+                        <button type="button"
+                                class="{{ $btnOutline }}"
+                                data-verification-modal-open>
+                            Add to Chrome — Free
+                        </button>
+                    @else
+                        <a href="{{ $chromeStoreUrl }}"
+                           @if($chromeStoreUrl !== '#') target="_blank" rel="noopener" @endif
+                           class="{{ $btnOutline }}">
+                            Add to Chrome — Free
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -100,7 +109,13 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($checkoutMonthly)
+                    @if ($underVerification)
+                        <button type="button"
+                                class="{{ $btnSolid }}"
+                                data-verification-modal-open>
+                            Get Pro — $6.99/mo
+                        </button>
+                    @elseif ($checkoutMonthly)
                         <x-paddle-button :checkout="$checkoutMonthly" class="{{ $btnSolid }}">
                             Get Pro — $6.99/mo
                         </x-paddle-button>
@@ -138,7 +153,13 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($checkoutYearly)
+                    @if ($underVerification)
+                        <button type="button"
+                                class="{{ $btnSolid }}"
+                                data-verification-modal-open>
+                            Get Pro — $49/yr
+                        </button>
+                    @elseif ($checkoutYearly)
                         <x-paddle-button :checkout="$checkoutYearly" class="{{ $btnSolid }}">
                             Get Pro — $49/yr
                         </x-paddle-button>
@@ -173,7 +194,13 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($checkoutLifetime)
+                    @if ($underVerification)
+                        <button type="button"
+                                class="{{ $btnSolid }}"
+                                data-verification-modal-open>
+                            Get Lifetime — $79
+                        </button>
+                    @elseif ($checkoutLifetime)
                         <x-paddle-button :checkout="$checkoutLifetime" class="{{ $btnSolid }}">
                             Get Lifetime — $79
                         </x-paddle-button>

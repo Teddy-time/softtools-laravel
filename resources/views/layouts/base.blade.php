@@ -13,6 +13,9 @@
 
     @yield('content')
 
+    @if (config('extension.under_verification'))
+        @include('partials.extension-verification-modal')
+    @endif
 
     @include('partials.back-to-top')
 

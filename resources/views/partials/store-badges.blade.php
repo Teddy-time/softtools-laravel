@@ -5,6 +5,7 @@
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $edgeStoreUrl = config('extension.edge_store_url', '#');
     $showEdge = $showEdge ?? config('extension.show_edge_store', false);
+    $underVerification = config('extension.under_verification', false);
     $size = $size ?? 'md'; // md | lg
     $isLg = $size === 'lg';
     $uid = 'sb' . substr(md5(uniqid((string) mt_rand(), true)), 0, 8);
@@ -17,8 +18,14 @@
     $titleClass = $isLg ? 'text-[15px]' : 'text-[13px]';
 @endphp
 
-<a href="{{ $chromeStoreUrl }}"
-   @if($chromeStoreUrl !== '#') target="_blank" rel="noopener" @endif
+<a href="{{ $underVerification ? '#' : $chromeStoreUrl }}"
+   @if($underVerification)
+       data-verification-modal-open
+       role="button"
+       onclick="event.preventDefault()"
+   @elseif($chromeStoreUrl !== '#')
+       target="_blank" rel="noopener"
+   @endif
    class="store-badge inline-flex items-center {{ $badgeClass }} rounded-[10px] text-white no-underline shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
    style="background-color:#000; border:1px solid rgba(255,255,255,.18); color:#fff;"
    aria-label="Available in the Chrome Web Store">
@@ -38,8 +45,14 @@
 </a>
 
 @if($showEdge)
-<a href="{{ $edgeStoreUrl }}"
-   @if($edgeStoreUrl !== '#') target="_blank" rel="noopener" @endif
+<a href="{{ $underVerification ? '#' : $edgeStoreUrl }}"
+   @if($underVerification)
+       data-verification-modal-open
+       role="button"
+       onclick="event.preventDefault()"
+   @elseif($edgeStoreUrl !== '#')
+       target="_blank" rel="noopener"
+   @endif
    class="store-badge inline-flex items-center {{ $badgeClass }} rounded-[10px] text-white no-underline shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
    style="background-color:#000; border:1px solid rgba(255,255,255,.18); color:#fff;"
    aria-label="Get it from Edge Add-ons">
