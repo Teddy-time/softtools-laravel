@@ -2,6 +2,8 @@
     $sectionId = $sectionId ?? 'pricing';
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $underVerification = config('extension.under_verification', false);
+    // Store install stays gated while Google verifies; sandbox still allows Paddle test purchases.
+    $gateProCheckout = $underVerification && ! config('cashier.sandbox');
 
     $checkoutMonthly = $checkoutMonthly ?? null;
     $checkoutYearly = $checkoutYearly ?? null;
@@ -109,7 +111,7 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($underVerification)
+                    @if ($gateProCheckout)
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>
@@ -153,7 +155,7 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($underVerification)
+                    @if ($gateProCheckout)
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>
@@ -194,7 +196,7 @@
                     </ul>
                 </div>
                 <div class="px-6 pb-8">
-                    @if ($underVerification)
+                    @if ($gateProCheckout)
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>

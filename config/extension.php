@@ -20,8 +20,10 @@ return [
     | Store / checkout gate while Google verifies the extension
     |--------------------------------------------------------------------------
     |
-    | When true, Chrome Web Store badges and Get Pro / Get Lifetime buttons
-    | show a verification modal instead of opening the store or Paddle.
+    | When true, Chrome Web Store badges and Free install CTAs show a
+    | verification modal instead of opening the store.
+    | Paid plan CTAs stay gated in live mode, but PADDLE_SANDBOX=true still
+    | opens Paddle overlay checkout so sandbox purchases can be tested.
     | Set EXTENSION_UNDER_VERIFICATION=false once the listing is approved.
     |
     */
