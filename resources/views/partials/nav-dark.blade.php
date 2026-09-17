@@ -44,9 +44,9 @@
             </div>
 
             <div class="ms-auto shrink hidden lg:inline-flex gap-2">
-                <a href="{{ route('download') }}" class="py-2 px-6 inline-flex items-center gap-2 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium">
+                <a href="/docs/AI-Folders-Manual.pdf" download="AI-Folders-Manual.pdf" class="py-2 px-6 inline-flex items-center gap-2 rounded-md text-base text-white bg-primary hover:bg-primaryDark transition-all duration-500 font-medium">
                     <i data-lucide="download-cloud" class="h-4 w-4 fill-white/40"></i>
-                    <span class="hidden sm:block">Download</span>
+                    <span class="hidden sm:block">Get The Manual</span>
                 </a>
             </div>
         </div>
