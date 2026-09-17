@@ -61,4 +61,14 @@ class PaddleWebhookController extends CashierWebhookController
 
         $this->licenses->issueFromTransactionPayload($payload);
     }
+
+    protected function handleAdjustmentCreated(array $payload): void
+    {
+        $this->licenses->revokeFromAdjustmentPayload($payload);
+    }
+
+    protected function handleAdjustmentUpdated(array $payload): void
+    {
+        $this->licenses->revokeFromAdjustmentPayload($payload);
+    }
 }

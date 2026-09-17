@@ -20,6 +20,7 @@ Route::post('/contact', [ContactController::class, 'store'])
 Route::view('/download', 'pages.download')->name('download');
 Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-and-conditions');
+Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');
 
 // Live/smoke-test routes — uncomment when testing (local or production)
 // require __DIR__.'/test.php';

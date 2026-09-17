@@ -117,10 +117,54 @@ class LicenseService
             return;
         }
 
-        $license = License::query()
-            ->where('paddle_subscription_id', $subscriptionId)
-            ->where('status', License::STATUS_ACTIVE)
-            ->first();
+        $this->revokeActiveLicense(
+            subscriptionId: $subscriptionId,
+            transactionId: null,
+        );
+    }
+
+    /**
+     * Revoke Pro when Paddle approves a refund or chargeback.
+     *
+     * @param  array<string, mixed>  $payload
+     */
+    public function revokeFromAdjustmentPayload(array $payload): void
+    {
+        $data = $payload['data'] ?? [];
+        $status = $data['status'] ?? null;
+        $action = $data['action'] ?? null;
+
+        if ($status !== 'approved') {
+            return;
+        }
+
+        if (! in_array($action, ['refund', 'chargeback', 'chargeback_warning'], true)) {
+            return;
+        }
+
+        $this->revokeActiveLicense(
+            subscriptionId: $data['subscription_id'] ?? null,
+            transactionId: $data['transaction_id'] ?? null,
+        );
+    }
+
+    protected function revokeActiveLicense(?string $subscriptionId, ?string $transactionId): void
+    {
+        $license = null;
+
+        if ($subscriptionId) {
+            $license = License::query()
+                ->where('paddle_subscription_id', $subscriptionId)
+                ->where('status', License::STATUS_ACTIVE)
+                ->first();
+        }
+
+        if (! $license && $transactionId) {
+            $license = License::query()
+                ->where('paddle_transaction_id', $transactionId)
+                ->where('status', License::STATUS_ACTIVE)
+                ->first();
+        }
 
         if (! $license) {
             return;
