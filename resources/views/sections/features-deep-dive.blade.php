@@ -67,8 +67,17 @@
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
                         <span>Six-dot grips stay available for chats and folders, just like the sidebar</span>
                     </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Open any chat in a new browser tab from the square-with-arrow icon on the chat row</span>
+                    </li>
                 </ul>
             </div>
+        </div>
+
+        {{-- Open chat in new tab supporting visual --}}
+        <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
+            <img src="/images/product/open-chat-new-tab.png" alt="Open a chat in a new tab from the AI Folders floating panel" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
         </div>
 
         {{-- Organize modal --}}

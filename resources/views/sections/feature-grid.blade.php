@@ -57,6 +57,10 @@
                         <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
                         <span>Pin the extension manager for a wider view of unassigned chats</span>
                     </li>
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check" class="h-5 w-5 text-primary shrink-0 mt-0.5"></i>
+                        <span>Open any chat in a new browser tab from the floating panel without losing your place</span>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -64,6 +68,11 @@
         {{-- Organize modal as supporting visual under workspace --}}
         <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
             <img src="/images/product/organize-modal.png" alt="Organize folders and chats with drag and drop" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+        </div>
+
+        {{-- Open chat in new tab --}}
+        <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
+            <img src="/images/product/open-chat-new-tab.png" alt="Open a chat in a new tab from the AI Folders floating panel" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
         </div>
 
         {{-- Prompts --}}
