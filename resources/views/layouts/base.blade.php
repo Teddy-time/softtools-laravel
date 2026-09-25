@@ -21,7 +21,9 @@
 
     @include('partials.script-file')
 
-    @paddleJS
+    @if (in_array('paddle', config('payments.providers', []), true))
+        @paddleJS
+    @endif
 
     @stack('scripts')
 

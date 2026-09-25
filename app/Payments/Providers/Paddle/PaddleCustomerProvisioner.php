@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Payments\Providers\Paddle;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;

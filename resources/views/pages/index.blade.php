@@ -13,6 +13,7 @@
         'checkoutMonthly' => $checkoutMonthly,
         'checkoutYearly' => $checkoutYearly,
         'checkoutLifetime' => $checkoutLifetime,
+        'gateProCheckout' => $gateProCheckout,
     ])
     @include('sections.cta-banner')
 

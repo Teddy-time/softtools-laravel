@@ -62,6 +62,7 @@
 <script>
 (() => {
     const transactionId = @json($transactionId);
+    const provider = @json($provider ?? config('payments.default', 'paddle'));
     const keyEl = document.getElementById('license-key');
     const pendingEl = document.getElementById('license-pending');
     const hintEl = document.getElementById('license-hint');
@@ -72,7 +73,11 @@
     async function poll() {
         attempts += 1;
         try {
-            const res = await fetch(`/api/v1/license/checkout?transaction_id=${encodeURIComponent(transactionId)}`, {
+            const params = new URLSearchParams({
+                transaction_id: transactionId,
+                provider: provider,
+            });
+            const res = await fetch(`/api/v1/license/checkout?${params}`, {
                 headers: { 'Accept': 'application/json' },
             });
             const data = await res.json();

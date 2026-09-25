@@ -11,18 +11,16 @@
             </p>
 
             <div class="mt-8">
-                @if ($checkout)
-                    <x-paddle-button
-                        :checkout="$checkout"
-                        class="inline-flex w-full items-center justify-center rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-                    >
-                        test $1
-                    </x-paddle-button>
-                @else
-                    <p class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                @include('payments.checkout-button', [
+                    'checkout' => $checkout,
+                    'label' => 'test $1',
+                    'class' => 'inline-flex w-full items-center justify-center rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800',
+                ])
+                @unless ($checkout?->isReady())
+                    <p class="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                         Not configured. Set <code class="font-mono">PADDLE_PRICE_PRO_TEST</code> to a Paddle price ID, then clear config cache.
                     </p>
-                @endif
+                @endunless
             </div>
         </div>
     </section>

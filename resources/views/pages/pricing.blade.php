@@ -11,6 +11,7 @@
         'checkoutMonthly' => $checkoutMonthly,
         'checkoutYearly' => $checkoutYearly,
         'checkoutLifetime' => $checkoutLifetime,
+        'gateProCheckout' => $gateProCheckout,
     ])
     @include('sections.pricing-trust')
     @include('sections.cta-banner')

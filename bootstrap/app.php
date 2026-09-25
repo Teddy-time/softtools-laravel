@@ -5,6 +5,15 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
+$csrfExcept = array_values(array_filter(array_map(
+    static function (string $name): string {
+        $name = strtolower(trim($name));
+
+        return $name !== '' ? $name.'/*' : '';
+    },
+    explode(',', (string) env('PAYMENT_PROVIDERS', 'paddle'))
+)));
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
@@ -12,10 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(except: [
-            'paddle/*',
-        ]);
+    ->withMiddleware(function (Middleware $middleware) use ($csrfExcept): void {
+        $middleware->validateCsrfTokens(except: $csrfExcept ?: ['paddle/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

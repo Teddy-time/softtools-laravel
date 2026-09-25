@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Payments\PaymentProviderManager;
 use App\Services\LicenseService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Laravel\Paddle\Checkout;
 
 class PricingController extends Controller
 {
-    public function __construct(protected LicenseService $licenses) {}
+    public function __construct(
+        protected LicenseService $licenses,
+        protected PaymentProviderManager $payments,
+    ) {}
 
     public function home(): View
     {
@@ -24,10 +27,11 @@ class PricingController extends Controller
     public function success(Request $request): View
     {
         $transactionId = $request->query('_ptxn') ?: $request->query('transaction_id');
+        $provider = $request->query('provider') ?: config('payments.default', 'paddle');
         $licenseKey = null;
 
-        if (is_string($transactionId) && $transactionId !== '') {
-            $license = $this->licenses->findByTransactionId($transactionId);
+        if (is_string($transactionId) && $transactionId !== '' && is_string($provider) && $provider !== '') {
+            $license = $this->licenses->findByTransactionId($provider, $transactionId);
             if ($license?->isActive()) {
                 $licenseKey = $license->key;
             }
@@ -35,29 +39,31 @@ class PricingController extends Controller
 
         return view('pages.checkout-success', [
             'transactionId' => is_string($transactionId) ? $transactionId : null,
+            'provider' => is_string($provider) ? $provider : config('payments.default', 'paddle'),
             'licenseKey' => $licenseKey,
         ]);
     }
 
     /**
-     * @return array{checkoutMonthly: ?Checkout, checkoutYearly: ?Checkout, checkoutLifetime: ?Checkout}
+     * @return array{
+     *     checkoutMonthly: ?\App\Payments\CheckoutViewModel,
+     *     checkoutYearly: ?\App\Payments\CheckoutViewModel,
+     *     checkoutLifetime: ?\App\Payments\CheckoutViewModel,
+     *     gateProCheckout: bool,
+     * }
      */
     private function checkoutData(): array
     {
+        $provider = $this->payments->default();
+
+        $underVerification = (bool) config('extension.under_verification', false);
+        $gateProCheckout = $underVerification && ! $provider->sandboxAllowsCheckoutDuringVerification();
+
         return [
-            'checkoutMonthly' => $this->guestCheckout(config('extension.paddle_price_pro_monthly')),
-            'checkoutYearly' => $this->guestCheckout(config('extension.paddle_price_pro_yearly')),
-            'checkoutLifetime' => $this->guestCheckout(config('extension.paddle_price_pro_lifetime')),
+            'checkoutMonthly' => $provider->checkout('monthly'),
+            'checkoutYearly' => $provider->checkout('yearly'),
+            'checkoutLifetime' => $provider->checkout('lifetime'),
+            'gateProCheckout' => $gateProCheckout,
         ];
-    }
-
-    private function guestCheckout(?string $priceId): ?Checkout
-    {
-        if (! filled($priceId)) {
-            return null;
-        }
-
-        return Checkout::guest([$priceId])
-            ->returnTo(route('checkout.success'));
     }
 }

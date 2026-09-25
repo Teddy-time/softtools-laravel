@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\LicenseService;
-use App\Services\PaddleCustomerProvisioner;
+use App\Payments\Providers\Paddle\PaddleCustomerProvisioner;
+use App\Payments\Providers\Paddle\PaddleWebhookMapper;
 use Laravel\Paddle\Http\Controllers\WebhookController as CashierWebhookController;
 
 class PaddleWebhookController extends CashierWebhookController
 {
     public function __construct(
         protected PaddleCustomerProvisioner $provisioner,
-        protected LicenseService $licenses,
+        protected PaddleWebhookMapper $mapper,
     ) {
         parent::__construct();
     }
@@ -32,7 +32,7 @@ class PaddleWebhookController extends CashierWebhookController
     {
         parent::handleSubscriptionCreated($payload);
 
-        $this->licenses->issueFromSubscriptionPayload($payload);
+        $this->mapper->fulfillSubscription($payload);
     }
 
     protected function handleSubscriptionUpdated(array $payload): void
@@ -45,30 +45,30 @@ class PaddleWebhookController extends CashierWebhookController
             return;
         }
 
-        $this->licenses->issueFromSubscriptionPayload($payload);
+        $this->mapper->fulfillSubscription($payload);
     }
 
     protected function handleSubscriptionCanceled(array $payload): void
     {
         parent::handleSubscriptionCanceled($payload);
 
-        $this->licenses->revokeFromSubscriptionPayload($payload);
+        $this->mapper->revokeSubscription($payload);
     }
 
     protected function handleTransactionCompleted(array $payload): void
     {
         parent::handleTransactionCompleted($payload);
 
-        $this->licenses->issueFromTransactionPayload($payload);
+        $this->mapper->fulfillTransaction($payload);
     }
 
     protected function handleAdjustmentCreated(array $payload): void
     {
-        $this->licenses->revokeFromAdjustmentPayload($payload);
+        $this->mapper->revokeAdjustment($payload);
     }
 
     protected function handleAdjustmentUpdated(array $payload): void
     {
-        $this->licenses->revokeFromAdjustmentPayload($payload);
+        $this->mapper->revokeAdjustment($payload);
     }
 }

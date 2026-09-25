@@ -104,9 +104,11 @@ class LicenseController extends Controller
     {
         $data = $request->validate([
             'transaction_id' => ['required', 'string', 'max:64'],
+            'provider' => ['nullable', 'string', 'max:32'],
         ]);
 
-        $license = $this->licenses->findByTransactionId($data['transaction_id']);
+        $provider = $data['provider'] ?? config('payments.default', 'paddle');
+        $license = $this->licenses->findByTransactionId($provider, $data['transaction_id']);
 
         if (! $license || ! $license->isActive()) {
             return response()->json([

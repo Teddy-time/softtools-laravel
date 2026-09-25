@@ -24,8 +24,9 @@ class License extends Model
         'status',
         'plan',
         'max_activations',
-        'paddle_subscription_id',
-        'paddle_transaction_id',
+        'provider',
+        'provider_subscription_id',
+        'provider_transaction_id',
         'expires_at',
         'emailed_at',
     ];

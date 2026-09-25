@@ -6,162 +6,49 @@ use App\Mail\LicenseKeyMail;
 use App\Models\License;
 use App\Models\LicenseActivation;
 use App\Models\User;
+use App\Payments\DTOs\PaymentFulfilled;
+use App\Payments\DTOs\PaymentRevoked;
+use App\Payments\PaymentProviderManager;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use Laravel\Paddle\Cashier;
 
 class LicenseService
 {
-    public function issueFromSubscriptionPayload(array $payload): ?License
+    public function __construct(
+        protected PaymentProviderManager $providers,
+    ) {}
+
+    public function fulfill(PaymentFulfilled $event): ?License
     {
-        $data = $payload['data'] ?? [];
-        $customerId = $data['customer_id'] ?? null;
-        $subscriptionId = $data['id'] ?? null;
-
-        if (! $customerId || ! $subscriptionId) {
-            return null;
-        }
-
-        $billable = Cashier::findBillable($customerId);
-
-        if (! $billable instanceof User) {
-            return null;
-        }
-
-        $priceId = $data['items'][0]['price']['id'] ?? null;
-        $plan = $this->planFromPriceId($priceId) ?? License::PLAN_MONTHLY;
-
-        $expiresAt = null;
-        if (! empty($data['current_billing_period']['ends_at'])) {
-            $expiresAt = Carbon::parse($data['current_billing_period']['ends_at'], 'UTC');
-        } elseif (! empty($data['next_billed_at'])) {
-            $expiresAt = Carbon::parse($data['next_billed_at'], 'UTC');
-        }
-
         return $this->ensureActiveLicense(
-            user: $billable,
-            plan: $plan,
-            subscriptionId: $subscriptionId,
-            transactionId: null,
-            expiresAt: $expiresAt,
+            provider: $event->provider,
+            user: $event->user,
+            plan: $event->plan,
+            subscriptionId: $event->subscriptionId,
+            transactionId: $event->transactionId,
+            expiresAt: $event->expiresAt,
         );
     }
 
-    public function issueFromTransactionPayload(array $payload): ?License
-    {
-        $data = $payload['data'] ?? [];
-        $customerId = $data['customer_id'] ?? null;
-        $transactionId = $data['id'] ?? null;
-
-        if (! $customerId || ! $transactionId) {
-            return null;
-        }
-
-        $lifetimePriceId = config('extension.paddle_price_pro_lifetime');
-        $isLifetime = false;
-
-        foreach ($data['items'] ?? [] as $item) {
-            $priceId = $item['price']['id'] ?? $item['price_id'] ?? null;
-            if ($lifetimePriceId && $priceId === $lifetimePriceId) {
-                $isLifetime = true;
-                break;
-            }
-            if ($this->planFromPriceId($priceId) === License::PLAN_LIFETIME) {
-                $isLifetime = true;
-                break;
-            }
-        }
-
-        // Subscription renewals / first charges also emit transaction.completed.
-        // Attach transaction id for checkout-success lookup; only issue for lifetime.
-        if (! $isLifetime) {
-            if (! empty($data['subscription_id'])) {
-                $license = License::query()
-                    ->where('paddle_subscription_id', $data['subscription_id'])
-                    ->where('status', License::STATUS_ACTIVE)
-                    ->first();
-
-                if ($license && ! $license->paddle_transaction_id) {
-                    $license->update(['paddle_transaction_id' => $transactionId]);
-                }
-
-                return $license;
-            }
-
-            return null;
-        }
-
-        $billable = Cashier::findBillable($customerId);
-
-        if (! $billable instanceof User) {
-            return null;
-        }
-
-        return $this->ensureActiveLicense(
-            user: $billable,
-            plan: License::PLAN_LIFETIME,
-            subscriptionId: null,
-            transactionId: $transactionId,
-            expiresAt: null,
-        );
-    }
-
-    public function revokeFromSubscriptionPayload(array $payload): void
-    {
-        $subscriptionId = $payload['data']['id'] ?? null;
-
-        if (! $subscriptionId) {
-            return;
-        }
-
-        $this->revokeActiveLicense(
-            subscriptionId: $subscriptionId,
-            transactionId: null,
-        );
-    }
-
-    /**
-     * Revoke Pro when Paddle approves a refund or chargeback.
-     *
-     * @param  array<string, mixed>  $payload
-     */
-    public function revokeFromAdjustmentPayload(array $payload): void
-    {
-        $data = $payload['data'] ?? [];
-        $status = $data['status'] ?? null;
-        $action = $data['action'] ?? null;
-
-        if ($status !== 'approved') {
-            return;
-        }
-
-        if (! in_array($action, ['refund', 'chargeback', 'chargeback_warning'], true)) {
-            return;
-        }
-
-        $this->revokeActiveLicense(
-            subscriptionId: $data['subscription_id'] ?? null,
-            transactionId: $data['transaction_id'] ?? null,
-        );
-    }
-
-    protected function revokeActiveLicense(?string $subscriptionId, ?string $transactionId): void
+    public function revoke(PaymentRevoked $event): void
     {
         $license = null;
 
-        if ($subscriptionId) {
+        if ($event->subscriptionId) {
             $license = License::query()
-                ->where('paddle_subscription_id', $subscriptionId)
+                ->where('provider', $event->provider)
+                ->where('provider_subscription_id', $event->subscriptionId)
                 ->where('status', License::STATUS_ACTIVE)
                 ->first();
         }
 
-        if (! $license && $transactionId) {
+        if (! $license && $event->transactionId) {
             $license = License::query()
-                ->where('paddle_transaction_id', $transactionId)
+                ->where('provider', $event->provider)
+                ->where('provider_transaction_id', $event->transactionId)
                 ->where('status', License::STATUS_ACTIVE)
                 ->first();
         }
@@ -174,26 +61,42 @@ class LicenseService
         $license->activations()->delete();
     }
 
+    public function attachTransactionId(string $provider, string $subscriptionId, string $transactionId): void
+    {
+        $license = License::query()
+            ->where('provider', $provider)
+            ->where('provider_subscription_id', $subscriptionId)
+            ->where('status', License::STATUS_ACTIVE)
+            ->first();
+
+        if ($license && ! $license->provider_transaction_id) {
+            $license->update(['provider_transaction_id' => $transactionId]);
+        }
+    }
+
     public function ensureActiveLicense(
+        string $provider,
         User $user,
         string $plan,
         ?string $subscriptionId,
         ?string $transactionId,
         ?Carbon $expiresAt,
     ): License {
-        return DB::transaction(function () use ($user, $plan, $subscriptionId, $transactionId, $expiresAt) {
+        return DB::transaction(function () use ($provider, $user, $plan, $subscriptionId, $transactionId, $expiresAt) {
             $license = null;
 
             if ($subscriptionId) {
                 $license = License::query()
-                    ->where('paddle_subscription_id', $subscriptionId)
+                    ->where('provider', $provider)
+                    ->where('provider_subscription_id', $subscriptionId)
                     ->lockForUpdate()
                     ->first();
             }
 
             if (! $license && $transactionId) {
                 $license = License::query()
-                    ->where('paddle_transaction_id', $transactionId)
+                    ->where('provider', $provider)
+                    ->where('provider_transaction_id', $transactionId)
                     ->lockForUpdate()
                     ->first();
             }
@@ -210,8 +113,9 @@ class LicenseService
                 $license->fill([
                     'status' => License::STATUS_ACTIVE,
                     'plan' => $plan,
-                    'paddle_subscription_id' => $subscriptionId ?? $license->paddle_subscription_id,
-                    'paddle_transaction_id' => $transactionId ?? $license->paddle_transaction_id,
+                    'provider' => $provider,
+                    'provider_subscription_id' => $subscriptionId ?? $license->provider_subscription_id,
+                    'provider_transaction_id' => $transactionId ?? $license->provider_transaction_id,
                     'expires_at' => $plan === License::PLAN_LIFETIME ? null : $expiresAt,
                     'max_activations' => $license->max_activations ?: (int) config('extension.license_max_activations', 4),
                 ]);
@@ -222,9 +126,10 @@ class LicenseService
                     'key' => $this->generateKey(),
                     'status' => License::STATUS_ACTIVE,
                     'plan' => $plan,
+                    'provider' => $provider,
                     'max_activations' => (int) config('extension.license_max_activations', 4),
-                    'paddle_subscription_id' => $subscriptionId,
-                    'paddle_transaction_id' => $transactionId,
+                    'provider_subscription_id' => $subscriptionId,
+                    'provider_transaction_id' => $transactionId,
                     'expires_at' => $plan === License::PLAN_LIFETIME ? null : $expiresAt,
                 ]);
 
@@ -232,8 +137,9 @@ class LicenseService
                     'event' => 'issued',
                     'plan' => $license->plan,
                     'email' => $user->email,
-                    'paddle_subscription_id' => $subscriptionId,
-                    'paddle_transaction_id' => $transactionId,
+                    'provider' => $provider,
+                    'provider_subscription_id' => $subscriptionId,
+                    'provider_transaction_id' => $transactionId,
                 ]);
             }
 
@@ -248,10 +154,11 @@ class LicenseService
         return License::query()->where('key', trim($key))->first();
     }
 
-    public function findByTransactionId(string $transactionId): ?License
+    public function findByTransactionId(string $provider, string $transactionId): ?License
     {
         $license = License::query()
-            ->where('paddle_transaction_id', $transactionId)
+            ->where('provider', $provider)
+            ->where('provider_transaction_id', $transactionId)
             ->where('status', License::STATUS_ACTIVE)
             ->first();
 
@@ -259,19 +166,7 @@ class LicenseService
             return $license;
         }
 
-        $transaction = Cashier::$transactionModel::query()
-            ->where('paddle_id', $transactionId)
-            ->first();
-
-        if (! $transaction?->billable) {
-            return null;
-        }
-
-        return License::query()
-            ->where('user_id', $transaction->billable->id)
-            ->where('status', License::STATUS_ACTIVE)
-            ->latest('id')
-            ->first();
+        return $this->providers->get($provider)?->resolveLicenseByTransactionId($transactionId);
     }
 
     /**
@@ -362,21 +257,6 @@ class LicenseService
         } while (License::query()->where('key', $key)->exists());
 
         return $key;
-    }
-
-    public function planFromPriceId(?string $priceId): ?string
-    {
-        if (! $priceId) {
-            return null;
-        }
-
-        return match ($priceId) {
-            config('extension.paddle_price_pro_monthly') => License::PLAN_MONTHLY,
-            config('extension.paddle_price_pro_yearly') => License::PLAN_YEARLY,
-            config('extension.paddle_price_pro_lifetime') => License::PLAN_LIFETIME,
-            config('extension.paddle_price_pro_test') => License::PLAN_MONTHLY,
-            default => null,
-        };
     }
 
     /**

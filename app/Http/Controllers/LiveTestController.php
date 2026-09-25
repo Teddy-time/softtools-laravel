@@ -2,19 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Payments\PaymentProviderManager;
+use App\Payments\Providers\Paddle\PaddlePaymentProvider;
 use Illuminate\View\View;
-use Laravel\Paddle\Checkout;
 
 class LiveTestController extends Controller
 {
+    public function __construct(
+        protected PaymentProviderManager $payments,
+    ) {}
+
     public function show(): View
     {
-        $priceId = config('extension.paddle_price_pro_test');
         $checkout = null;
 
-        if (filled($priceId)) {
-            $checkout = Checkout::guest([$priceId])
-                ->returnTo(route('checkout.success'));
+        if ($this->payments->isEnabled(PaddlePaymentProvider::NAME)) {
+            $checkout = $this->payments->require(PaddlePaymentProvider::NAME)->checkout('test');
         }
 
         return view('pages.livetest', [

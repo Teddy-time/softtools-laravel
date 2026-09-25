@@ -2,8 +2,7 @@
     $sectionId = $sectionId ?? 'pricing';
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $underVerification = config('extension.under_verification', false);
-    // Store install stays gated while Google verifies; sandbox still allows Paddle test purchases.
-    $gateProCheckout = $underVerification && ! config('cashier.sandbox');
+    $gateProCheckout = $gateProCheckout ?? ($underVerification);
 
     $checkoutMonthly = $checkoutMonthly ?? null;
     $checkoutYearly = $checkoutYearly ?? null;
@@ -117,14 +116,12 @@
                                 data-verification-modal-open>
                             Get Pro — $6.99/mo
                         </button>
-                    @elseif ($checkoutMonthly)
-                        <x-paddle-button :checkout="$checkoutMonthly" class="{{ $btnSolid }}">
-                            Get Pro — $6.99/mo
-                        </x-paddle-button>
                     @else
-                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
-                            Get Pro — $6.99/mo
-                        </span>
+                        @include('payments.checkout-button', [
+                            'checkout' => $checkoutMonthly,
+                            'label' => 'Get Pro — $6.99/mo',
+                            'class' => $btnSolid,
+                        ])
                     @endif
                 </div>
             </div>
@@ -161,14 +158,12 @@
                                 data-verification-modal-open>
                             Get Pro — $49/yr
                         </button>
-                    @elseif ($checkoutYearly)
-                        <x-paddle-button :checkout="$checkoutYearly" class="{{ $btnSolid }}">
-                            Get Pro — $49/yr
-                        </x-paddle-button>
                     @else
-                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
-                            Get Pro — $49/yr
-                        </span>
+                        @include('payments.checkout-button', [
+                            'checkout' => $checkoutYearly,
+                            'label' => 'Get Pro — $49/yr',
+                            'class' => $btnSolid,
+                        ])
                     @endif
                 </div>
             </div>
@@ -202,14 +197,12 @@
                                 data-verification-modal-open>
                             Get Lifetime — $79
                         </button>
-                    @elseif ($checkoutLifetime)
-                        <x-paddle-button :checkout="$checkoutLifetime" class="{{ $btnSolid }}">
-                            Get Lifetime — $79
-                        </x-paddle-button>
                     @else
-                        <span class="{{ $btnSolid }} opacity-50 cursor-not-allowed" aria-disabled="true">
-                            Get Lifetime — $79
-                        </span>
+                        @include('payments.checkout-button', [
+                            'checkout' => $checkoutLifetime,
+                            'label' => 'Get Lifetime — $79',
+                            'class' => $btnSolid,
+                        ])
                     @endif
                 </div>
             </div>
