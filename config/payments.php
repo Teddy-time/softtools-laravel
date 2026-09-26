@@ -2,10 +2,10 @@
 
 $providers = array_values(array_filter(array_map(
     static fn (string $name): string => strtolower(trim($name)),
-    explode(',', (string) env('PAYMENT_PROVIDERS', 'paddle'))
+    explode(',', (string) env('PAYMENT_PROVIDERS', 'polar'))
 )));
 
-$default = strtolower(trim((string) env('PAYMENT_DEFAULT', 'paddle')));
+$default = strtolower(trim((string) env('PAYMENT_DEFAULT', 'polar')));
 
 return [
 
@@ -49,9 +49,9 @@ return [
     |
     */
 
-    'providers' => $providers ?: ['paddle'],
+    'providers' => $providers ?: ['polar'],
 
-    'default' => $default !== '' ? $default : 'paddle',
+    'default' => $default !== '' ? $default : 'polar',
 
     /*
     |--------------------------------------------------------------------------
@@ -60,6 +60,7 @@ return [
     |
     | Price IDs from the Paddle catalog. Cashier still reads PADDLE_CLIENT_SIDE_TOKEN,
     | PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET, and PADDLE_SANDBOX from the environment.
+    | Kept available — set PAYMENT_PROVIDERS=paddle and PAYMENT_DEFAULT=paddle to re-enable.
     |
     */
 
@@ -68,6 +69,28 @@ return [
         'price_yearly' => env('PADDLE_PRICE_PRO_YEARLY'),
         'price_lifetime' => env('PADDLE_PRICE_PRO_LIFETIME'),
         'price_test' => env('PADDLE_PRICE_PRO_TEST'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Polar.sh
+    |--------------------------------------------------------------------------
+    |
+    | Product IDs from the Polar catalog. Use sandbox.polar.sh + POLAR_SERVER=sandbox
+    | for testing; switch to production credentials when going live.
+    | API calls use Laravel HTTP (official Polar REST API) — not the abandoned
+    | Speakeasy polar-sh/sdk Composer package. Webhooks use standard-webhooks.
+    |
+    */
+
+    'polar' => [
+        'access_token' => env('POLAR_ACCESS_TOKEN'),
+        'webhook_secret' => env('POLAR_WEBHOOK_SECRET'),
+        'server' => strtolower(trim((string) env('POLAR_SERVER', 'sandbox'))) ?: 'sandbox',
+        'product_monthly' => env('POLAR_PRODUCT_PRO_MONTHLY'),
+        'product_yearly' => env('POLAR_PRODUCT_PRO_YEARLY'),
+        'product_lifetime' => env('POLAR_PRODUCT_PRO_LIFETIME'),
+        'product_test' => env('POLAR_PRODUCT_PRO_TEST'),
     ],
 
 ];

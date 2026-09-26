@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Payments\PaymentProviderManager;
-use App\Payments\Providers\Paddle\PaddlePaymentProvider;
 use Illuminate\View\View;
 
 class LiveTestController extends Controller
@@ -16,8 +15,11 @@ class LiveTestController extends Controller
     {
         $checkout = null;
 
-        if ($this->payments->isEnabled(PaddlePaymentProvider::NAME)) {
-            $checkout = $this->payments->require(PaddlePaymentProvider::NAME)->checkout('test');
+        try {
+            $provider = $this->payments->default();
+            $checkout = $provider->checkout('test');
+        } catch (\Throwable) {
+            $checkout = null;
         }
 
         return view('pages.livetest', [

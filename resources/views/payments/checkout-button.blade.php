@@ -8,6 +8,10 @@
     <x-paddle-button :checkout="$checkout->payload" class="{{ $class }}">
         {{ $label }}
     </x-paddle-button>
+@elseif ($checkout?->isReady() && $checkout->provider === 'polar')
+    <a href="{{ route('polar.checkout', ['plan' => $checkout->plan]) }}" class="{{ $class }}">
+        {{ $label }}
+    </a>
 @elseif ($checkout?->isReady())
     {{-- Add a branch here when registering another payment provider. --}}
     <span class="{{ $class }} opacity-50 cursor-not-allowed" aria-disabled="true">

@@ -26,8 +26,10 @@ class PricingController extends Controller
 
     public function success(Request $request): View
     {
-        $transactionId = $request->query('_ptxn') ?: $request->query('transaction_id');
-        $provider = $request->query('provider') ?: config('payments.default', 'paddle');
+        $transactionId = $request->query('_ptxn')
+            ?: $request->query('transaction_id')
+            ?: $request->query('checkout_id');
+        $provider = $request->query('provider') ?: config('payments.default', 'polar');
         $licenseKey = null;
 
         if (is_string($transactionId) && $transactionId !== '' && is_string($provider) && $provider !== '') {
@@ -39,7 +41,7 @@ class PricingController extends Controller
 
         return view('pages.checkout-success', [
             'transactionId' => is_string($transactionId) ? $transactionId : null,
-            'provider' => is_string($provider) ? $provider : config('payments.default', 'paddle'),
+            'provider' => is_string($provider) ? $provider : config('payments.default', 'polar'),
             'licenseKey' => $licenseKey,
         ]);
     }

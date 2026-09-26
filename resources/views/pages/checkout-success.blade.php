@@ -62,7 +62,7 @@
 <script>
 (() => {
     const transactionId = @json($transactionId);
-    const provider = @json($provider ?? config('payments.default', 'paddle'));
+    const provider = @json($provider ?? config('payments.default', 'polar'));
     const keyEl = document.getElementById('license-key');
     const pendingEl = document.getElementById('license-pending');
     const hintEl = document.getElementById('license-hint');

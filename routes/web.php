@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PaddleWebhookController;
+use App\Http\Controllers\PolarCheckoutController;
+use App\Http\Controllers\PolarWebhookController;
 use App\Http\Controllers\PricingController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +15,14 @@ Route::get('/checkout/success', [PricingController::class, 'success'])->name('ch
 
 if (in_array('paddle', config('payments.providers', []), true)) {
     Route::post('paddle/webhook', PaddleWebhookController::class)->name('cashier.webhook');
+}
+
+if (in_array('polar', config('payments.providers', []), true)) {
+    Route::get('polar/checkout/{plan}', [PolarCheckoutController::class, 'start'])
+        ->whereIn('plan', ['monthly', 'yearly', 'lifetime', 'test'])
+        ->middleware('throttle:30,1')
+        ->name('polar.checkout');
+    Route::post('polar/webhook', PolarWebhookController::class)->name('polar.webhook');
 }
 
 Route::view('/reviews', 'pages.reviews')->name('reviews');

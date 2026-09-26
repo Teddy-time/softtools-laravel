@@ -9,7 +9,8 @@
         "php": "^8.3",
         "laravel/cashier-paddle": "^2.8",
         "laravel/framework": "^13.8",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "standard-webhooks/standard-webhooks": "^1.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

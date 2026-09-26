@@ -11,7 +11,7 @@ $csrfExcept = array_values(array_filter(array_map(
 
         return $name !== '' ? $name.'/*' : '';
     },
-    explode(',', (string) env('PAYMENT_PROVIDERS', 'paddle'))
+    explode(',', (string) env('PAYMENT_PROVIDERS', 'polar'))
 )));
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -22,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) use ($csrfExcept): void {
-        $middleware->validateCsrfTokens(except: $csrfExcept ?: ['paddle/*']);
+        $middleware->validateCsrfTokens(except: $csrfExcept ?: ['polar/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
