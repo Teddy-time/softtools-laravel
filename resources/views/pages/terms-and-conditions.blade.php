@@ -23,7 +23,7 @@
                 <p class="text-muted mb-6">We grant you a limited, non-exclusive, non-transferable license to use the extension for personal or business purposes according to your selected plan.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">3. Payments & Subscriptions</h2>
-                <p class="text-muted mb-6">Paid plans are billed according to the pricing displayed at checkout. Payments are processed by Paddle as the merchant of record. Refund eligibility is described in our <a href="{{ route('refund-policy') }}" class="text-primary hover:underline">Refund Policy</a>. You may cancel recurring subscriptions at any time through your Paddle receipt link or buyer portal to prevent future renewals.</p>
+                <p class="text-muted mb-6">Paid plans are billed according to the pricing displayed at checkout. Payments are processed by Polar (Polar Software, Inc.) as the merchant of record. Refund eligibility is described in our <a href="{{ route('refund-policy') }}" class="text-primary hover:underline">Refund Policy</a>. You may cancel recurring subscriptions at any time through the Polar customer portal linked in your purchase confirmation email to prevent future renewals.</p>
 
                 <h2 class="text-2xl font-semibold text-black mb-4">4. Prohibited Use</h2>
                 <p class="text-muted mb-6">You may not reverse-engineer, distribute, or resell the extension. You may not use the extension for illegal activities.</p>

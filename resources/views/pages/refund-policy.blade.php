@@ -22,13 +22,13 @@
                     Refund Policy
                 </h1>
                 <p class="text-base md:text-lg font-medium text-muted leading-7 max-w-2xl mx-auto">
-                    First Pro purchases can be refunded within 14 days. Renewals are not refundable—cancel before your renewal date. Payments are processed by Paddle as merchant of record.
+                    First Pro purchases can be refunded within 14 days. Renewals are not refundable—cancel before your renewal date. Payments are processed by Polar as merchant of record.
                 </p>
                 <div class="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
                     <i data-lucide="receipt" class="h-4 w-4 text-primary"></i>
-                    <span>Effective Date: September 17, 2026</span>
+                    <span>Effective Date: September 26, 2026</span>
                     <span class="text-gray-300">•</span>
-                    <span>Version 1.0</span>
+                    <span>Version 1.1</span>
                 </div>
             </div>
         </div>
@@ -43,7 +43,7 @@
                         <span class="text-primary text-lg font-mono">1.</span> Overview
                     </h2>
                     <p class="mb-3">
-                        SoftTools sells <strong class="text-gray-900">AI Folders</strong> Pro plans (Monthly, Yearly, and Lifetime). Purchases are processed by <strong class="text-gray-900">Paddle.com Market Limited</strong> (“Paddle”), who is the merchant of record for payment, invoicing, tax, and refunds.
+                        SoftTools sells <strong class="text-gray-900">AI Folders</strong> Pro plans (Monthly, Yearly, and Lifetime). Purchases are processed by <strong class="text-gray-900">Polar Software, Inc.</strong> (“Polar”), who is the merchant of record for payment, invoicing, tax, and refunds.
                     </p>
                     <p>
                         This policy explains when refunds are available, how to request one, and what happens to your Pro license after a refund is approved.
@@ -82,7 +82,7 @@
                         <span class="text-primary text-lg font-mono">4.</span> Renewal Charges
                     </h2>
                     <p class="mb-3">
-                        Monthly and Yearly subscriptions renew automatically. Renewal charges are <strong class="text-gray-900">not refundable</strong> under the 14-day guarantee. To avoid a renewal charge, cancel before your renewal date through the Paddle customer portal linked in your purchase confirmation email.
+                        Monthly and Yearly subscriptions renew automatically. Renewal charges are <strong class="text-gray-900">not refundable</strong> under the 14-day guarantee. To avoid a renewal charge, cancel before your renewal date through the Polar customer portal linked in your purchase confirmation email.
                     </p>
                     <p>
                         Cancellation stops future billing. You keep Pro access until the end of the period you already paid for, unless a refund is approved for that charge under this policy.
@@ -117,13 +117,13 @@
                             with the email used at checkout and your order or receipt details, <strong class="text-gray-900">and/or</strong>
                         </li>
                         <li>
-                            Request a refund through Paddle at
-                            <a href="https://paddle.net" class="text-primary font-medium hover:underline" target="_blank" rel="noopener">paddle.net</a>
-                            using your purchase email.
+                            You may also contact Polar support at
+                            <a href="mailto:support@polar.sh" class="text-primary font-medium hover:underline">support@polar.sh</a>
+                            regarding payment or invoice questions.
                         </li>
                     </ol>
                     <p>
-                        We aim to respond within 5 business days. Approved refunds are processed by Paddle to your original payment method and typically appear within 5–10 business days, depending on your bank or card issuer.
+                        We aim to respond within 5 business days. Approved refunds are processed by Polar to your original payment method and typically appear within 5–10 business days, depending on your bank or card issuer.
                     </p>
                 </section>
 

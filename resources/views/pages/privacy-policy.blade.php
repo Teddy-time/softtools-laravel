@@ -98,7 +98,7 @@
                         <div>
                             <h3 class="text-sm font-semibold text-gray-900">No SoftTools Account Required</h3>
                             <p class="text-xs text-muted mt-1 leading-relaxed">
-                                You can install and use the free extension without creating a SoftTools account. Optional Pro purchases are handled by Paddle; license checks use only a key and device ID.
+                                You can install and use the free extension without creating a SoftTools account. Optional Pro purchases are handled by Polar; license checks use only a key and device ID.
                             </p>
                         </div>
                     </div>
@@ -315,16 +315,16 @@
 
                     <div class="space-y-4 text-sm text-gray-700">
                         <div class="p-4 rounded-xl border border-gray-100 bg-white">
-                            <h3 class="font-semibold text-gray-900 mb-1">Payment Processing (Paddle as Merchant of Record)</h3>
+                            <h3 class="font-semibold text-gray-900 mb-1">Payment Processing (Polar as Merchant of Record)</h3>
                             <p class="text-muted leading-relaxed">
-                                Checkout is handled by <strong>Paddle</strong>, our Merchant of Record. Paddle processes payment, taxes, and related compliance. <strong>SoftTools does not store your card numbers</strong> (card data is handled by Paddle under its own policies and PCI obligations).
+                                Checkout is handled by <strong>Polar</strong> (<strong>Polar Software, Inc.</strong>), our Merchant of Record. Polar processes payment, taxes, and related compliance. <strong>SoftTools does not store your card numbers</strong> (card data is handled by Polar under its own policies and PCI obligations).
                             </p>
                         </div>
 
                         <div class="p-4 rounded-xl border border-gray-100 bg-white">
                             <h3 class="font-semibold text-gray-900 mb-1">Customer Email & Order Information</h3>
                             <p class="text-muted leading-relaxed">
-                                When a purchase succeeds, Paddle provides SoftTools with order information such as your email address, order ID, and plan so we can deliver your license key, send receipts, and help you recover a lost key.
+                                When a purchase succeeds, Polar provides SoftTools with order information such as your email address, order ID, and plan so we can deliver your license key, send receipts, and help you recover a lost key.
                             </p>
                         </div>
 
@@ -363,7 +363,7 @@
                         Local folder and prompt data remain under your control on your device as described in section 04.
                     </p>
                     <ul class="list-disc list-inside space-y-2 mb-4 text-gray-700">
-                        <li><strong>License records:</strong> SoftTools retains license keys, associated order/email information from Paddle, and device activation records as needed to provide the product and meet tax or legal recordkeeping requirements.</li>
+                        <li><strong>License records:</strong> SoftTools retains license keys, associated order/email information from Polar, and device activation records as needed to provide the product and meet tax or legal recordkeeping requirements.</li>
                         <li><strong>Deletion requests:</strong> If you purchased Pro and want your transaction or email record removed from our active systems where legally permitted, email <a href="mailto:{{ config('contact.email') }}" class="text-primary hover:underline">{{ config('contact.email') }}</a> and we will process the request subject to applicable law.</li>
                     </ul>
                 </section>
