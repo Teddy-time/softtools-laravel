@@ -4,7 +4,7 @@
 @php
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $edgeStoreUrl = config('extension.edge_store_url', '#');
-    $showEdge = $showEdge ?? config('extension.show_edge_store', false);
+    $showEdge = $showEdge ?? config('extension.show_edge_store', true);
     $underVerification = config('extension.under_verification', false);
     $size = $size ?? 'md'; // md | lg
     $isLg = $size === 'lg';
@@ -45,12 +45,8 @@
 </a>
 
 @if($showEdge)
-<a href="{{ $underVerification ? '#' : $edgeStoreUrl }}"
-   @if($underVerification)
-       data-verification-modal-open
-       role="button"
-       onclick="event.preventDefault()"
-   @elseif($edgeStoreUrl !== '#')
+<a href="{{ $edgeStoreUrl }}"
+   @if($edgeStoreUrl !== '#')
        target="_blank" rel="noopener"
    @endif
    class="store-badge inline-flex items-center {{ $badgeClass }} rounded-[10px] text-white no-underline shadow-md transition-all duration-200 hover:shadow-lg hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"

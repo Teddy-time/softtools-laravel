@@ -40,7 +40,7 @@
                         <span class="text-xl font-bold text-primary">1</span>
                     </div>
                     <h3 class="text-xl font-semibold text-black">Click Install</h3>
-                    @if(config('extension.show_edge_store', false))
+                    @if(config('extension.show_edge_store', true))
                         <p class="text-muted mt-2">Click the Chrome Web Store or Edge Add-ons button above.</p>
                     @else
                         <p class="text-muted mt-2">Click the Chrome Web Store button above.</p>

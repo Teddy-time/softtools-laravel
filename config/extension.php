@@ -13,7 +13,7 @@ return [
 
     'chrome_store_url' => env('CHROME_STORE_URL', '#'),
     'edge_store_url' => env('EDGE_STORE_URL', '#'),
-    'show_edge_store' => env('SHOW_EDGE_STORE', false),
+    'show_edge_store' => env('SHOW_EDGE_STORE', true),
 
     /*
     |--------------------------------------------------------------------------
