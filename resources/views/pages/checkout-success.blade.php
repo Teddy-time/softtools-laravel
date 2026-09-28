@@ -25,17 +25,17 @@
                     <p class="text-sm font-semibold text-black">Your license key</p>
                     @if ($licenseKey)
                         <p id="license-key" class="mt-3 font-mono text-lg tracking-wide text-black break-all">{{ $licenseKey }}</p>
-                        <p id="license-hint" class="mt-2 text-sm text-muted">The same key was sent to your checkout email.</p>
+                        <p id="license-hint" class="mt-2 text-sm text-muted">The same key was sent to your checkout email. Not in your inbox? Check your spam or junk folder.</p>
                     @elseif ($transactionId)
                         <p id="license-key" class="mt-3 font-mono text-lg tracking-wide text-black break-all hidden"></p>
                         <p id="license-pending" class="mt-3 text-sm text-muted">Preparing your key… this usually takes a few seconds.</p>
-                        <p id="license-hint" class="mt-2 text-sm text-muted hidden">The same key was sent to your checkout email.</p>
+                        <p id="license-hint" class="mt-2 text-sm text-muted hidden">The same key was sent to your checkout email. Not in your inbox? Check your spam or junk folder.</p>
                         <p id="license-fallback" class="mt-3 text-sm text-muted hidden">
-                            Check your email for the license key. If it hasn’t arrived in a few minutes, contact support with your purchase email.
+                            Check your email for the license key, including your spam or junk folder. If it hasn’t arrived in a few minutes, contact support with your purchase email.
                         </p>
                     @else
                         <p class="mt-3 text-sm text-muted">
-                            Check your email for the license key. If it hasn’t arrived in a few minutes, contact support with your purchase email.
+                            Check your email for the license key, including your spam or junk folder. If it hasn’t arrived in a few minutes, contact support with your purchase email.
                         </p>
                     @endif
                 </div>
