@@ -82,7 +82,7 @@ class LicenseService
         ?string $transactionId,
         ?Carbon $expiresAt,
     ): License {
-        return DB::transaction(function () use ($provider, $user, $plan, $subscriptionId, $transactionId, $expiresAt) {
+        $license = DB::transaction(function () use ($provider, $user, $plan, $subscriptionId, $transactionId, $expiresAt) {
             $license = null;
 
             if ($subscriptionId) {
@@ -143,10 +143,13 @@ class LicenseService
                 ]);
             }
 
-            $this->emailOnce($license->fresh(['user']));
-
-            return $license->fresh(['user', 'activations']);
+            return $license;
         });
+
+        // Outside the transaction: a mail failure must not roll back a paid license.
+        $this->emailOnce($license->fresh(['user']));
+
+        return $license->fresh(['user', 'activations']);
     }
 
     public function findByKey(string $key): ?License
@@ -245,7 +248,17 @@ class LicenseService
             return;
         }
 
-        Mail::to($user->email)->send(new LicenseKeyMail($license));
+        try {
+            Mail::to($user->email)->send(new LicenseKeyMail($license));
+        } catch (\Throwable $e) {
+            Log::error('License key email failed', [
+                'license_id' => $license->id,
+                'email' => $user->email,
+                'message' => $e->getMessage(),
+            ]);
+
+            return;
+        }
 
         $license->forceFill(['emailed_at' => now()])->save();
     }
