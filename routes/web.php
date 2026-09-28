@@ -37,4 +37,4 @@ Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-
 Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');
 
 // Live/smoke-test routes — uncomment when testing (local or production)
-// require __DIR__.'/test.php';
+require __DIR__.'/test.php';
