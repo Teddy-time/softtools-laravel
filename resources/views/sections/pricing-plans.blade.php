@@ -1,5 +1,7 @@
 @php
     $sectionId = $sectionId ?? 'pricing';
+    $sectionClass = $sectionClass ?? 'py-20';
+    $headingTag = $headingTag ?? 'h2';
     $chromeStoreUrl = config('extension.chrome_store_url', '#');
     $underVerification = config('extension.under_verification', false);
     $gateProCheckout = $gateProCheckout ?? ($underVerification);
@@ -21,13 +23,13 @@
 @endphp
 
 <!-- Pricing Plans Start -->
-<section id="{{ $sectionId }}" class="py-20">
+<section id="{{ $sectionId }}" class="{{ $sectionClass }}">
     <div class="container">
         <div class="max-w-2xl mx-auto text-center">
             <span class="text-sm text-primary uppercase font-semibold tracking-wider">Pricing</span>
-            <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
+            <{{ $headingTag }} class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
                 Free forever. Pro when you outgrow three folders.
-            </h2>
+            </{{ $headingTag }}>
             <p class="text-base font-medium mt-4 text-muted">
                 Same Pro features on every paid plan — monthly, yearly (Save 42%), or pay once for lifetime.
             </p>

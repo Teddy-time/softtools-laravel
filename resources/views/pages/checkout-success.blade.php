@@ -18,16 +18,32 @@
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider">You're Pro</span>
                 <h1 class="text-4xl md:text-6xl/tight font-bold text-black mt-6">Thanks for upgrading</h1>
                 <p class="text-lg text-muted mt-5">
-                    Your payment went through. We’ve emailed your license key — paste it into the AI Folders extension Settings to unlock Pro (up to 4 devices).
+                    Your payment went through. We’ve emailed your license key. To unlock Pro (up to 4 devices), open AI Folders on ChatGPT, Claude, or Gemini, click Activate at the top of the folder panel, and paste your key under “Already purchased?”.
                 </p>
+
+                @php
+                    $copyButtonClass = 'shrink-0 inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-black hover:border-primary hover:text-primary transition-colors duration-300';
+                @endphp
 
                 <div id="license-panel" class="mt-8 rounded-lg border border-slate-200 bg-white/90 px-6 py-5 text-left shadow-sm">
                     <p class="text-sm font-semibold text-black">Your license key</p>
                     @if ($licenseKey)
-                        <p id="license-key" class="mt-3 font-mono text-lg tracking-wide text-black break-all">{{ $licenseKey }}</p>
+                        <div id="license-key-row" class="mt-3 flex items-center gap-3">
+                            <p id="license-key" class="flex-1 min-w-0 font-mono text-lg tracking-wide text-black break-all">{{ $licenseKey }}</p>
+                            <button type="button" id="license-copy" class="{{ $copyButtonClass }}">
+                                <i data-lucide="copy" class="h-4 w-4"></i>
+                                <span data-copy-label aria-live="polite">Copy key</span>
+                            </button>
+                        </div>
                         <p id="license-hint" class="mt-2 text-sm text-muted">The same key was sent to your checkout email. Not in your inbox? Check your spam or junk folder.</p>
                     @elseif ($transactionId)
-                        <p id="license-key" class="mt-3 font-mono text-lg tracking-wide text-black break-all hidden"></p>
+                        <div id="license-key-row" class="mt-3 flex items-center gap-3 hidden">
+                            <p id="license-key" class="flex-1 min-w-0 font-mono text-lg tracking-wide text-black break-all"></p>
+                            <button type="button" id="license-copy" class="{{ $copyButtonClass }}">
+                                <i data-lucide="copy" class="h-4 w-4"></i>
+                                <span data-copy-label aria-live="polite">Copy key</span>
+                            </button>
+                        </div>
                         <p id="license-pending" class="mt-3 text-sm text-muted">Preparing your key… this usually takes a few seconds.</p>
                         <p id="license-hint" class="mt-2 text-sm text-muted hidden">The same key was sent to your checkout email. Not in your inbox? Check your spam or junk folder.</p>
                         <p id="license-fallback" class="mt-3 text-sm text-muted hidden">
@@ -57,6 +73,60 @@
     @include('partials.footer')
 @endsection
 
+@if ($licenseKey || $transactionId)
+@push('scripts')
+<script>
+(() => {
+    const keyEl = document.getElementById('license-key');
+    const copyBtn = document.getElementById('license-copy');
+    const labelEl = copyBtn?.querySelector('[data-copy-label]');
+    if (!keyEl || !copyBtn || !labelEl) return;
+
+    const defaultLabel = labelEl.textContent;
+    let resetTimer = null;
+
+    function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            return document.execCommand('copy');
+        } finally {
+            textarea.remove();
+        }
+    }
+
+    copyBtn.addEventListener('click', async () => {
+        const key = keyEl.textContent.trim();
+        if (!key) return;
+
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(key);
+                copied = true;
+            } catch (e) {}
+        }
+        if (!copied) {
+            copied = fallbackCopy(key);
+        }
+        if (!copied) return;
+
+        labelEl.textContent = 'Copied';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+            labelEl.textContent = defaultLabel;
+        }, 2000);
+    });
+})();
+</script>
+@endpush
+@endif
+
 @if (! $licenseKey && $transactionId)
 @push('scripts')
 <script>
@@ -64,6 +134,7 @@
     const transactionId = @json($transactionId);
     const provider = @json($provider ?? config('payments.default', 'polar'));
     const keyEl = document.getElementById('license-key');
+    const keyRowEl = document.getElementById('license-key-row');
     const pendingEl = document.getElementById('license-pending');
     const hintEl = document.getElementById('license-hint');
     const fallbackEl = document.getElementById('license-fallback');
@@ -83,7 +154,7 @@
             const data = await res.json();
             if (data.ok && data.license?.key) {
                 keyEl.textContent = data.license.key;
-                keyEl.classList.remove('hidden');
+                keyRowEl.classList.remove('hidden');
                 pendingEl?.classList.add('hidden');
                 hintEl?.classList.remove('hidden');
                 return;

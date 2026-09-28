@@ -5,9 +5,10 @@
 @section('content')
     @include('partials.nav-dark')
 
-    @include('sections.pricing-hero')
     @include('sections.pricing-plans', [
         'sectionId' => 'plans',
+        'sectionClass' => 'pt-32 pb-20 md:pt-40',
+        'headingTag' => 'h1',
         'checkoutMonthly' => $checkoutMonthly,
         'checkoutYearly' => $checkoutYearly,
         'checkoutLifetime' => $checkoutLifetime,
