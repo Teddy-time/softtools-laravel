@@ -1,6 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Purchase Complete')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     @include('partials.nav-dark')

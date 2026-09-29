@@ -33,6 +33,7 @@
                         class="w-full h-auto max-h-[560px] object-cover object-center"
                         width="1456"
                         height="815"
+                        fetchpriority="high"
                     >
                 </div>
             </div>

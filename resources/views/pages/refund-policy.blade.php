@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
-@section('title', 'Refund Policy — AI Folders')
+@section('title', 'Refund Policy')
+@section('meta_description', 'First AI Folders Pro purchases can be refunded within 14 days, no reason needed. Renewals are not refundable, so cancel before your renewal date.')
+@section('breadcrumb', 'Refund Policy')
 
 @section('content')
     @include('partials.nav-dark')

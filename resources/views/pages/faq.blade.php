@@ -1,6 +1,12 @@
 @extends('layouts.base')
 
-@section('title', 'FAQ — AI Folders Help Center')
+@section('title', 'FAQ: Platforms, Limits, Prompts & Backup')
+@section('meta_description', 'Answers about AI Folders: supported platforms, Free and Pro limits, prompt management, backup and restore, cloud sync, and search for ChatGPT, Claude, and Gemini.')
+@section('breadcrumb', 'FAQ')
+
+@push('structured-data')
+    @include('partials.schema.faq', ['items' => config('faq')])
+@endpush
 
 @section('content')
     @include('partials.nav-dark')

@@ -18,6 +18,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-black mt-4">ChatGPT</h3>
                 <p class="text-sm text-muted mt-2">Folders and prompts right in the ChatGPT sidebar.</p>
+                <a href="{{ route('platform', 'chatgpt') }}" class="text-sm font-medium text-primary hover:underline underline-offset-4 mt-3">ChatGPT folders →</a>
             </div>
             <div class="flex flex-col items-center text-center py-6 px-4">
                 <div class="flex items-center justify-center h-14 w-14 rounded-full bg-primary/10 border border-primary/20">
@@ -25,6 +26,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-black mt-4">Gemini</h3>
                 <p class="text-sm text-muted mt-2">The same organizer for Google Gemini chats.</p>
+                <a href="{{ route('platform', 'gemini') }}" class="text-sm font-medium text-primary hover:underline underline-offset-4 mt-3">Gemini folders →</a>
             </div>
             <div class="flex flex-col items-center text-center py-6 px-4">
                 <div class="flex items-center justify-center h-14 w-14 rounded-full bg-primary/10 border border-primary/20">
@@ -32,6 +34,7 @@
                 </div>
                 <h3 class="text-lg font-semibold text-black mt-4">Claude</h3>
                 <p class="text-sm text-muted mt-2">Keep Claude conversations structured and findable.</p>
+                <a href="{{ route('platform', 'claude') }}" class="text-sm font-medium text-primary hover:underline underline-offset-4 mt-3">Claude folders →</a>
             </div>
         </div>
     </div>

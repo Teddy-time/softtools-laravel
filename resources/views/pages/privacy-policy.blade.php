@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
-@section('title', 'Privacy Policy — AI Folders')
+@section('title', 'Privacy Policy')
+@section('meta_description', 'How AI Folders handles your data: folders and chats stay in your browser, and SoftTools servers only receive license activation details for Pro.')
+@section('breadcrumb', 'Privacy Policy')
 
 @section('content')
     <!-- Navbar Start -->

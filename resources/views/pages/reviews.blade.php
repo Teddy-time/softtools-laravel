@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
-@section('title', 'Reviews — What users say about AI Folders')
+@section('title', 'Reviews: What Users Say')
+@section('meta_description', 'Read how developers, writers, researchers, and students use AI Folders to organize ChatGPT, Claude, and Gemini chats into folders and reuse their prompts.')
+@section('breadcrumb', 'Reviews')
 
 @section('content')
     @include('partials.nav-dark')

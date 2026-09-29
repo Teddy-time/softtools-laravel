@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
-@section('title', 'Download')
+@section('title', 'Download for Chrome & Edge')
+@section('meta_description', 'Install AI Folders free from the Chrome Web Store or Edge Add-ons. No signup needed: open ChatGPT, Claude, or Gemini and start organizing your chats into folders.')
+@section('breadcrumb', 'Download')
 
 @section('content')
     <!-- Navbar Start -->
@@ -58,7 +60,7 @@
                         <span class="text-xl font-bold text-primary">3</span>
                     </div>
                     <h3 class="text-xl font-semibold text-black">Start Using</h3>
-                    <p class="text-muted mt-2">Open ChatGPT, Gemini, Claude, or Grok and start organizing.</p>
+                    <p class="text-muted mt-2">Open ChatGPT, Gemini, or Claude and start organizing.</p>
                 </div>
             </div>
         </div>

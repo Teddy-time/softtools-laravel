@@ -1,6 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Live payment test')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     <section class="min-h-screen flex items-center justify-center bg-slate-50 px-4">

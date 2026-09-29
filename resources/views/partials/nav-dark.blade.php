@@ -5,7 +5,7 @@
         <div class="flex lg:flex-nowrap flex-wrap items-center">
 
             <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <img src="/images/logo.png" class="h-9 flex" alt="AI Folders">
+                <img src="/images/logo.png" class="h-9 flex" alt="AI Folders" width="36" height="36">
                 <span class="text-lg font-bold text-dark tracking-tight hidden sm:inline">AI Folders</span>
             </a>
 

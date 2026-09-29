@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Disallow: /checkout/
+Disallow: /api/
+Disallow: /polar/
+Disallow: /paddle/
+
+Sitemap: https://www.softtools.dev/sitemap.xml

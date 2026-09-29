@@ -4,8 +4,8 @@
 
         <div class="flex lg:flex-nowrap flex-wrap items-center">
 
-            <a href="index-1.html" class="flex items-center">
-                <img src="/images/logo.png" class="h-9 flex">
+            <a href="{{ route('home') }}" class="flex items-center">
+                <img src="/images/logo.png" class="h-9 flex" alt="AI Folders" width="36" height="36">
             </a>
 
             <div class="lg:hidden flex items-center ms-auto px-2.5">

@@ -39,14 +39,14 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/sidebar-panel.png" alt="AI Folders nested folders in the sidebar" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+                <img src="/images/product/sidebar-panel.png" width="599" height="501" loading="lazy" decoding="async" alt="AI Folders nested, color-coded folders in the Claude sidebar" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
         </div>
 
         {{-- Floating panel --}}
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/floating-panel.png" alt="AI Folders floating folders popup" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+                <img src="/images/product/floating-panel.png" width="1330" height="713" loading="lazy" decoding="async" alt="AI Folders floating folders popup opened from the Claude sidebar" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
             <div class="order-1 lg:order-2">
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">02 — Floating panel</span>
@@ -77,7 +77,7 @@
 
         {{-- Open chat in new tab supporting visual --}}
         <div class="mt-10 max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-white">
-            <img src="/images/product/open-chat-new-tab.png" alt="Open a chat in a new tab from the AI Folders floating panel" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+            <img src="/images/product/open-chat-new-tab.png" width="814" height="670" loading="lazy" decoding="async" alt="Open a Gemini chat in a new tab from the AI Folders floating panel" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
         </div>
 
         {{-- Organize modal --}}
@@ -104,14 +104,14 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/organize-modal.png" alt="Organize folders and chats with drag and drop" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+                <img src="/images/product/organize-modal.png" width="1657" height="659" loading="lazy" decoding="async" alt="Organize folders and chats with drag and drop" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
         </div>
 
         {{-- Extension manager --}}
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div class="order-2 lg:order-1 rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/extension-manager.png" alt="AI Folders extension manager with unassigned chats" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+                <img src="/images/product/extension-manager.png" width="1156" height="949" loading="lazy" decoding="async" alt="AI Folders extension manager with unassigned chats" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
             <div class="order-1 lg:order-2">
                 <span class="text-sm font-semibold text-primary uppercase tracking-wider">04 — Extension manager</span>
@@ -160,7 +160,7 @@
                 </ul>
             </div>
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                <img src="/images/product/extension-manager.png" alt="AI Folders prompts and manager workspace" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
+                <img src="/images/product/extension-manager.png" width="1156" height="949" loading="lazy" decoding="async" alt="AI Folders prompts and manager workspace" class="w-full h-auto max-h-[420px] object-contain object-top bg-slate-50">
             </div>
         </div>
 
@@ -168,10 +168,10 @@
         <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mt-20">
             <div class="order-2 lg:order-1 space-y-6">
                 <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                    <img src="/images/product/settings.png" alt="AI Folders settings and theme options" class="w-full h-auto max-h-[280px] object-contain object-top bg-slate-50">
+                    <img src="/images/product/settings.png" width="743" height="374" loading="lazy" decoding="async" alt="AI Folders settings and theme options" class="w-full h-auto max-h-[280px] object-contain object-top bg-slate-50">
                 </div>
                 <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-                    <img src="/images/product/backup-restore.png" alt="Export and import AI Folders backup" class="w-full h-auto max-h-[280px] object-contain object-top bg-slate-50">
+                    <img src="/images/product/backup-restore.png" width="693" height="665" loading="lazy" decoding="async" alt="Export and import AI Folders backup" class="w-full h-auto max-h-[280px] object-contain object-top bg-slate-50">
                 </div>
             </div>
             <div class="order-1 lg:order-2">

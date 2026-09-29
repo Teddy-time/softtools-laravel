@@ -30,8 +30,11 @@
                 <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200/80 bg-white">
                     <img
                         src="/images/product/sidebar-panel.png"
-                        alt="AI Folders panel in the ChatGPT sidebar with nested folders"
+                        alt="AI Folders panel in the Claude sidebar with nested folders"
                         class="w-full h-auto max-h-[520px] object-contain object-top bg-slate-50"
+                        width="599"
+                        height="501"
+                        fetchpriority="high"
                     >
                 </div>
             </div>

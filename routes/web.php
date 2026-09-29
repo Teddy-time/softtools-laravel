@@ -2,14 +2,20 @@
 
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PaddleWebhookController;
+use App\Http\Controllers\PlatformController;
 use App\Http\Controllers\PolarCheckoutController;
 use App\Http\Controllers\PolarWebhookController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PricingController::class, 'home'])->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::view('/features', 'pages.features')->name('features');
+Route::get('/{platform}-folders', [PlatformController::class, 'show'])
+    ->whereIn('platform', array_keys(config('platforms', [])))
+    ->name('platform');
 Route::get('/pricing', [PricingController::class, 'show'])->name('pricing');
 Route::get('/checkout/success', [PricingController::class, 'success'])->name('checkout.success');
 

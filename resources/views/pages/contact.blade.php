@@ -1,6 +1,8 @@
 @extends('layouts.base')
 
-@section('title', 'Contact')
+@section('title', 'Contact Support')
+@section('meta_description', 'Questions about AI Folders, your Pro license, or billing? Send the SoftTools support team a message and we will get back to you.')
+@section('breadcrumb', 'Contact')
 
 @section('content')
     <!-- Navbar Start -->

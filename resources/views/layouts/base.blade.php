@@ -1,3 +1,14 @@
+@php
+    // Inline @section values are already HTML-escaped by Blade.
+    $seoTitle = trim($__env->yieldContent('title'));
+    $seoFullTitle = ($seoTitle !== '' ? $seoTitle.' | ' : '').e(config('seo.site_name'));
+    $seoDescription = trim($__env->yieldContent('meta_description')) ?: e(config('seo.default_description'));
+    $seoRobots = trim($__env->yieldContent('robots')) ?: 'index,follow';
+    $seoBaseUrl = rtrim(config('app.url'), '/');
+    $seoCanonical = $seoBaseUrl.'/'.(request()->path() === '/' ? '' : request()->path());
+    $seoImagePath = trim($__env->yieldContent('og_image')) ?: config('seo.default_image');
+    $seoImage = str_starts_with($seoImagePath, 'http') ? $seoImagePath : $seoBaseUrl.$seoImagePath;
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +17,7 @@
     @include('partials.title-meta')
     @yield('css')
     @include('partials.head-css')
+    @include('partials.structured-data')
 
 </head>
 

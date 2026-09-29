@@ -1,5 +1,5 @@
 <!-- CTA Banner Start -->
-<section class="relative py-20 bg-cover bg-no-repeat bg-center bg-[url(/images/home/parallax.png)]" data-jarallax data-speed="0.20">
+<section class="relative py-20 bg-cover bg-no-repeat bg-center bg-[url(/images/home/parallax.webp)]" data-jarallax data-speed="0.20">
     <div class="absolute inset-0 w-full h-full bg-gray-900/75"></div>
 
     <div class="container relative">
