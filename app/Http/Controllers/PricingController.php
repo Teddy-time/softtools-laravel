@@ -31,18 +31,21 @@ class PricingController extends Controller
             ?: $request->query('checkout_id');
         $provider = $request->query('provider') ?: config('payments.default', 'polar');
         $licenseKey = null;
+        $plan = null;
 
         if (is_string($transactionId) && $transactionId !== '' && is_string($provider) && $provider !== '') {
             $license = $this->licenses->findByTransactionId($provider, $transactionId);
             if ($license?->isActive()) {
                 $licenseKey = $license->key;
+                $plan = $license->plan;
             }
         }
 
         return view('pages.checkout-success', [
-            'transactionId' => is_string($transactionId) ? $transactionId : null,
+            'transactionId' => is_string($transactionId) && $transactionId !== '' ? $transactionId : null,
             'provider' => is_string($provider) ? $provider : config('payments.default', 'polar'),
             'licenseKey' => $licenseKey,
+            'plan' => $plan,
         ]);
     }
 

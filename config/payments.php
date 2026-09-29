@@ -55,6 +55,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Plan list prices
+    |--------------------------------------------------------------------------
+    |
+    | Used as the conversion value reported to Google Ads on checkout success.
+    | Keep in sync with config/seo.php offers and sections/pricing-plans.blade.php.
+    |
+    */
+
+    'plan_prices' => [
+        'monthly' => 6.99,
+        'yearly' => 49,
+        'lifetime' => 79,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Paddle Billing
     |--------------------------------------------------------------------------
     |

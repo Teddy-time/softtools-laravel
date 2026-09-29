@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'google_ads' => [
+        'id' => env('GOOGLE_ADS_ID'),
+        'purchase_label' => env('GOOGLE_ADS_PURCHASE_LABEL'),
+    ],
+
 ];

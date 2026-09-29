@@ -74,6 +74,34 @@
     @include('partials.footer')
 @endsection
 
+@if ($transactionId && config('services.google_ads.id') && config('services.google_ads.purchase_label'))
+@push('head')
+<!-- Event snippet for Purchase conversion page -->
+<script>
+(() => {
+    const planPrices = @json(config('payments.plan_prices', []));
+    let tracked = false;
+
+    window.trackPurchase = (plan) => {
+        if (tracked || typeof gtag !== 'function') return;
+        tracked = true;
+
+        gtag('event', 'conversion', {
+            'send_to': @json(config('services.google_ads.id').'/'.config('services.google_ads.purchase_label')),
+            'value': Number(planPrices[plan] ?? 1.0),
+            'currency': @json(config('seo.currency')),
+            'transaction_id': @json($transactionId),
+        });
+    };
+
+    @if ($licenseKey)
+    window.trackPurchase(@json($plan));
+    @endif
+})();
+</script>
+@endpush
+@endif
+
 @if ($licenseKey || $transactionId)
 @push('scripts')
 <script>
@@ -158,6 +186,7 @@
                 keyRowEl.classList.remove('hidden');
                 pendingEl?.classList.add('hidden');
                 hintEl?.classList.remove('hidden');
+                window.trackPurchase?.(data.license.plan);
                 return;
             }
         } catch (e) {}
@@ -165,6 +194,7 @@
         if (attempts >= maxAttempts) {
             pendingEl?.classList.add('hidden');
             fallbackEl?.classList.remove('hidden');
+            window.trackPurchase?.(null);
             return;
         }
 
