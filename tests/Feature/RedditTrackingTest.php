@@ -73,7 +73,9 @@ class RedditTrackingTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('redditstatic.com/ads/pixel.js', false)
-            ->assertSee("rdt('init', \"".self::PIXEL_ID.'"', false)
+            ->assertSee('var pixelId = "'.self::PIXEL_ID.'"', false)
+            ->assertSee('pixel.js?pixel_id=', false)
+            ->assertSee("rdt('init', pixelId", false)
             ->assertSee("SoftTrack.register('reddit'", false);
     }
 
