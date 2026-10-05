@@ -16,6 +16,7 @@
 
     @include('partials.title-meta')
     @include('partials.google-tag')
+    <x-ad-pixels />
     @stack('head')
     @yield('css')
     @include('partials.head-css')

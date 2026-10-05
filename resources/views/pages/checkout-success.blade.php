@@ -74,23 +74,36 @@
     @include('partials.footer')
 @endsection
 
-@if ($transactionId && config('services.google_ads.id') && config('services.google_ads.purchase_label'))
+@if ($transactionId)
 @push('head')
-<!-- Event snippet for Purchase conversion page -->
+<!-- Purchase conversion (transaction id doubles as the ad-platform dedup event id) -->
 <script>
 (() => {
     const planPrices = @json(config('payments.plan_prices', []));
     let tracked = false;
 
     window.trackPurchase = (plan) => {
-        if (tracked || typeof gtag !== 'function') return;
+        if (tracked) return;
         tracked = true;
 
-        gtag('event', 'conversion', {
-            'send_to': @json(config('services.google_ads.id').'/'.config('services.google_ads.purchase_label')),
-            'value': Number(planPrices[plan] ?? 1.0),
-            'currency': @json(config('seo.currency')),
-            'transaction_id': @json($transactionId),
+        const value = Number(planPrices[plan] ?? 1.0);
+
+        @if (config('services.google_ads.id') && config('services.google_ads.purchase_label'))
+        if (typeof gtag === 'function') {
+            gtag('event', 'conversion', {
+                'send_to': @json(config('services.google_ads.id').'/'.config('services.google_ads.purchase_label')),
+                'value': value,
+                'currency': @json(config('seo.currency')),
+                'transaction_id': @json($transactionId),
+            });
+        }
+        @endif
+
+        window.SoftTrack?.track('purchase', {
+            eventId: @json($transactionId),
+            value: value,
+            currency: @json(config('seo.currency')),
+            itemCount: 1,
         });
     };
 

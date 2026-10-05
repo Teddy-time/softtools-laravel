@@ -3,10 +3,13 @@
 namespace App\Payments\Providers\Polar;
 
 use App\Models\License;
+use App\Models\User;
 use App\Payments\DTOs\PaymentFulfilled;
 use App\Payments\DTOs\PaymentRevoked;
+use App\Payments\Events\PurchaseCompleted;
 use App\Services\LicenseService;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Log;
 
 /**
@@ -115,6 +118,8 @@ class PolarWebhookMapper
 
         // Subscription renewals / first charges: attach order id for success-page poll.
         if (in_array($billingReason, ['subscription_create', 'subscription_cycle', 'subscription_update'], true)) {
+            $license = null;
+
             if ($subscriptionId) {
                 $this->licenses->attachTransactionId(
                     PolarPaymentProvider::NAME,
@@ -122,13 +127,17 @@ class PolarWebhookMapper
                     $orderId,
                 );
 
-                return $this->licenses->findByTransactionId(
+                $license = $this->licenses->findByTransactionId(
                     PolarPaymentProvider::NAME,
                     $orderId,
                 );
             }
 
-            return null;
+            if ($billingReason === 'subscription_create') {
+                $this->dispatchPurchaseCompleted($data, $license?->user);
+            }
+
+            return $license;
         }
 
         // One-time purchase (lifetime).
@@ -159,7 +168,7 @@ class PolarWebhookMapper
         // Prefer checkout_id for success-page poll (Polar redirects with checkout_id).
         $transactionId = $checkoutId ?: $orderId;
 
-        return $this->licenses->fulfill(new PaymentFulfilled(
+        $license = $this->licenses->fulfill(new PaymentFulfilled(
             provider: PolarPaymentProvider::NAME,
             user: $user,
             plan: $plan,
@@ -167,6 +176,77 @@ class PolarWebhookMapper
             transactionId: $transactionId,
             expiresAt: null,
         ));
+
+        $this->dispatchPurchaseCompleted($data, $user, $plan);
+
+        return $license;
+    }
+
+    /**
+     * Fire PurchaseCompleted for a first payment. The event id is the
+     * checkout id, which is also what the success page receives.
+     * Never throws: fulfillment must not depend on tracking.
+     *
+     * @param  array<string, mixed>  $data  order payload
+     */
+    protected function dispatchPurchaseCompleted(array $data, ?User $user, ?string $plan = null): void
+    {
+        try {
+            $this->firePurchaseCompleted($data, $user, $plan);
+        } catch (\Throwable $e) {
+            Log::warning('PurchaseCompleted dispatch failed', [
+                'order_id' => $data['id'] ?? null,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function firePurchaseCompleted(array $data, ?User $user, ?string $plan): void
+    {
+        $orderId = isset($data['id']) ? (string) $data['id'] : null;
+        $checkoutId = isset($data['checkout_id']) ? (string) $data['checkout_id'] : null;
+        $eventId = $checkoutId ?: $orderId;
+
+        if (! $eventId) {
+            return;
+        }
+
+        $user ??= $this->provisioner->provisionFromCustomer($data['customer'] ?? ($data['customer_id'] ?? null));
+        if (! $user) {
+            return;
+        }
+
+        $plan ??= $this->provider->planFromProductId($this->productIdFromOrder($data)) ?? License::PLAN_MONTHLY;
+
+        $amount = null;
+        foreach (['net_amount', 'subtotal_amount', 'amount', 'total_amount'] as $key) {
+            if (isset($data[$key]) && is_numeric($data[$key])) {
+                $amount = ((int) $data[$key]) / 100;
+                break;
+            }
+        }
+
+        $currency = isset($data['currency']) && is_string($data['currency'])
+            ? strtoupper($data['currency'])
+            : null;
+
+        $occurredAt = ! empty($data['created_at'])
+            ? CarbonImmutable::parse((string) $data['created_at'], 'UTC')
+            : CarbonImmutable::now('UTC');
+
+        PurchaseCompleted::dispatch(
+            PolarPaymentProvider::NAME,
+            $eventId,
+            $user,
+            $plan,
+            $amount,
+            $currency,
+            $orderId,
+            $occurredAt,
+        );
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Analytics\ConversionAttributionRecorder;
 use App\Payments\Providers\Polar\PolarApiClient;
 use App\Payments\Providers\Polar\PolarPaymentProvider;
 use Illuminate\Http\RedirectResponse;
@@ -14,6 +15,7 @@ class PolarCheckoutController extends Controller
     public function __construct(
         protected PolarPaymentProvider $provider,
         protected PolarApiClient $api,
+        protected ConversionAttributionRecorder $attribution,
     ) {}
 
     public function start(Request $request, string $plan): RedirectResponse
@@ -50,6 +52,10 @@ class PolarCheckoutController extends Controller
 
         if (! is_string($url) || $url === '') {
             abort(502, 'Polar checkout did not return a URL.');
+        }
+
+        if (isset($checkout['id']) && is_string($checkout['id'])) {
+            $this->attribution->record(PolarPaymentProvider::NAME, $checkout['id'], $request);
         }
 
         return redirect()->away($url);
