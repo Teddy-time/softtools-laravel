@@ -20,6 +20,10 @@ return [
         'days' => (int) env('AFFILIATES_COOKIE_DAYS', 60),
     ],
 
+    // Append the tracking middleware to the "web" group automatically.
+    // Disable to register SoftTools\Affiliates\Http\Middleware\TrackAffiliateReferral yourself.
+    'register_middleware' => true,
+
     /*
     |--------------------------------------------------------------------------
     | Commissions
