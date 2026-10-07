@@ -3,7 +3,6 @@
 namespace SoftTools\Affiliates\Tests;
 
 use SoftTools\Affiliates\AffiliatesServiceProvider;
-use Tests\TestCase;
 
 class PackageBootTest extends TestCase
 {

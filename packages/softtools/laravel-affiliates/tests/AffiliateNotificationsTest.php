@@ -21,7 +21,6 @@ use SoftTools\Affiliates\Notifications\ApplicationReceived;
 use SoftTools\Affiliates\Notifications\NewApplication;
 use SoftTools\Affiliates\Notifications\PayoutSent;
 use SoftTools\Affiliates\Payouts;
-use Tests\TestCase;
 
 class AffiliateNotificationsTest extends TestCase
 {

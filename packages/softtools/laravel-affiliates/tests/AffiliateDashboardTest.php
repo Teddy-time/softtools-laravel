@@ -17,7 +17,6 @@ use SoftTools\Affiliates\Filament\Affiliate\Widgets\PerformanceChart;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateCommission;
 use SoftTools\Affiliates\Payouts;
-use Tests\TestCase;
 
 class AffiliateDashboardTest extends TestCase
 {

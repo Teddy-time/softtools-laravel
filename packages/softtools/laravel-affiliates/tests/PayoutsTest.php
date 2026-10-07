@@ -14,7 +14,6 @@ use SoftTools\Affiliates\Facades\Affiliates;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateCommission;
 use SoftTools\Affiliates\Payouts;
-use Tests\TestCase;
 
 class PayoutsTest extends TestCase
 {

@@ -11,7 +11,6 @@ use SoftTools\Affiliates\Enums\CommissionStatus;
 use SoftTools\Affiliates\Facades\Affiliates;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateCommission;
-use Tests\TestCase;
 
 class ApproveCommissionsTest extends TestCase
 {

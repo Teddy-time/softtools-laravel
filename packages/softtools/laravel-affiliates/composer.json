@@ -10,11 +10,23 @@
         "spatie/laravel-activitylog": "^5.0",
         "spatie/laravel-package-tools": "^1.16"
     },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
     "autoload": {
         "psr-4": {
             "SoftTools\\Affiliates\\": "src/",
             "SoftTools\\Affiliates\\Database\\Factories\\": "database/factories/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SoftTools\\Affiliates\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "laravel": {
@@ -25,6 +37,9 @@
                 "Affiliates": "SoftTools\\Affiliates\\Facades\\Affiliates"
             }
         }
+    },
+    "config": {
+        "sort-packages": true
     },
     "minimum-stability": "stable",
     "prefer-stable": true

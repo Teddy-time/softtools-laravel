@@ -16,7 +16,6 @@ use SoftTools\Affiliates\Facades\Affiliates;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateCommission;
 use SoftTools\Affiliates\Models\AffiliateReferral;
-use Tests\TestCase;
 
 class CommissionEngineTest extends TestCase
 {

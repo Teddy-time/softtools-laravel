@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use SoftTools\Affiliates\Facades\Affiliates;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateClick;
-use Tests\TestCase;
 
 class ReferralTrackingTest extends TestCase
 {

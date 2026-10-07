@@ -2,7 +2,6 @@
 
 namespace SoftTools\Affiliates\Tests;
 
-use App\Models\User;
 use Filament\Auth\Notifications\ResetPassword;
 use Filament\Auth\Notifications\VerifyEmail;
 use Filament\Auth\Pages\Login;
@@ -16,7 +15,7 @@ use Livewire\Livewire;
 use SoftTools\Affiliates\Enums\AffiliateStatus;
 use SoftTools\Affiliates\Filament\Affiliate\Pages\Apply;
 use SoftTools\Affiliates\Models\Affiliate;
-use Tests\TestCase;
+use SoftTools\Affiliates\Tests\Fixtures\User;
 
 class AffiliatePanelTest extends TestCase
 {
@@ -164,7 +163,7 @@ class AffiliatePanelTest extends TestCase
 
     public function test_panels_do_not_share_logins(): void
     {
-        $this->actingAs(User::factory()->admin()->withMfa()->create());
+        $this->actingAs(User::admin());
         $this->get('/affiliates')->assertRedirect('/affiliates/login');
 
         auth('web')->logout();
