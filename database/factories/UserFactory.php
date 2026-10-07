@@ -33,6 +33,23 @@ class UserFactory extends Factory
         ];
     }
 
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_admin' => true,
+        ]);
+    }
+
+    /**
+     * Authenticator app already set up (passes the admin panel's MFA requirement).
+     */
+    public function withMfa(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'app_authentication_secret' => 'JBSWY3DPEHPK3PXP',
+        ]);
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */
