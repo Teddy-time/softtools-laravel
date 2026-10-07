@@ -6,6 +6,8 @@ use App\Models\License;
 use App\Models\User;
 use App\Payments\DTOs\PaymentFulfilled;
 use App\Payments\DTOs\PaymentRevoked;
+use App\Payments\Events\PaymentReceived;
+use App\Payments\Events\PaymentRefunded;
 use App\Payments\Events\PurchaseCompleted;
 use App\Services\LicenseService;
 use Carbon\Carbon;
@@ -39,10 +41,101 @@ class PolarWebhookMapper
             'subscription.active' => $this->fulfillSubscription($data),
             'subscription.updated' => $this->handleSubscriptionUpdated($data),
             'subscription.revoked', 'subscription.paused' => $this->revokeSubscription($data, PaymentRevoked::REASON_CANCELED),
-            'order.paid' => $this->fulfillOrder($data),
-            'order.refunded' => $this->revokeOrder($data),
+            'order.paid' => $this->handleOrderPaid($data),
+            'order.refunded' => $this->handleOrderRefunded($data),
             default => Log::debug('Unhandled Polar webhook', ['type' => $type]),
         };
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function handleOrderPaid(array $data): void
+    {
+        $this->fulfillOrder($data);
+        $this->dispatchSafely('PaymentReceived', $data, fn () => $this->firePaymentReceived($data));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function handleOrderRefunded(array $data): void
+    {
+        $this->revokeOrder($data);
+        $this->dispatchSafely('PaymentRefunded', $data, fn () => $this->firePaymentRefunded($data));
+    }
+
+    /**
+     * Payment events feed side systems (affiliates); they must never fail fulfillment.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function dispatchSafely(string $event, array $data, callable $dispatch): void
+    {
+        try {
+            $dispatch();
+        } catch (\Throwable $e) {
+            Log::warning($event.' dispatch failed', [
+                'order_id' => $data['id'] ?? null,
+                'message' => $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function firePaymentReceived(array $data): void
+    {
+        $orderId = isset($data['id']) ? (string) $data['id'] : '';
+        $amount = $data['net_amount'] ?? null;
+
+        if ($orderId === '' || ! is_numeric($amount)) {
+            return;
+        }
+
+        $customer = $data['customer'] ?? ($data['customer_id'] ?? null);
+        $email = is_array($customer) && ! empty($customer['email'])
+            ? (string) $customer['email']
+            : $this->provisioner->provisionFromCustomer($customer)?->email;
+
+        if (! $email) {
+            Log::warning('PaymentReceived skipped: no customer email', ['order_id' => $orderId]);
+
+            return;
+        }
+
+        PaymentReceived::dispatch(
+            PolarPaymentProvider::NAME,
+            $orderId,
+            (int) $amount,
+            strtoupper((string) ($data['currency'] ?? 'USD')),
+            $email,
+            ! empty($data['created_at']) ? CarbonImmutable::parse((string) $data['created_at'], 'UTC') : CarbonImmutable::now('UTC'),
+            is_array($data['metadata'] ?? null) ? $data['metadata'] : [],
+            isset($data['subscription_id']) ? (string) $data['subscription_id'] : null,
+            isset($data['customer_id']) ? (string) $data['customer_id'] : (is_array($customer) && isset($customer['id']) ? (string) $customer['id'] : null),
+            isset($data['billing_reason']) ? (string) $data['billing_reason'] : null,
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    protected function firePaymentRefunded(array $data): void
+    {
+        $orderId = isset($data['id']) ? (string) $data['id'] : '';
+
+        if ($orderId === '') {
+            return;
+        }
+
+        PaymentRefunded::dispatch(
+            PolarPaymentProvider::NAME,
+            $orderId,
+            isset($data['refunded_amount']) && is_numeric($data['refunded_amount']) ? (int) $data['refunded_amount'] : null,
+            CarbonImmutable::now('UTC'),
+        );
     }
 
     /**
