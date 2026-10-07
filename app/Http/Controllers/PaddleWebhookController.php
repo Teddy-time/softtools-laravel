@@ -60,15 +60,18 @@ class PaddleWebhookController extends CashierWebhookController
         parent::handleTransactionCompleted($payload);
 
         $this->mapper->fulfillTransaction($payload);
+        $this->mapper->recordPaymentReceived($payload);
     }
 
     protected function handleAdjustmentCreated(array $payload): void
     {
         $this->mapper->revokeAdjustment($payload);
+        $this->mapper->recordPaymentRefunded($payload);
     }
 
     protected function handleAdjustmentUpdated(array $payload): void
     {
         $this->mapper->revokeAdjustment($payload);
+        $this->mapper->recordPaymentRefunded($payload);
     }
 }

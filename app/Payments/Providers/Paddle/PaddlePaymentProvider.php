@@ -8,6 +8,7 @@ use App\Payments\CheckoutViewModel;
 use App\Payments\Contracts\PaymentProvider;
 use Laravel\Paddle\Cashier;
 use Laravel\Paddle\Checkout;
+use SoftTools\Affiliates\Facades\Affiliates;
 
 class PaddlePaymentProvider implements PaymentProvider
 {
@@ -39,6 +40,10 @@ class PaddlePaymentProvider implements PaymentProvider
 
         $checkout = Checkout::guest([$priceId])
             ->returnTo(route('checkout.success', ['provider' => self::NAME]));
+
+        if ($affiliate = Affiliates::checkoutMetadata()) {
+            $checkout->customData($affiliate);
+        }
 
         return new CheckoutViewModel(self::NAME, $plan, $checkout);
     }
