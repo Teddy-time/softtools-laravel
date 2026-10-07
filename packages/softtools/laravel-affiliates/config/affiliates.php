@@ -49,6 +49,10 @@ return [
     // Days a commission stays pending (refundable) before it becomes owed.
     'hold_days' => (int) env('AFFILIATES_HOLD_DAYS', 30),
 
+    // Run affiliates:approve-commissions daily via the Laravel scheduler
+    // (requires the usual `php artisan schedule:run` cron on the server).
+    'schedule' => true,
+
     // Smallest owed balance (minor units) that is paid out.
     'minimum_payout' => (int) env('AFFILIATES_MINIMUM_PAYOUT', 2500),
 
