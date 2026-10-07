@@ -19,6 +19,9 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use SoftTools\Affiliates\Filament\Affiliate\Pages\ApplicationStatus;
 use SoftTools\Affiliates\Filament\Affiliate\Pages\Apply;
 use SoftTools\Affiliates\Filament\Affiliate\Pages\Dashboard;
+use SoftTools\Affiliates\Filament\Affiliate\Pages\PayoutDetails;
+use SoftTools\Affiliates\Filament\Affiliate\Resources\Commissions\CommissionResource;
+use SoftTools\Affiliates\Filament\Affiliate\Resources\Payouts\PayoutResource;
 use SoftTools\Affiliates\Http\Middleware\EnsureAffiliateIsApproved;
 
 class AffiliatePanelProvider extends PanelProvider
@@ -40,6 +43,11 @@ class AffiliatePanelProvider extends PanelProvider
             ])
             ->pages([
                 Dashboard::class,
+                PayoutDetails::class,
+            ])
+            ->resources([
+                CommissionResource::class,
+                PayoutResource::class,
             ])
             ->authenticatedRoutes(function (): void {
                 Route::get('/application-status', ApplicationStatus::class)->name('application-status');

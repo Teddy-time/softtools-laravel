@@ -26,14 +26,7 @@ class Payouts
      */
     public function owedByCurrency(Affiliate $affiliate): array
     {
-        return AffiliateCommission::query()
-            ->owed()
-            ->where('affiliate_id', $affiliate->id)
-            ->groupBy('currency')
-            ->selectRaw('currency, SUM(commission_amount) as total')
-            ->pluck('total', 'currency')
-            ->map(fn ($total) => (int) $total)
-            ->all();
+        return $affiliate->totalsByCurrency(CommissionStatus::Approved);
     }
 
     /**

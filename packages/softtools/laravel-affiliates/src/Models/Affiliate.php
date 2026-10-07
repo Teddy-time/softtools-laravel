@@ -187,6 +187,23 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
         return (int) $query->sum('commission_amount');
     }
 
+    /**
+     * Like totalFor(), split by currency.
+     *
+     * @return array<string, int>
+     */
+    public function totalsByCurrency(CommissionStatus $status): array
+    {
+        return $this->commissions()
+            ->where('status', $status)
+            ->when($status === CommissionStatus::Approved, fn ($query) => $query->whereNull('payout_id'))
+            ->groupBy('currency')
+            ->selectRaw('currency, SUM(commission_amount) as total')
+            ->pluck('total', 'currency')
+            ->map(fn ($total) => (int) $total)
+            ->all();
+    }
+
     public function clicks(): HasMany
     {
         return $this->hasMany(AffiliateClick::class);

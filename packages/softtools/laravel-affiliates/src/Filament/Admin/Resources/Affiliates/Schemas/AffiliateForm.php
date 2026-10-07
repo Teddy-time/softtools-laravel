@@ -10,6 +10,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use SoftTools\Affiliates\Enums\AffiliateStatus;
 use SoftTools\Affiliates\Enums\CommissionModel;
+use SoftTools\Affiliates\Enums\PayoutMethod;
 use SoftTools\Affiliates\Models\Affiliate;
 
 class AffiliateForm
@@ -86,12 +87,7 @@ class AffiliateForm
                     ->columns(2)
                     ->schema([
                         Select::make('payout_method')
-                            ->options([
-                                'paypal' => 'PayPal',
-                                'wise' => 'Wise',
-                                'bank' => 'Bank transfer',
-                                'other' => 'Other',
-                            ]),
+                            ->options(PayoutMethod::options()),
                         Textarea::make('payout_details')
                             ->helperText('PayPal/Wise email or bank details. Stored encrypted.')
                             ->rows(3),
