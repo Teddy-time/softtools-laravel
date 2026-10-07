@@ -2,7 +2,10 @@
 
 namespace SoftTools\Affiliates\Enums;
 
-enum CommissionStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum CommissionStatus: string implements HasColor, HasLabel
 {
     // Inside the hold period; a refund still cancels it.
     case Pending = 'pending';
@@ -18,6 +21,21 @@ enum CommissionStatus: string
             self::Approved => 'Owed',
             self::Paid => 'Paid',
             self::Reversed => 'Reversed',
+        };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::Pending => 'warning',
+            self::Approved => 'info',
+            self::Paid => 'success',
+            self::Reversed => 'gray',
         };
     }
 }

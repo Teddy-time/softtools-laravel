@@ -2,7 +2,10 @@
 
 namespace SoftTools\Affiliates\Enums;
 
-enum AffiliateStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum AffiliateStatus: string implements HasColor, HasLabel
 {
     case Pending = 'pending';
     case Approved = 'approved';
@@ -16,6 +19,21 @@ enum AffiliateStatus: string
             self::Approved => 'Approved',
             self::Rejected => 'Rejected',
             self::Suspended => 'Suspended',
+        };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::Pending => 'warning',
+            self::Approved => 'success',
+            self::Rejected => 'gray',
+            self::Suspended => 'danger',
         };
     }
 }

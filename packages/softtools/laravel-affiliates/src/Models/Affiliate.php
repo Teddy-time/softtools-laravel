@@ -11,6 +11,10 @@ use Illuminate\Support\Str;
 use SoftTools\Affiliates\Database\Factories\AffiliateFactory;
 use SoftTools\Affiliates\Enums\AffiliateStatus;
 use SoftTools\Affiliates\Enums\CommissionModel;
+use SoftTools\Affiliates\Enums\CommissionStatus;
+use SoftTools\Affiliates\Events\AffiliateApproved;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 /**
  * @property int $id
@@ -25,7 +29,7 @@ use SoftTools\Affiliates\Enums\CommissionModel;
 class Affiliate extends Authenticatable
 {
     /** @use HasFactory<AffiliateFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, LogsActivity, Notifiable;
 
     public const CODE_PATTERN = '/^[a-z0-9][a-z0-9_-]{1,63}$/';
 
@@ -62,11 +66,36 @@ class Affiliate extends Authenticatable
                 $affiliate->recurring_months ??= (int) config('affiliates.defaults.recurring_months');
             }
         });
+
+        static::saving(function (Affiliate $affiliate) {
+            if ($affiliate->model !== null && $affiliate->model !== CommissionModel::RecurringMonths) {
+                $affiliate->recurring_months = null;
+            }
+
+            if ($affiliate->status === AffiliateStatus::Approved && $affiliate->approved_at === null) {
+                $affiliate->approved_at = now();
+            }
+        });
+
+        static::updated(function (Affiliate $affiliate) {
+            if ($affiliate->wasChanged('status') && $affiliate->status === AffiliateStatus::Approved) {
+                AffiliateApproved::dispatch($affiliate);
+            }
+        });
     }
 
     protected static function newFactory(): AffiliateFactory
     {
         return AffiliateFactory::new();
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('affiliates')
+            ->logOnly(['name', 'email', 'code', 'status', 'rate_bp', 'model', 'recurring_months', 'payout_method'])
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges();
     }
 
     public static function normalizeCode(string $code): string
@@ -107,11 +136,45 @@ class Affiliate extends Authenticatable
         return $this->status === AffiliateStatus::Approved;
     }
 
+    public function approve(): void
+    {
+        $this->update(['status' => AffiliateStatus::Approved]);
+    }
+
+    public function reject(): void
+    {
+        $this->update(['status' => AffiliateStatus::Rejected]);
+    }
+
+    public function suspend(): void
+    {
+        $this->update(['status' => AffiliateStatus::Suspended]);
+    }
+
+    public function dealSummary(): string
+    {
+        return CommissionModel::summary($this->model, $this->rate_bp, $this->recurring_months);
+    }
+
     public function referralUrl(?string $base = null): string
     {
         $base = rtrim($base ?? (string) config('app.url'), '/');
 
         return $base.'/?'.config('affiliates.query_parameter', 'ref').'='.$this->code;
+    }
+
+    /**
+     * Sum of commission amounts (minor units) in a status; "owed" excludes amounts already in a payout.
+     */
+    public function totalFor(CommissionStatus $status): int
+    {
+        $query = $this->commissions()->where('status', $status);
+
+        if ($status === CommissionStatus::Approved) {
+            $query->whereNull('payout_id');
+        }
+
+        return (int) $query->sum('commission_amount');
     }
 
     public function clicks(): HasMany
