@@ -31,9 +31,9 @@
                 </p>
                 <div class="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
                     <i data-lucide="shield-check" class="h-4 w-4 text-emerald-600"></i>
-                    <span>Effective Date: September 16, 2026</span>
+                    <span>Effective Date: October 7, 2026</span>
                     <span class="text-gray-300">•</span>
-                    <span>Version 1.1</span>
+                    <span>Version 1.2</span>
                 </div>
             </div>
         </div>
@@ -334,6 +334,20 @@
                             <h3 class="font-semibold text-gray-900 mb-1">License Activation & Device ID</h3>
                             <p class="text-muted leading-relaxed">
                                 When you activate a Pro key in the extension, the extension sends your <strong>license key</strong> and a <strong>random, locally generated installation/device ID (UUID)</strong> to SoftTools so we can enforce your plan’s seat/device limit. That identifier is not described as a cryptographic hash of hardware attributes; it is a UUID created on the device for licensing only and is not used to track your AI conversations.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-gray-100 bg-white">
+                            <h3 class="font-semibold text-gray-900 mb-1">Affiliate Referral Links (Website Only)</h3>
+                            <p class="text-muted leading-relaxed">
+                                If you reach our website through an affiliate's link (for example <code class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">?ref=…</code>), we set a first-party cookie named <code class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">{{ config('affiliates.cookie.name') }}</code> that holds only the affiliate's code, for {{ config('affiliates.cookie.days') }} days. If you then buy Pro, the code is passed to Polar with your order so we can pay that affiliate a commission. We also log the visit (the page you landed on, the referring site, your browser's user agent and a one-way hashed visitor ID derived from your IP address) to count clicks and prevent fraud. Affiliates see totals and commission amounts only, never your email address or other personal details. This cookie is not used by the extension and is not used for advertising.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl border border-gray-100 bg-white">
+                            <h3 class="font-semibold text-gray-900 mb-1">Affiliate Accounts</h3>
+                            <p class="text-muted leading-relaxed">
+                                If you apply to our <a href="{{ route('affiliate-program') }}" class="text-primary font-medium hover:underline">affiliate program</a>, we store your name, email address, website, application answers and, once you add them, your payout details (stored encrypted). We use this to review your application, track your referrals and pay your commissions, and keep payment records for as long as tax and accounting law requires.
                             </p>
                         </div>
                     </div>

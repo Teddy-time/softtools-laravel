@@ -81,4 +81,24 @@ return [
         'registration' => (bool) env('AFFILIATES_REGISTRATION', true),
     ],
 
+    // Route name (optionally with #fragment) or URL of the affiliate terms page.
+    // When it resolves, applicants must accept the terms before they can apply.
+    'terms' => env('AFFILIATES_TERMS', 'affiliate-program#terms'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Emails
+    |--------------------------------------------------------------------------
+    |
+    | Affiliates are emailed when their application is received (after they
+    | verify their email), when they are approved and when a payout is sent.
+    | New applications are also sent to admin_email when it is set.
+    |
+    */
+
+    'notifications' => [
+        'enabled' => (bool) env('AFFILIATES_NOTIFICATIONS', true),
+        'admin_email' => env('AFFILIATES_ADMIN_EMAIL'),
+    ],
+
 ];

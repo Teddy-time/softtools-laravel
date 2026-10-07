@@ -11,6 +11,7 @@ use SoftTools\Affiliates\Commands\ApproveCommissionsCommand;
 use SoftTools\Affiliates\Commands\CreateAffiliateCommand;
 use SoftTools\Affiliates\Filament\AffiliatePanelProvider;
 use SoftTools\Affiliates\Http\Middleware\TrackAffiliateReferral;
+use SoftTools\Affiliates\Listeners\SendAffiliateNotifications;
 use SoftTools\Affiliates\Models\Affiliate;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
@@ -68,6 +69,8 @@ class AffiliatesServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        Event::subscribe(SendAffiliateNotifications::class);
+
         // A completed password reset proves the affiliate owns the inbox, so
         // admin-created affiliates are not asked to verify their email again.
         Event::listen(function (PasswordReset $event) {

@@ -50,6 +50,7 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'approved_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
             'password' => 'hashed',
             'status' => AffiliateStatus::class,
             'model' => CommissionModel::class,
@@ -78,6 +79,12 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
 
             if ($affiliate->status === AffiliateStatus::Approved && $affiliate->approved_at === null) {
                 $affiliate->approved_at = now();
+            }
+        });
+
+        static::created(function (Affiliate $affiliate) {
+            if ($affiliate->status === AffiliateStatus::Approved) {
+                AffiliateApproved::dispatch($affiliate);
             }
         });
 

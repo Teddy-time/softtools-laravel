@@ -22,6 +22,7 @@ class SitemapController extends Controller
         '/privacy-policy' => ['pages.privacy-policy', '0.3', 'yearly'],
         '/terms-and-conditions' => ['pages.terms-and-conditions', '0.3', 'yearly'],
         '/refund-policy' => ['pages.refund-policy', '0.3', 'yearly'],
+        '/affiliate-program' => ['pages.affiliate-program', '0.4', 'monthly'],
     ];
 
     public function __invoke(): Response

@@ -50,6 +50,8 @@ class AffiliateInfolist
                         TextEntry::make('website')->placeholder('-')->url(fn (?string $state) => $state)->openUrlInNewTab(),
                         TextEntry::make('created_at')->label('Applied')->dateTime(),
                         TextEntry::make('approved_at')->dateTime()->placeholder('-'),
+                        TextEntry::make('email_verified_at')->label('Email verified')->dateTime()->placeholder('Not yet'),
+                        TextEntry::make('terms_accepted_at')->label('Accepted terms')->dateTime()->placeholder('-'),
                         TextEntry::make('promotion_plan')
                             ->label('How they plan to promote')
                             ->placeholder('-')

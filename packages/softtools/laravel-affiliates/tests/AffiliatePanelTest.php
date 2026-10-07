@@ -49,11 +49,13 @@ class AffiliatePanelTest extends TestCase
                 'promotion_plan' => 'I write a weekly newsletter about productivity software.',
                 'password' => 'a-long-secret-password',
                 'passwordConfirmation' => 'a-long-secret-password',
+                'accept_terms' => true,
             ])
             ->call('register')
             ->assertHasNoFormErrors();
 
         $affiliate = Affiliate::query()->sole();
+        $this->assertNotNull($affiliate->terms_accepted_at);
 
         $this->assertSame('jane@example.com', $affiliate->email);
         $this->assertSame(AffiliateStatus::Pending, $affiliate->status);
@@ -76,9 +78,28 @@ class AffiliatePanelTest extends TestCase
                 'passwordConfirmation' => 'a-long-secret-password',
             ])
             ->call('register')
-            ->assertHasFormErrors(['promotion_plan' => 'required']);
+            ->assertHasFormErrors(['promotion_plan' => 'required', 'accept_terms' => 'accepted']);
 
         $this->assertSame(0, Affiliate::query()->count());
+    }
+
+    public function test_terms_checkbox_is_hidden_when_no_terms_page_is_configured(): void
+    {
+        config(['affiliates.terms' => null]);
+
+        Livewire::test(Apply::class)
+            ->assertFormFieldHidden('accept_terms')
+            ->fillForm([
+                'name' => 'Jane',
+                'email' => 'jane@example.com',
+                'promotion_plan' => 'I review productivity tools on my YouTube channel.',
+                'password' => 'a-long-secret-password',
+                'passwordConfirmation' => 'a-long-secret-password',
+            ])
+            ->call('register')
+            ->assertHasNoFormErrors();
+
+        $this->assertNull(Affiliate::query()->sole()->terms_accepted_at);
     }
 
     public function test_unverified_applicant_is_asked_to_verify_email_first(): void
