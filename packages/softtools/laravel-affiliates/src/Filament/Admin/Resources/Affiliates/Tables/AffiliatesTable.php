@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 use SoftTools\Affiliates\Enums\AffiliateStatus;
 use SoftTools\Affiliates\Enums\CommissionStatus;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\Actions\AffiliateStatusActions;
+use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\Actions\RecordPayoutAction;
 use SoftTools\Affiliates\Models\Affiliate;
 
 class AffiliatesTable
@@ -74,7 +75,10 @@ class AffiliatesTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-                ActionGroup::make(AffiliateStatusActions::make()),
+                ActionGroup::make([
+                    RecordPayoutAction::make(),
+                    ...AffiliateStatusActions::make(),
+                ]),
             ]);
     }
 }

@@ -30,6 +30,7 @@ class AffiliatesServiceProvider extends PackageServiceProvider
     {
         $this->app->singleton(Affiliates::class);
         $this->app->singleton(CommissionEngine::class);
+        $this->app->singleton(Payouts::class);
     }
 
     public function packageBooted(): void

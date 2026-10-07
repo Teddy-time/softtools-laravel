@@ -6,6 +6,7 @@ use Filament\Contracts\Plugin;
 use Filament\Facades\Filament;
 use Filament\Panel;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\AffiliateResource;
+use SoftTools\Affiliates\Filament\Admin\Resources\Payouts\PayoutResource;
 
 /**
  * Adds affiliate management to a host app's admin panel:
@@ -52,6 +53,7 @@ class AffiliatesPlugin implements Plugin
     {
         $panel->resources([
             AffiliateResource::class,
+            PayoutResource::class,
         ]);
     }
 

@@ -191,4 +191,9 @@ class Affiliate extends Authenticatable
     {
         return $this->hasMany(AffiliateCommission::class);
     }
+
+    public function payouts(): HasMany
+    {
+        return $this->hasMany(AffiliatePayout::class);
+    }
 }

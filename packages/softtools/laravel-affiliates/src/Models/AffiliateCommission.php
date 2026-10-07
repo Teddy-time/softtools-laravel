@@ -68,6 +68,11 @@ class AffiliateCommission extends Model
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    public function payout(): BelongsTo
+    {
+        return $this->belongsTo(AffiliatePayout::class, 'payout_id');
+    }
+
     public function adjustments(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');

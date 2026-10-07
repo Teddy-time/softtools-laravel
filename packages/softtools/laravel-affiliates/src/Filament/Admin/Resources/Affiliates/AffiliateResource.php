@@ -15,6 +15,7 @@ use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\Pages\ViewAffiliate
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\RelationManagers\ActivityRelationManager;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\RelationManagers\ClicksRelationManager;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\RelationManagers\CommissionsRelationManager;
+use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\RelationManagers\PayoutsRelationManager;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\RelationManagers\ReferralsRelationManager;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\Schemas\AffiliateForm;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\Schemas\AffiliateInfolist;
@@ -69,6 +70,7 @@ class AffiliateResource extends Resource
     {
         return [
             CommissionsRelationManager::class,
+            PayoutsRelationManager::class,
             ReferralsRelationManager::class,
             ClicksRelationManager::class,
             ActivityRelationManager::class,
