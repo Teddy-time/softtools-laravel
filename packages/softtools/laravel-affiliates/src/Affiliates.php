@@ -8,6 +8,9 @@ use SoftTools\Affiliates\Models\Affiliate;
 
 class Affiliates
 {
+    /** Key the referral code is stored under in payment provider metadata. */
+    public const METADATA_KEY = 'affiliate';
+
     public function findApprovedByCode(?string $code): ?Affiliate
     {
         if (! is_string($code)) {
@@ -44,5 +47,30 @@ class Affiliates
         }
 
         return null;
+    }
+
+    /**
+     * Metadata to merge into a payment provider checkout so the webhook can
+     * credit the affiliate. Empty when the visitor has no valid referral.
+     *
+     * @return array<string, string>
+     */
+    public function checkoutMetadata(?Request $request = null): array
+    {
+        $code = $this->referralCode($request);
+
+        return $code === null ? [] : [self::METADATA_KEY => $code];
+    }
+
+    /**
+     * Read the referral code back out of provider metadata.
+     *
+     * @param  array<string, mixed>|null  $metadata
+     */
+    public function codeFromMetadata(?array $metadata): ?string
+    {
+        $code = $metadata[self::METADATA_KEY] ?? null;
+
+        return is_string($code) && $code !== '' ? Affiliate::normalizeCode($code) : null;
     }
 }

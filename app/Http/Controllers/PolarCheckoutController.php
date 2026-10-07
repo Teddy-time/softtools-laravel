@@ -8,6 +8,7 @@ use App\Payments\Providers\Polar\PolarPaymentProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use SoftTools\Affiliates\Facades\Affiliates;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PolarCheckoutController extends Controller
@@ -34,11 +35,17 @@ class PolarCheckoutController extends Controller
             'provider' => PolarPaymentProvider::NAME,
         ]).'&checkout_id={CHECKOUT_ID}';
 
+        $body = [
+            'products' => [$productId],
+            'success_url' => $successUrl,
+        ];
+
+        if ($metadata = Affiliates::checkoutMetadata($request)) {
+            $body['metadata'] = $metadata;
+        }
+
         try {
-            $checkout = $this->api->createCheckout([
-                'products' => [$productId],
-                'success_url' => $successUrl,
-            ]);
+            $checkout = $this->api->createCheckout($body);
         } catch (\Throwable $e) {
             Log::error('Polar checkout session create failed', [
                 'plan' => $plan,
