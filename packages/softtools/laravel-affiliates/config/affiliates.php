@@ -1,0 +1,66 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Link tracking
+    |--------------------------------------------------------------------------
+    |
+    | Affiliate links look like https://example.com/?ref=CODE. The code is kept
+    | in a first-party cookie (last click wins) so it is still available when
+    | the visitor starts checkout days later.
+    |
+    */
+
+    'query_parameter' => env('AFFILIATES_QUERY_PARAMETER', 'ref'),
+
+    'cookie' => [
+        'name' => env('AFFILIATES_COOKIE', 'affiliate_ref'),
+        'days' => (int) env('AFFILIATES_COOKIE_DAYS', 60),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Commissions
+    |--------------------------------------------------------------------------
+    |
+    | Rates are basis points (2500 = 25%). Amounts are integer minor units
+    | (cents). New affiliates start on these defaults; each affiliate's deal
+    | can be changed from the admin panel.
+    |
+    | Models:
+    |   first_payment       Commission on the customer's first payment only.
+    |   recurring_months    Commission on payments within N months of the first.
+    |   recurring_lifetime  Commission on every payment while the customer pays.
+    |
+    */
+
+    'defaults' => [
+        'rate_bp' => (int) env('AFFILIATES_DEFAULT_RATE_BP', 2500),
+        'model' => env('AFFILIATES_DEFAULT_MODEL', 'recurring_months'),
+        'recurring_months' => (int) env('AFFILIATES_DEFAULT_RECURRING_MONTHS', 12),
+    ],
+
+    // Days a commission stays pending (refundable) before it becomes owed.
+    'hold_days' => (int) env('AFFILIATES_HOLD_DAYS', 30),
+
+    // Smallest owed balance (minor units) that is paid out.
+    'minimum_payout' => (int) env('AFFILIATES_MINIMUM_PAYOUT', 2500),
+
+    'currency' => env('AFFILIATES_CURRENCY', 'USD'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Affiliate panel
+    |--------------------------------------------------------------------------
+    */
+
+    'panel' => [
+        'enabled' => (bool) env('AFFILIATES_PANEL_ENABLED', true),
+        'id' => 'affiliates',
+        'path' => env('AFFILIATES_PANEL_PATH', 'affiliates'),
+        'guard' => 'affiliate',
+    ],
+
+];
