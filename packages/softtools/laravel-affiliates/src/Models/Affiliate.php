@@ -118,4 +118,14 @@ class Affiliate extends Authenticatable
     {
         return $this->hasMany(AffiliateClick::class);
     }
+
+    public function referrals(): HasMany
+    {
+        return $this->hasMany(AffiliateReferral::class);
+    }
+
+    public function commissions(): HasMany
+    {
+        return $this->hasMany(AffiliateCommission::class);
+    }
 }

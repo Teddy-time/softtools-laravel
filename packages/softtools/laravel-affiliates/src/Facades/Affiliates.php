@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Facade;
  * @method static string|null referralCode(?\Illuminate\Http\Request $request = null)
  * @method static array<string, string> checkoutMetadata(?\Illuminate\Http\Request $request = null)
  * @method static string|null codeFromMetadata(?array $metadata)
+ * @method static \SoftTools\Affiliates\Models\AffiliateCommission|null recordSale(\SoftTools\Affiliates\Data\Sale $sale)
+ * @method static \SoftTools\Affiliates\Models\AffiliateCommission|null recordRefund(\SoftTools\Affiliates\Data\Refund $refund)
  *
  * @see \SoftTools\Affiliates\Affiliates
  */

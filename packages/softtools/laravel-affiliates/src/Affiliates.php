@@ -3,8 +3,11 @@
 namespace SoftTools\Affiliates;
 
 use Illuminate\Http\Request;
+use SoftTools\Affiliates\Data\Refund;
+use SoftTools\Affiliates\Data\Sale;
 use SoftTools\Affiliates\Enums\AffiliateStatus;
 use SoftTools\Affiliates\Models\Affiliate;
+use SoftTools\Affiliates\Models\AffiliateCommission;
 
 class Affiliates
 {
@@ -60,6 +63,16 @@ class Affiliates
         $code = $this->referralCode($request);
 
         return $code === null ? [] : [self::METADATA_KEY => $code];
+    }
+
+    public function recordSale(Sale $sale): ?AffiliateCommission
+    {
+        return app(CommissionEngine::class)->recordSale($sale);
+    }
+
+    public function recordRefund(Refund $refund): ?AffiliateCommission
+    {
+        return app(CommissionEngine::class)->recordRefund($refund);
     }
 
     /**

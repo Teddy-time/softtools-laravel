@@ -26,6 +26,7 @@ class AffiliatesServiceProvider extends PackageServiceProvider
     public function packageRegistered(): void
     {
         $this->app->singleton(Affiliates::class);
+        $this->app->singleton(CommissionEngine::class);
     }
 
     public function packageBooted(): void
