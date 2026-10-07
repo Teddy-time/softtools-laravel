@@ -136,6 +136,16 @@ class AffiliatePanelTest extends TestCase
         $this->get('/affiliates/application-status')->assertOk()->assertSee('Account suspended');
     }
 
+    public function test_profile_page_keeps_the_panel_navigation(): void
+    {
+        $this->actingAs(Affiliate::factory()->create(), 'affiliate');
+
+        $this->get('/affiliates/profile')
+            ->assertOk()
+            ->assertSee('Payout details')
+            ->assertSee('Commissions');
+    }
+
     public function test_approved_affiliate_can_log_in(): void
     {
         $affiliate = Affiliate::factory()->create(['email' => 'jane@example.com']);

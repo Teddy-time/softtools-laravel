@@ -37,7 +37,7 @@ class AffiliatePanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->emailVerification()
-            ->profile()
+            ->profile(isSimple: false)
             ->colors([
                 'primary' => Color::Emerald,
             ])
