@@ -19,6 +19,7 @@ class AffiliateFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
+            'email_verified_at' => now(),
             'password' => 'password',
             'status' => AffiliateStatus::Approved,
             'rate_bp' => 2500,
@@ -36,6 +37,16 @@ class AffiliateFactory extends Factory
     public function suspended(): static
     {
         return $this->state(['status' => AffiliateStatus::Suspended]);
+    }
+
+    public function rejected(): static
+    {
+        return $this->state(['status' => AffiliateStatus::Rejected, 'approved_at' => null]);
+    }
+
+    public function unverified(): static
+    {
+        return $this->state(['email_verified_at' => null]);
     }
 
     public function deal(CommissionModel $model, int $rateBp = 2500, ?int $months = null): static

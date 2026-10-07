@@ -2,6 +2,10 @@
 
 namespace SoftTools\Affiliates\Models;
 
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Illuminate\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail as MustVerifyEmailContract;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -26,10 +30,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property CommissionModel $model
  * @property ?int $recurring_months
  */
-class Affiliate extends Authenticatable
+class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmailContract
 {
     /** @use HasFactory<AffiliateFactory> */
-    use HasFactory, LogsActivity, Notifiable;
+    use HasFactory, LogsActivity, MustVerifyEmail, Notifiable;
 
     public const CODE_PATTERN = '/^[a-z0-9][a-z0-9_-]{1,63}$/';
 
@@ -134,6 +138,12 @@ class Affiliate extends Authenticatable
     public function isApproved(): bool
     {
         return $this->status === AffiliateStatus::Approved;
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $panel->getId() === config('affiliates.panel.id', 'affiliates')
+            && $this->status !== AffiliateStatus::Rejected;
     }
 
     public function approve(): void

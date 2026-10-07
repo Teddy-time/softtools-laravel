@@ -62,6 +62,12 @@ return [
     |--------------------------------------------------------------------------
     | Affiliate panel
     |--------------------------------------------------------------------------
+    |
+    | A Filament panel where affiliates apply, log in and see their earnings.
+    | It uses its own auth guard, user provider and password broker (all
+    | registered automatically unless already defined in config/auth.php),
+    | so affiliates never share a login with the app's users.
+    |
     */
 
     'panel' => [
@@ -69,6 +75,10 @@ return [
         'id' => 'affiliates',
         'path' => env('AFFILIATES_PANEL_PATH', 'affiliates'),
         'guard' => 'affiliate',
+        'password_broker' => 'affiliates',
+        'brand_name' => env('AFFILIATES_PANEL_BRAND'),
+        // Allow anyone to apply through the registration form.
+        'registration' => (bool) env('AFFILIATES_REGISTRATION', true),
     ],
 
 ];
