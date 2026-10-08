@@ -6,7 +6,11 @@
             <a href="{{ route('blog.index') }}">{{ config('blog.index.title', __('blog::blog.blog')) }}</a>
             @if ($post->category)
                 <span aria-hidden="true">/</span>
-                <span>{{ $post->category->name }}</span>
+                @if ($post->category->url())
+                    <a href="{{ $post->category->url() }}">{{ $post->category->name }}</a>
+                @else
+                    <span>{{ $post->category->name }}</span>
+                @endif
             @endif
         </nav>
 

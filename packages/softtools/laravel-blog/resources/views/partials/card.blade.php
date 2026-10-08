@@ -6,7 +6,9 @@
         </a>
     @endif
     <div class="blog-card__body">
-        @if ($post->category)
+        @if ($post->category?->url())
+            <a href="{{ $post->category->url() }}" class="blog-card__category">{{ $post->category->name }}</a>
+        @elseif ($post->category)
             <span class="blog-card__category">{{ $post->category->name }}</span>
         @endif
         <h2 class="blog-card__title">

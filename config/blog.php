@@ -124,6 +124,9 @@ return [
 
     'per_page' => 12,
 
+    // Show a search box on the index and accept ?q= searches.
+    'search' => true,
+
     // Order of posts on listing pages: published_at or updated_at, asc or desc.
     'sort' => [
         'column' => 'published_at',

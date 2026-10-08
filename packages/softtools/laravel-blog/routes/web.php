@@ -8,6 +8,9 @@ Route::middleware(config('blog.routes.middleware', ['web']))
     ->name('blog.')
     ->group(function () {
         Route::get('/', [BlogController::class, 'index'])->name('index');
+        Route::get('/category/{slug}', [BlogController::class, 'category'])->name('category');
+        Route::get('/tag/{slug}', [BlogController::class, 'tag'])->name('tag');
+        Route::get('/author/{slug}', [BlogController::class, 'author'])->name('author');
 
         // Keep last: it matches any slug.
         Route::get('/{slug}', [BlogController::class, 'show'])->name('show');

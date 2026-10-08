@@ -115,6 +115,24 @@ class Post extends Model
         return $query->published()->orderBy($column, $direction)->orderBy('id', $direction);
     }
 
+    /**
+     * Posts whose title, excerpt or body contain every word of the search.
+     */
+    public function scopeSearch(Builder $query, ?string $search): Builder
+    {
+        // LIKE wildcards are dropped: escaping them isn't portable across database drivers.
+        $words = array_slice(array_filter(preg_split('/\s+/', str_replace(['%', '_', '\\'], ' ', (string) $search)) ?: []), 0, 8);
+
+        foreach ($words as $word) {
+            $query->where(fn (Builder $q) => $q
+                ->where('title', 'like', "%{$word}%")
+                ->orWhere('excerpt', 'like', "%{$word}%")
+                ->orWhere('body', 'like', "%{$word}%"));
+        }
+
+        return $query;
+    }
+
     public function url(): string
     {
         return route('blog.show', $this->slug);

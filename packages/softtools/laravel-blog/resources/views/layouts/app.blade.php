@@ -8,6 +8,7 @@
     @if ($meta->description)
         <meta name="description" content="{{ $meta->description }}">
     @endif
+    <meta name="robots" content="{{ $meta->robots }}">
     @stack($blogLayout->headStack())
 </head>
 <body class="blog-standalone">

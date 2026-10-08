@@ -42,4 +42,9 @@ class Tag extends Model
     {
         return $this->belongsToMany(Post::class, 'blog_post_tag', 'tag_id', 'post_id');
     }
+
+    public function url(): string
+    {
+        return route('blog.tag', $this->slug);
+    }
 }

@@ -25,5 +25,16 @@ return [
     'previous' => 'Previous',
     'next' => 'Next',
     'page_of' => 'Page :page of :pages',
+    'category' => 'Category',
+    'tag' => 'Tag',
+    'author' => 'Author',
+    'tag_title' => 'Articles tagged :name',
+    'tag_description' => 'All articles tagged :name.',
+    'search_label' => 'Search articles',
+    'search_placeholder' => 'Search articles…',
+    'search_button' => 'Search',
+    'search_title' => 'Search: :query',
+    'search_results' => 'Results for “:query”',
+    'no_results' => 'No articles match your search.',
 
 ];

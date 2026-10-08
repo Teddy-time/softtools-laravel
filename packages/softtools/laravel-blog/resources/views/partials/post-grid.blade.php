@@ -1,5 +1,5 @@
 @if ($posts->isEmpty())
-    <p class="blog-empty">{{ __('blog::blog.no_posts') }}</p>
+    <p class="blog-empty">{{ $empty ?? __('blog::blog.no_posts') }}</p>
 @else
     <div class="blog-grid">
         @foreach ($posts as $post)

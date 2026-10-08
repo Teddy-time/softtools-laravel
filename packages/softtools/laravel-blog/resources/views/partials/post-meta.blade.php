@@ -4,7 +4,7 @@
             @if ($avatar = $post->author->avatarUrl())
                 <img src="{{ $avatar }}" alt="" width="32" height="32" class="blog-avatar" loading="lazy">
             @endif
-            {{ __('blog::blog.by', ['name' => $post->author->name]) }}
+            <a href="{{ $post->author->url() }}" rel="author">{{ __('blog::blog.by', ['name' => $post->author->name]) }}</a>
         </span>
     @endif
     <time datetime="{{ $post->published_at->toAtomString() }}">{{ $post->published_at->translatedFormat('j M Y') }}</time>

@@ -1,5 +1,5 @@
 <div class="blog-tags" aria-label="{{ __('blog::blog.tags') }}">
     @foreach ($tags as $tag)
-        <span class="blog-tag">#{{ $tag->name }}</span>
+        <a href="{{ $tag->url() }}" class="blog-tag" rel="tag">#{{ $tag->name }}</a>
     @endforeach
 </div>

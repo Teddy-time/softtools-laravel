@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use SoftTools\Blog\Models\Category;
 use SoftTools\Blog\Models\Post;
 use Tests\TestCase;
 
@@ -49,6 +50,22 @@ class BlogPagesTest extends TestCase
         Post::factory()->create(['slug' => 'hidden', 'noindex' => true]);
 
         $this->get('/blog/hidden')->assertOk()->assertSee('<meta name="robots" content="noindex,follow">', false);
+    }
+
+    public function test_archives_and_search_render_inside_the_site_layout(): void
+    {
+        $category = Category::factory()->create(['name' => 'Guides', 'slug' => 'guides']);
+        Post::factory()->create(['title' => 'Claude folders guide', 'category_id' => $category->id]);
+
+        $this->get('/blog/category/guides')
+            ->assertOk()
+            ->assertSee('<title>Guides | '.config('seo.site_name').'</title>', false)
+            ->assertSee('Claude folders guide');
+
+        $this->get('/blog?q=claude')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex,follow">', false)
+            ->assertSee('Claude folders guide');
     }
 
     public function test_nav_and_footer_link_to_the_blog(): void

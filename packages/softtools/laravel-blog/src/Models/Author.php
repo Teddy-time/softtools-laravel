@@ -76,6 +76,11 @@ class Author extends Model
         return $this->belongsTo(app(Blog::class)->userModel(), 'user_id');
     }
 
+    public function url(): string
+    {
+        return route('blog.author', $this->slug);
+    }
+
     public function avatarUrl(): ?string
     {
         return Post::publicUrl($this->avatar);

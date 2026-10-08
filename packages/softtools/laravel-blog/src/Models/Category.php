@@ -59,4 +59,12 @@ class Category extends Model
     {
         return $query->where('is_visible', true);
     }
+
+    /**
+     * The archive page, or null for hidden categories, which have none.
+     */
+    public function url(): ?string
+    {
+        return $this->is_visible ? route('blog.category', $this->slug) : null;
+    }
 }
