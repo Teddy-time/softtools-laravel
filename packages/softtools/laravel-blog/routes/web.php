@@ -11,6 +11,7 @@ Route::middleware(config('blog.routes.middleware', ['web']))
         Route::get('/category/{slug}', [BlogController::class, 'category'])->name('category');
         Route::get('/tag/{slug}', [BlogController::class, 'tag'])->name('tag');
         Route::get('/author/{slug}', [BlogController::class, 'author'])->name('author');
+        Route::get('/preview/{post}', [BlogController::class, 'preview'])->middleware('signed')->name('preview');
 
         // Keep last: it matches any slug.
         Route::get('/{slug}', [BlogController::class, 'show'])->name('show');

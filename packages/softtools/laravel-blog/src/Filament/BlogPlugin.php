@@ -11,6 +11,7 @@ use SoftTools\Blog\Filament\Resources\Authors\AuthorResource;
 use SoftTools\Blog\Filament\Resources\Categories\CategoryResource;
 use SoftTools\Blog\Filament\Resources\Posts\PostResource;
 use SoftTools\Blog\Filament\Resources\Tags\TagResource;
+use SoftTools\Blog\Models\Post;
 
 /**
  * Adds blog management to a host app's Filament panel:
@@ -71,6 +72,16 @@ class BlogPlugin implements Plugin
     public function isAuthorized(?Authenticatable $user): bool
     {
         return $this->authorizeUsing === null || (bool) ($this->authorizeUsing)($user);
+    }
+
+    /**
+     * The admin edit screen for a post, from outside the panel (e.g. a preview page).
+     */
+    public static function editPostUrl(Post $post): ?string
+    {
+        $panel = collect(Filament::getPanels())->first(fn (Panel $panel) => $panel->hasPlugin(self::ID));
+
+        return $panel ? PostResource::getUrl('edit', ['record' => $post], panel: $panel->getId()) : null;
     }
 
     public function register(Panel $panel): void

@@ -100,6 +100,17 @@ class BlogPagesTest extends TestCase
             ->assertSee('Claude folders guide');
     }
 
+    public function test_draft_preview_renders_inside_the_site_layout_and_is_not_indexed(): void
+    {
+        $post = Post::factory()->draft()->create(['title' => 'Unreleased guide']);
+
+        $this->get($post->previewUrl())
+            ->assertOk()
+            ->assertSee('id="navbar"', false)
+            ->assertSee('Unreleased guide')
+            ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
+    }
+
     public function test_nav_and_footer_link_to_the_blog(): void
     {
         $this->get('/faq')->assertOk()->assertSee('href="'.route('blog.index').'"', false);

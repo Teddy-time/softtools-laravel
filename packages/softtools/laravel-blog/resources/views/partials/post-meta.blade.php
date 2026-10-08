@@ -7,8 +7,10 @@
             <a href="{{ $post->author->url() }}" rel="author">{{ __('blog::blog.by', ['name' => $post->author->name]) }}</a>
         </span>
     @endif
-    <time datetime="{{ $post->published_at->toAtomString() }}">{{ $post->published_at->translatedFormat('j M Y') }}</time>
-    @if (($withUpdated ?? false) && $post->updated_at->gt($post->published_at->copy()->addDay()))
+    @if ($post->published_at)
+        <time datetime="{{ $post->published_at->toAtomString() }}">{{ $post->published_at->translatedFormat('j M Y') }}</time>
+    @endif
+    @if (($withUpdated ?? false) && $post->published_at && $post->updated_at->gt($post->published_at->copy()->addDay()))
         <span>{{ __('blog::blog.updated', ['date' => $post->updated_at->translatedFormat('j M Y')]) }}</span>
     @endif
     <span>{{ __('blog::blog.reading_time', ['minutes' => $post->readingTime()]) }}</span>

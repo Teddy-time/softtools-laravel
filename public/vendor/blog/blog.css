@@ -654,10 +654,11 @@
 }
 
 .blog-preview-banner {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
     display: flex;
+    max-width: var(--blog-content-width);
+    margin: 0 auto 2rem;
+    border: 1px solid #fcd34d;
+    border-radius: var(--blog-radius);
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
@@ -668,7 +669,7 @@
     font-size: 0.9375rem;
 }
 
-.blog-preview-banner a {
+.blog .blog-preview-banner a {
     color: #78350f;
     font-weight: 600;
 }

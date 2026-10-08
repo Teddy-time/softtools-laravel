@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use SoftTools\Blog\Blog;
 use SoftTools\Blog\Database\Factories\PostFactory;
@@ -136,6 +137,17 @@ class Post extends Model
     public function url(): string
     {
         return route('blog.show', $this->slug);
+    }
+
+    /**
+     * A link that shows the post before it is published, to anyone who has it,
+     * until it expires.
+     */
+    public function previewUrl(?int $minutes = null): string
+    {
+        $minutes ??= max(1, (int) config('blog.preview_expires', 60 * 24 * 7));
+
+        return URL::temporarySignedRoute('blog.preview', now()->addMinutes($minutes), ['post' => $this->getKey()]);
     }
 
     public function status(): PostStatus

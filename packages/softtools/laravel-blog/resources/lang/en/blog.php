@@ -38,4 +38,13 @@ return [
     'search_results' => 'Results for “:query”',
     'no_results' => 'No articles match your search.',
 
+    'preview' => [
+        'title' => 'Preview',
+        'draft' => 'This draft is not published. Only people with this link can see it.',
+        'scheduled' => 'Scheduled for :date. Only people with this link can see it until then.',
+        'edit' => 'Edit post',
+        'action' => 'Preview',
+        'view' => 'View post',
+    ],
+
 ];

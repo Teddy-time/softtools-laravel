@@ -1,6 +1,10 @@
 @extends('blog::layouts.bridge')
 
 @section('blog')
+    @if ($preview ?? false)
+        @include('blog::partials.preview-banner', ['post' => $post, 'editUrl' => $editUrl ?? null])
+    @endif
+
     <article class="blog-article">
         <nav class="blog-breadcrumb" aria-label="{{ __('blog::blog.breadcrumb') }}">
             <a href="{{ route('blog.index') }}">{{ config('blog.index.title', __('blog::blog.blog')) }}</a>

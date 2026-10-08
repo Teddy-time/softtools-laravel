@@ -4,10 +4,12 @@ namespace SoftTools\Blog\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Str;
+use SoftTools\Blog\Filament\BlogPlugin;
 use SoftTools\Blog\Models\Author;
 use SoftTools\Blog\Models\Category;
 use SoftTools\Blog\Models\Post;
@@ -143,6 +145,32 @@ class BlogController extends Controller
                 section: $post->category?->name,
                 tags: $post->tags->pluck('name')->all(),
                 schema: $post->noindex ? [] : $this->schema->post($post, $url),
+            ),
+        ]);
+    }
+
+    /**
+     * A draft or scheduled post, for whoever holds a signed preview link.
+     */
+    public function preview(string $post): View|RedirectResponse
+    {
+        $post = Post::query()->with(['category', 'author', 'tags'])->findOrFail($post);
+
+        if ($post->isPublished()) {
+            return redirect()->to($post->url());
+        }
+
+        return view('blog::show', [
+            'post' => $post,
+            'related' => $post->related(),
+            'preview' => true,
+            'editUrl' => BlogPlugin::editPostUrl($post),
+            'meta' => new PageMeta(
+                title: $post->seoTitle(),
+                description: $post->seoDescription(),
+                image: $post->featuredImageUrl(),
+                imageAlt: $post->featured_image_alt,
+                robots: 'noindex,nofollow',
             ),
         ]);
     }

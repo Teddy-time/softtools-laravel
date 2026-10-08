@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use SoftTools\Blog\Blog;
 use SoftTools\Blog\Enums\PostStatus;
+use SoftTools\Blog\Filament\Resources\Posts\Actions\PreviewAction;
 use SoftTools\Blog\Models\Post;
 
 class PostsTable
@@ -75,6 +76,7 @@ class PostsTable
                     ->preload(),
             ])
             ->recordActions([
+                PreviewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

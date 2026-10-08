@@ -134,6 +134,9 @@ return [
     // Show a search box on the index and accept ?q= searches.
     'search' => true,
 
+    // Minutes a draft's preview link keeps working.
+    'preview_expires' => 60 * 24 * 7,
+
     // Order of posts on listing pages: published_at or updated_at, asc or desc.
     'sort' => [
         'column' => 'published_at',
