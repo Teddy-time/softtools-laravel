@@ -111,6 +111,14 @@ class BlogPagesTest extends TestCase
             ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
     }
 
+    public function test_rss_feed_is_served_and_linked_from_blog_pages(): void
+    {
+        Post::factory()->create(['title' => 'Feed item']);
+
+        $this->get('/blog')->assertOk()->assertSee('type="application/rss+xml" title="Blog | AI Folders"', false);
+        $this->get('/blog/feed.xml')->assertOk()->assertSee('<title>Feed item</title>', false);
+    }
+
     public function test_nav_and_footer_link_to_the_blog(): void
     {
         $this->get('/faq')->assertOk()->assertSee('href="'.route('blog.index').'"', false);

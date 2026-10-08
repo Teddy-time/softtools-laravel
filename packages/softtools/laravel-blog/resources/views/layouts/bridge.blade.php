@@ -14,6 +14,9 @@
     @if ($meta->isArticle())
         @include('blog::partials.article-meta', ['meta' => $meta])
     @endif
+    @if (\Illuminate\Support\Facades\Route::has('blog.feed'))
+        <link rel="alternate" type="application/rss+xml" title="{{ config('blog.index.title', 'Blog') }} | {{ $blogLayout->siteName() }}" href="{{ route('blog.feed') }}">
+    @endif
     @if ($blogStylesheet = $blogLayout->stylesheetUrl())
         <link rel="stylesheet" href="{{ $blogStylesheet }}">
     @else

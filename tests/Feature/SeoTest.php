@@ -2,11 +2,15 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use SoftTools\Blog\Models\Post;
 use Tests\TestCase;
 
 class SeoTest extends TestCase
 {
+    use RefreshDatabase;
+
     private const BASE_URL = 'https://www.softtools.dev';
 
     protected function setUp(): void
@@ -42,6 +46,22 @@ class SeoTest extends TestCase
         }
 
         $this->assertNotContains(self::BASE_URL.'/checkout/success', $locs);
+    }
+
+    public function test_sitemap_includes_indexable_blog_posts(): void
+    {
+        $live = Post::factory()->create(['slug' => 'live-guide']);
+        Post::factory()->draft()->create(['slug' => 'draft-guide']);
+        Post::factory()->create(['slug' => 'hidden-guide', 'noindex' => true]);
+
+        $content = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+        $this->assertNotFalse(simplexml_load_string($content), 'Sitemap is not valid XML.');
+        $this->assertStringContainsString('<loc>'.$live->url().'</loc>', $content);
+        $this->assertStringContainsString('<loc>'.route('blog.index').'</loc>', $content);
+        $this->assertStringNotContainsString('draft-guide', $content);
+        $this->assertStringNotContainsString('hidden-guide', $content);
+        $this->get('/blog/sitemap.xml')->assertNotFound();
     }
 
     public static function platformProvider(): array

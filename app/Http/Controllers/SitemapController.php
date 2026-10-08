@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Route;
+use SoftTools\Blog\Blog;
 
 class SitemapController extends Controller
 {
@@ -36,6 +38,18 @@ class SitemapController extends Controller
 
         foreach (array_keys(config('platforms', [])) as $platform) {
             $urls[] = $this->entry($baseUrl.'/'.$platform.'-folders', 'pages.platform', '0.9', 'monthly', "platforms.{$platform}");
+        }
+
+        if (Route::has('blog.index')) {
+            // The site's pages stay listed even if the blog's tables are unavailable.
+            foreach (rescue(fn () => app(Blog::class)->sitemapUrls(), []) as $blogUrl) {
+                $urls[] = [
+                    'loc' => $blogUrl['loc'],
+                    'lastmod' => $blogUrl['lastmod'] ? substr($blogUrl['lastmod'], 0, 10) : null,
+                    'priority' => '0.6',
+                    'changefreq' => 'weekly',
+                ];
+            }
         }
 
         return response()

@@ -141,6 +141,27 @@ return [
     // Minutes a draft's preview link keeps working.
     'preview_expires' => 60 * 24 * 7,
 
+    /*
+    |--------------------------------------------------------------------------
+    | Feed and sitemap
+    |--------------------------------------------------------------------------
+    |
+    | An RSS feed at /blog/feed.xml and a sitemap at /blog/sitemap.xml. If
+    | your site has its own sitemap, disable this one and merge in
+    | app(\SoftTools\Blog\Blog::class)->sitemapUrls() instead.
+    |
+    */
+
+    'feed' => [
+        'enabled' => true,
+        'limit' => 20,
+    ],
+
+    // Merged into the site's /sitemap.xml by App\Http\Controllers\SitemapController.
+    'sitemap' => [
+        'enabled' => false,
+    ],
+
     // Order of posts on listing pages: published_at or updated_at, asc or desc.
     'sort' => [
         'column' => 'published_at',
