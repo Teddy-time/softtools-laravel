@@ -22,6 +22,7 @@
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",
         "softtools/laravel-affiliates": "@dev",
+        "softtools/laravel-blog": "@dev",
         "spatie/laravel-activitylog": "^5.1",
         "standard-webhooks/standard-webhooks": "^1.0"
     },
@@ -45,7 +46,8 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/",
-            "SoftTools\\Affiliates\\Tests\\": "packages/softtools/laravel-affiliates/tests/"
+            "SoftTools\\Affiliates\\Tests\\": "packages/softtools/laravel-affiliates/tests/",
+            "SoftTools\\Blog\\Tests\\": "packages/softtools/laravel-blog/tests/"
         }
     },
     "scripts": {

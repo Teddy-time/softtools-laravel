@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "aff8db98ca0efe006305898157cbf798",
+    "content-hash": "02f0b9f165c041246014fc7759e2e0e7",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -5554,7 +5554,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/softtools/laravel-affiliates",
-                "reference": "edea24f05110ac2a5e6192f20f6e930f958caab5"
+                "reference": "509bcbb0ce339caf434264aa7f6ca915920644ec"
             },
             "require": {
                 "filament/filament": "^5.0",
@@ -5562,6 +5562,10 @@
                 "php": "^8.4",
                 "spatie/laravel-activitylog": "^5.0",
                 "spatie/laravel-package-tools": "^1.16"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.5|^12.0"
             },
             "type": "library",
             "extra": {
@@ -5580,10 +5584,71 @@
                     "SoftTools\\Affiliates\\Database\\Factories\\": "database/factories/"
                 }
             },
+            "autoload-dev": {
+                "psr-4": {
+                    "SoftTools\\Affiliates\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ]
+            },
             "license": [
                 "proprietary"
             ],
             "description": "Affiliate links, commissions, payouts and Filament panels for Laravel.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "softtools/laravel-blog",
+            "version": "dev-master",
+            "dist": {
+                "type": "path",
+                "url": "packages/softtools/laravel-blog",
+                "reference": "0c9045cc55d3736edd1e0acebe51fdc6f5e5c7e3"
+            },
+            "require": {
+                "filament/filament": "^5.0",
+                "laravel/framework": "^12.0|^13.0",
+                "php": "^8.4",
+                "spatie/laravel-package-tools": "^1.16"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^10.0|^11.0",
+                "phpunit/phpunit": "^11.5|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "SoftTools\\Blog\\BlogServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "SoftTools\\Blog\\": "src/",
+                    "SoftTools\\Blog\\Database\\Factories\\": "database/factories/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "SoftTools\\Blog\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "A portable, SEO-focused Markdown blog for Laravel with a Filament admin.",
             "transport-options": {
                 "symlink": true,
                 "relative": true
@@ -11885,7 +11950,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "softtools/laravel-affiliates": 20
+        "softtools/laravel-affiliates": 20,
+        "softtools/laravel-blog": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
