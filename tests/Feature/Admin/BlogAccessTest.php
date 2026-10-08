@@ -14,7 +14,7 @@ class BlogAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const BLOG_PAGES = ['/admin/blog/categories', '/admin/blog/tags', '/admin/blog/authors'];
+    private const BLOG_PAGES = ['/admin/blog/posts', '/admin/blog/posts/create', '/admin/blog/categories', '/admin/blog/tags', '/admin/blog/authors'];
 
     public function test_admin_can_manage_the_blog(): void
     {

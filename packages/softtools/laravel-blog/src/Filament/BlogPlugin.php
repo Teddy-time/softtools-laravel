@@ -9,6 +9,7 @@ use Filament\Panel;
 use Illuminate\Contracts\Auth\Authenticatable;
 use SoftTools\Blog\Filament\Resources\Authors\AuthorResource;
 use SoftTools\Blog\Filament\Resources\Categories\CategoryResource;
+use SoftTools\Blog\Filament\Resources\Posts\PostResource;
 use SoftTools\Blog\Filament\Resources\Tags\TagResource;
 
 /**
@@ -75,6 +76,7 @@ class BlogPlugin implements Plugin
     public function register(Panel $panel): void
     {
         $panel->resources([
+            PostResource::class,
             CategoryResource::class,
             TagResource::class,
             AuthorResource::class,
