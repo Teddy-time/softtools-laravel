@@ -115,6 +115,11 @@ class Post extends Model
         return $query->published()->orderBy($column, $direction)->orderBy('id', $direction);
     }
 
+    public function url(): string
+    {
+        return route('blog.show', $this->slug);
+    }
+
     public function status(): PostStatus
     {
         return match (true) {

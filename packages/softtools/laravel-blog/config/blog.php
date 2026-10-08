@@ -21,6 +21,73 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Blog home page
+    |--------------------------------------------------------------------------
+    */
+
+    'index' => [
+        'title' => 'Blog',
+        'description' => null,
+    ],
+
+    'site' => [
+        // Defaults to config('app.name').
+        'name' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Layout
+    |--------------------------------------------------------------------------
+    |
+    | Leave "view" null to render blog pages in the package's own standalone
+    | HTML layout. Or name your site's layout, e.g. "layouts.app", and say
+    | which of its @yield sections receive the page title, description and
+    | so on. Map a value to null when your layout has no section for it.
+    |
+    */
+
+    'layout' => [
+        'view' => null,
+
+        // The section your layout @yields the page body from.
+        'content_section' => 'content',
+
+        // The stack in your layout's <head> (@stack('head')).
+        'head_stack' => 'head',
+
+        'sections' => [
+            'title' => 'title',
+            'description' => 'description',
+            'canonical' => null,
+            'image' => null,
+            'image_alt' => null,
+            'type' => null,
+            'robots' => null,
+        ],
+
+        // Optional partials rendered above and below the blog, e.g. your nav and footer.
+        'header' => null,
+        'footer' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Theme
+    |--------------------------------------------------------------------------
+    |
+    | Overrides for the CSS variables in resources/dist/blog.css, without the
+    | "--blog-" prefix: accent, accent-contrast, text, heading, muted, border,
+    | surface, radius, font, max-width, content-width, offset-top.
+    |
+    */
+
+    'theme' => [
+        // 'accent' => '#2563eb',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Authors
     |--------------------------------------------------------------------------
     |

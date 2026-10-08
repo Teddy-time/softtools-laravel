@@ -1,0 +1,133 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Public routes
+    |--------------------------------------------------------------------------
+    |
+    | The blog lives under this URL prefix (https://example.com/blog). Disable
+    | the routes to run the blog headless and render posts from your own
+    | controllers.
+    |
+    */
+
+    'routes' => [
+        'enabled' => true,
+        'prefix' => env('BLOG_PREFIX', 'blog'),
+        'middleware' => ['web'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Blog home page
+    |--------------------------------------------------------------------------
+    */
+
+    'index' => [
+        'title' => 'Blog',
+        'description' => 'Guides and tips for organizing ChatGPT, Claude, and Gemini chats, prompts, and research with AI Folders.',
+    ],
+
+    'site' => [
+        // Defaults to config('app.name').
+        'name' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Layout
+    |--------------------------------------------------------------------------
+    |
+    | Leave "view" null to render blog pages in the package's own standalone
+    | HTML layout. Or name your site's layout, e.g. "layouts.app", and say
+    | which of its @yield sections receive the page title, description and
+    | so on. Map a value to null when your layout has no section for it.
+    |
+    */
+
+    'layout' => [
+        'view' => 'layouts.base',
+
+        // The section your layout @yields the page body from.
+        'content_section' => 'content',
+
+        // The stack in your layout's <head> (@stack('head')).
+        'head_stack' => 'head',
+
+        'sections' => [
+            'title' => 'title',
+            'description' => 'meta_description',
+            'canonical' => null,
+            'image' => 'og_image',
+            'image_alt' => null,
+            'type' => 'og_type',
+            'robots' => 'robots',
+        ],
+
+        // Optional partials rendered above and below the blog, e.g. your nav and footer.
+        'header' => 'partials.nav-dark',
+        'footer' => 'partials.footer',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Theme
+    |--------------------------------------------------------------------------
+    |
+    | Overrides for the CSS variables in resources/dist/blog.css, without the
+    | "--blog-" prefix: accent, accent-contrast, text, heading, muted, border,
+    | surface, radius, font, max-width, content-width, offset-top.
+    |
+    */
+
+    'theme' => [
+        'accent' => '#5d87ff',
+        'heading' => '#212121',
+        'muted' => '#707070',
+        // Clears the fixed navbar.
+        'offset-top' => '8rem',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Authors
+    |--------------------------------------------------------------------------
+    |
+    | Blog authors can optionally be linked to a user account. Defaults to the
+    | user model of the app's "users" auth provider.
+    |
+    */
+
+    'user_model' => null,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Uploads
+    |--------------------------------------------------------------------------
+    |
+    | Featured images and images inserted into posts are stored on this disk.
+    | It must be publicly reachable ("php artisan storage:link" for "public").
+    |
+    */
+
+    'disk' => env('BLOG_DISK', 'public'),
+
+    'directory' => 'blog',
+
+    /*
+    |--------------------------------------------------------------------------
+    | Listings
+    |--------------------------------------------------------------------------
+    */
+
+    'per_page' => 12,
+
+    // Order of posts on listing pages: published_at or updated_at, asc or desc.
+    'sort' => [
+        'column' => 'published_at',
+        'direction' => 'desc',
+    ],
+
+];

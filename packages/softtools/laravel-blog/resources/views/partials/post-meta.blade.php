@@ -1,0 +1,15 @@
+<p class="blog-meta">
+    @if (($withAuthor ?? true) && $post->author)
+        <span class="blog-meta__author">
+            @if ($avatar = $post->author->avatarUrl())
+                <img src="{{ $avatar }}" alt="" width="32" height="32" class="blog-avatar" loading="lazy">
+            @endif
+            {{ __('blog::blog.by', ['name' => $post->author->name]) }}
+        </span>
+    @endif
+    <time datetime="{{ $post->published_at->toAtomString() }}">{{ $post->published_at->translatedFormat('j M Y') }}</time>
+    @if (($withUpdated ?? false) && $post->updated_at->gt($post->published_at->copy()->addDay()))
+        <span>{{ __('blog::blog.updated', ['date' => $post->updated_at->translatedFormat('j M Y')]) }}</span>
+    @endif
+    <span>{{ __('blog::blog.reading_time', ['minutes' => $post->readingTime()]) }}</span>
+</p>

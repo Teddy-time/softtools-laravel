@@ -70,6 +70,24 @@ abstract class TestCase extends Orchestra
         $app['config']->set('app.url', 'https://example.test');
         $app['config']->set('database.default', 'testing');
         $app['config']->set('auth.providers.users.model', User::class);
+        $app['view']->addLocation(__DIR__.'/Fixtures/views');
+    }
+
+    /**
+     * Render blog pages inside the fixture host layout instead of the standalone one.
+     */
+    protected function useHostLayout(): void
+    {
+        config(['blog.layout' => [
+            'view' => 'host-layout',
+            'content_section' => 'main',
+            'head_stack' => 'host_head',
+            'sections' => [
+                'title' => 'page_title',
+                'description' => 'page_description',
+            ],
+            'header' => 'host-nav',
+        ]]);
     }
 
     protected function defineDatabaseMigrations(): void
