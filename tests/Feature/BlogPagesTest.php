@@ -45,6 +45,38 @@ class BlogPagesTest extends TestCase
             ->assertSee('<meta name="robots" content="index,follow">', false);
     }
 
+    public function test_post_page_sets_the_site_canonical_image_alt_and_structured_data(): void
+    {
+        Post::factory()->create([
+            'title' => 'Syndicated guide',
+            'slug' => 'syndicated',
+            'canonical_url' => 'https://example.com/original?a=1&b=2',
+            'featured_image' => 'blog/featured/guide.jpg',
+            'featured_image_alt' => 'Folders in the ChatGPT sidebar',
+        ]);
+
+        $content = $this->get('/blog/syndicated')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="https://example.com/original?a=1&amp;b=2">', false)
+            ->assertSee('<meta property="og:image:alt" content="Folders in the ChatGPT sidebar">', false)
+            ->assertSee('<meta property="article:published_time"', false)
+            ->assertSee('"@type":"BlogPosting"', false)
+            ->assertSee('"@type":"Organization","@id"', false)
+            ->getContent();
+
+        $this->assertSame(1, substr_count($content, 'rel="canonical"'));
+        $this->assertSame(1, substr_count($content, 'property="og:title"'));
+        $this->assertStringContainsString('"logo":{"@type":"ImageObject","url":"'.url('/images/logo.png').'"}', $content);
+    }
+
+    public function test_paginated_index_is_self_canonical_in_the_site_layout(): void
+    {
+        config(['blog.per_page' => 1]);
+        Post::factory()->count(2)->create();
+
+        $this->get('/blog?page=2')->assertOk()->assertSee('<link rel="canonical" href="'.url('/blog?page=2').'">', false);
+    }
+
     public function test_noindex_post_tells_search_engines(): void
     {
         Post::factory()->create(['slug' => 'hidden', 'noindex' => true]);

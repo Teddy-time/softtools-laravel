@@ -13,9 +13,12 @@ use SoftTools\Blog\Models\Category;
 use SoftTools\Blog\Models\Post;
 use SoftTools\Blog\Models\Tag;
 use SoftTools\Blog\Support\PageMeta;
+use SoftTools\Blog\Support\StructuredData;
 
 class BlogController extends Controller
 {
+    public function __construct(protected StructuredData $schema) {}
+
     public function index(Request $request): View
     {
         $title = (string) config('blog.index.title', 'Blog');
@@ -38,13 +41,17 @@ class BlogController extends Controller
         }
 
         $posts = $this->paginate(Post::query()->forListing());
+        $url = $this->pageUrl(route('blog.index'), $posts);
+        $description = config('blog.index.description');
 
         return $this->listing($posts, [
             'heading' => $title,
-            'intro' => config('blog.index.description'),
+            'intro' => $description,
             'meta' => new PageMeta(
                 title: $this->paged($title, $posts),
-                description: config('blog.index.description'),
+                description: $description,
+                canonical: $url,
+                schema: $this->schema->blog($posts, $url, $description),
             ),
         ]);
     }
@@ -53,6 +60,8 @@ class BlogController extends Controller
     {
         $category = Category::query()->visible()->where('slug', $slug)->firstOrFail();
         $posts = $this->paginate(Post::query()->forListing()->whereBelongsTo($category));
+        $url = $this->pageUrl($category->url(), $posts);
+        $description = $category->seo_description ?: $category->description;
 
         return $this->listing($posts, [
             'eyebrow' => __('blog::blog.category'),
@@ -60,7 +69,9 @@ class BlogController extends Controller
             'intro' => $category->description,
             'meta' => new PageMeta(
                 title: $this->paged($category->seo_title ?: $category->name, $posts),
-                description: $category->seo_description ?: $category->description,
+                description: $description,
+                canonical: $url,
+                schema: $this->schema->collection($category->name, $url, $description),
             ),
         ]);
     }
@@ -69,13 +80,18 @@ class BlogController extends Controller
     {
         $tag = Tag::query()->where('slug', $slug)->firstOrFail();
         $posts = $this->paginate(Post::query()->forListing()->whereRelation('tags', 'blog_tags.id', $tag->id));
+        $url = $this->pageUrl($tag->url(), $posts);
+        $title = __('blog::blog.tag_title', ['name' => $tag->name]);
+        $description = __('blog::blog.tag_description', ['name' => $tag->name]);
 
         return $this->listing($posts, [
             'eyebrow' => __('blog::blog.tag'),
             'heading' => '#'.$tag->name,
             'meta' => new PageMeta(
-                title: $this->paged(__('blog::blog.tag_title', ['name' => $tag->name]), $posts),
-                description: __('blog::blog.tag_description', ['name' => $tag->name]),
+                title: $this->paged($title, $posts),
+                description: $description,
+                canonical: $url,
+                schema: $this->schema->collection($title, $url, $description),
             ),
         ]);
     }
@@ -84,6 +100,7 @@ class BlogController extends Controller
     {
         $author = Author::query()->where('slug', $slug)->firstOrFail();
         $posts = $this->paginate(Post::query()->forListing()->whereBelongsTo($author));
+        $url = $this->pageUrl($author->url(), $posts);
 
         return $this->listing($posts, [
             'eyebrow' => __('blog::blog.author'),
@@ -92,8 +109,10 @@ class BlogController extends Controller
             'meta' => new PageMeta(
                 title: $this->paged($author->name, $posts),
                 description: $author->bio ? Str::limit($author->bio, 160) : null,
+                canonical: $url,
                 image: $author->avatarUrl(),
                 type: 'profile',
+                schema: $this->schema->profile($author, $url),
             ),
         ]);
     }
@@ -106,16 +125,24 @@ class BlogController extends Controller
             ->with(['category', 'author', 'tags'])
             ->firstOrFail();
 
+        $url = $post->canonical_url ?: $post->url();
+
         return view('blog::show', [
             'post' => $post,
             'related' => $post->related(),
             'meta' => new PageMeta(
                 title: $post->seoTitle(),
                 description: $post->seoDescription(),
+                canonical: $url,
                 image: $post->featuredImageUrl(),
                 imageAlt: $post->featured_image_alt,
                 type: 'article',
                 robots: $post->noindex ? 'noindex,follow' : 'index,follow',
+                publishedTime: $post->published_at->toAtomString(),
+                modifiedTime: $post->updated_at?->max($post->published_at)->toAtomString(),
+                section: $post->category?->name,
+                tags: $post->tags->pluck('name')->all(),
+                schema: $post->noindex ? [] : $this->schema->post($post, $url),
             ),
         ]);
     }
@@ -141,6 +168,14 @@ class BlogController extends Controller
             ->with(['category', 'author'])
             ->paginate(max(1, (int) config('blog.per_page', 12)))
             ->withQueryString();
+    }
+
+    /**
+     * Each page of a listing is its own canonical URL, so later pages stay indexable.
+     */
+    protected function pageUrl(string $url, LengthAwarePaginator $posts): string
+    {
+        return $posts->currentPage() > 1 ? $url.'?page='.$posts->currentPage() : $url;
     }
 
     protected function paged(string $title, LengthAwarePaginator $posts): string

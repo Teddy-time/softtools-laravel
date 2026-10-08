@@ -8,6 +8,12 @@
 @endforeach
 
 @push($blogLayout->headStack())
+    @if ($blogLayout->rendersMetaTags())
+        @include('blog::partials.head-meta', ['meta' => $meta, 'siteName' => $blogLayout->siteName()])
+    @endif
+    @if ($meta->isArticle())
+        @include('blog::partials.article-meta', ['meta' => $meta])
+    @endif
     @if ($blogStylesheet = $blogLayout->stylesheetUrl())
         <link rel="stylesheet" href="{{ $blogStylesheet }}">
     @else
@@ -17,6 +23,12 @@
         <style>{!! $blogTheme !!}</style>
     @endif
 @endpush
+
+@if ($meta->schema)
+    @push($blogLayout->schemaStack())
+        <script type="application/ld+json">{!! \SoftTools\Blog\Support\StructuredData::encode($meta->schema) !!}</script>
+    @endpush
+@endif
 
 @section($blogLayout->contentSection())
     @if ($blogLayout->header())

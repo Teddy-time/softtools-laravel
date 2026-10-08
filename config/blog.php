@@ -32,7 +32,10 @@ return [
 
     'site' => [
         // Defaults to config('app.name').
-        'name' => null,
+        'name' => 'AI Folders',
+
+        // URL or path of the publisher logo used in structured data.
+        'logo' => '/images/logo.png',
     ],
 
     /*
@@ -59,12 +62,20 @@ return [
         'sections' => [
             'title' => 'title',
             'description' => 'meta_description',
-            'canonical' => null,
+            'canonical' => 'canonical',
             'image' => 'og_image',
-            'image_alt' => null,
+            'image_alt' => 'og_image_alt',
             'type' => 'og_type',
             'robots' => 'robots',
         ],
+
+        // "sections": your layout prints the SEO tags from the sections above.
+        // "package": your layout has none, so the blog pushes its own description,
+        // canonical, Open Graph and Twitter tags into the head stack.
+        'meta' => 'sections',
+
+        // The stack JSON-LD structured data is pushed to. Defaults to head_stack.
+        'schema_stack' => 'structured-data',
 
         // Optional partials rendered above and below the blog, e.g. your nav and footer.
         'header' => 'partials.nav-dark',

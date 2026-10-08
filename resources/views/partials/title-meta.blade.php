@@ -24,12 +24,12 @@
 <meta property="og:image" content="{{ $seoImage }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ config('seo.default_image_alt') }}">
+<meta property="og:image:alt" content="{!! $seoImageAlt !!}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{!! $seoFullTitle !!}">
 <meta name="twitter:description" content="{!! $seoDescription !!}">
 <meta name="twitter:image" content="{{ $seoImage }}">
-<meta name="twitter:image:alt" content="{{ config('seo.default_image_alt') }}">
+<meta name="twitter:image:alt" content="{!! $seoImageAlt !!}">
 
 <!-- favicon -->
 <link href="/images/favicon.ico" rel="icon">

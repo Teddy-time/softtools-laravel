@@ -43,6 +43,23 @@ class Layout
         return (string) config('blog.layout.head_stack', 'head');
     }
 
+    /**
+     * The stack JSON-LD structured data is pushed to.
+     */
+    public function schemaStack(): string
+    {
+        return (string) (config('blog.layout.schema_stack') ?: $this->headStack());
+    }
+
+    /**
+     * Whether the blog prints its own description, canonical, Open Graph and
+     * Twitter tags: always when standalone, or when the host layout has none.
+     */
+    public function rendersMetaTags(): bool
+    {
+        return $this->isStandalone() || config('blog.layout.meta', 'sections') === 'package';
+    }
+
     public function header(): ?string
     {
         return config('blog.layout.header') ?: null;

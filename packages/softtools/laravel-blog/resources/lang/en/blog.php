@@ -9,6 +9,7 @@ return [
     ],
 
     'blog' => 'Blog',
+    'home' => 'Home',
     'paged_title' => ':title - Page :page',
     'reading_time' => ':minutes min read',
     'updated' => 'Updated :date',

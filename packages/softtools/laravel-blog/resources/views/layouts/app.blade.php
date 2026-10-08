@@ -5,11 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $meta->title }} | {{ $blogLayout->siteName() }}</title>
-    @if ($meta->description)
-        <meta name="description" content="{{ $meta->description }}">
-    @endif
-    <meta name="robots" content="{{ $meta->robots }}">
     @stack($blogLayout->headStack())
+    @if ($blogLayout->schemaStack() !== $blogLayout->headStack())
+        @stack($blogLayout->schemaStack())
+    @endif
 </head>
 <body class="blog-standalone">
     @yield($blogLayout->contentSection())
