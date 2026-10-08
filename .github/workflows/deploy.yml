@@ -21,7 +21,7 @@ jobs:
         with:
           # Match local lockfile (symfony/clock v8.1 requires PHP >= 8.4.1)
           php-version: "8.4"
-          extensions: mbstring, xml, ctype, json, bcmath, fileinfo, tokenizer, openssl, pdo, pdo_mysql
+          extensions: mbstring, xml, ctype, json, bcmath, fileinfo, tokenizer, openssl, pdo, pdo_mysql, intl
           coverage: none
           tools: composer:v2
 
@@ -35,6 +35,17 @@ jobs:
 
       - name: Install PHP dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      # Path packages are symlinked into vendor/, which FTP cannot upload. Ship real copies instead.
+      - name: Replace local package symlinks with copies
+        run: |
+          for pkg in packages/softtools/*/; do
+            name=$(basename "$pkg")
+            rm -rf "vendor/softtools/$name"
+            cp -R "$pkg" "vendor/softtools/$name"
+            rm -rf "vendor/softtools/$name/tests" "vendor/softtools/$name/vendor"
+          done
+          test -f vendor/softtools/laravel-affiliates/src/AffiliatesServiceProvider.php
 
       - name: Setup Node
         uses: actions/setup-node@v4
