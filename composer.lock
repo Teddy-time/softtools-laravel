@@ -5609,11 +5609,12 @@
             "dist": {
                 "type": "path",
                 "url": "packages/softtools/laravel-blog",
-                "reference": "0c9045cc55d3736edd1e0acebe51fdc6f5e5c7e3"
+                "reference": "de61e6bba995061a567fc1868310f5ad1bfd069f"
             },
             "require": {
                 "filament/filament": "^5.0",
                 "laravel/framework": "^12.0|^13.0",
+                "league/commonmark": "^2.7",
                 "php": "^8.4",
                 "spatie/laravel-package-tools": "^1.16"
             },

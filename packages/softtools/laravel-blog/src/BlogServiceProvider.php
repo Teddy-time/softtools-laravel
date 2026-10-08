@@ -2,6 +2,7 @@
 
 namespace SoftTools\Blog;
 
+use SoftTools\Blog\Commands\InstallCommand;
 use SoftTools\Blog\Support\Layout;
 use SoftTools\Blog\Support\Markdown;
 use Spatie\LaravelPackageTools\Package;
@@ -18,7 +19,8 @@ class BlogServiceProvider extends PackageServiceProvider
             ->hasTranslations()
             ->hasAssets()
             ->discoversMigrations()
-            ->runsMigrations();
+            ->runsMigrations()
+            ->hasCommand(InstallCommand::class);
     }
 
     public function packageRegistered(): void

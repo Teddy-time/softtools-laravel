@@ -46,6 +46,7 @@ jobs:
             rm -rf "vendor/softtools/$name/tests" "vendor/softtools/$name/vendor"
           done
           test -f vendor/softtools/laravel-affiliates/src/AffiliatesServiceProvider.php
+          test -f vendor/softtools/laravel-blog/src/BlogServiceProvider.php
 
       - name: Setup Node
         uses: actions/setup-node@v4
