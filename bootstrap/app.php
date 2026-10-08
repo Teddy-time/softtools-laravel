@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) use ($csrfExcept): void {
+        // Local tunnels (ngrok) forward https requests as http; signed URLs only validate with the original scheme.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
         $middleware->validateCsrfTokens(except: $csrfExcept ?: ['polar/*']);
         $middleware->appendToGroup('web', CaptureAdClickIds::class);
     })

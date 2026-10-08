@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use SoftTools\Blog\Models\Category;
 use SoftTools\Blog\Models\Post;
 use Tests\TestCase;
@@ -109,6 +110,31 @@ class BlogPagesTest extends TestCase
             ->assertSee('id="navbar"', false)
             ->assertSee('Unreleased guide')
             ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
+    }
+
+    public function test_draft_preview_works_through_a_local_https_tunnel(): void
+    {
+        URL::forceRootUrl('https://tunnel.example');
+        $post = Post::factory()->draft()->create(['title' => 'Tunnelled draft']);
+        $forwarded = str_replace('https://', 'http://', $post->previewUrl());
+
+        $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
+            ->withHeaders(['X-Forwarded-Proto' => 'https'])
+            ->get($forwarded)
+            ->assertOk()
+            ->assertSee('Tunnelled draft');
+    }
+
+    public function test_forwarded_scheme_from_an_untrusted_address_is_ignored(): void
+    {
+        URL::forceRootUrl('https://tunnel.example');
+        $post = Post::factory()->draft()->create();
+        $forwarded = str_replace('https://', 'http://', $post->previewUrl());
+
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])
+            ->withHeaders(['X-Forwarded-Proto' => 'https'])
+            ->get($forwarded)
+            ->assertForbidden();
     }
 
     public function test_rss_feed_is_served_and_linked_from_blog_pages(): void
