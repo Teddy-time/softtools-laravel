@@ -4,6 +4,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | On/off switch
+    |--------------------------------------------------------------------------
+    |
+    | Off by default, so a site built from a starter only runs an affiliate
+    | program when it asks for one. While off, ?ref= links are not tracked,
+    | no commissions are recorded, and there is no affiliate panel, admin
+    | screen, scheduled job or email. The tables and their data are kept.
+    |
+    */
+
+    'enabled' => (bool) env('AFFILIATES_ENABLED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Link tracking
     |--------------------------------------------------------------------------
     |

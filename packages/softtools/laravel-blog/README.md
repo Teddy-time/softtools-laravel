@@ -34,6 +34,14 @@ php artisan blog:install
 
 `blog:install` publishes `config/blog.php` and the stylesheet (`public/vendor/blog/blog.css`), asks before running migrations and before linking `public/storage`, and lists anything left to do.
 
+The blog is off until you turn it on in `.env`:
+
+```dotenv
+BLOG_ENABLED=true
+```
+
+While it is off there are no public pages and no admin screens, but migrations still run and existing posts are kept, so it can be switched on per site at any time. Run `php artisan config:clear` after changing it if your config is cached.
+
 Add the plugin to your admin panel provider. Posts, categories, tags and authors appear under a "Blog" group:
 
 ```php
@@ -120,6 +128,7 @@ Strings can be translated or reworded the same way with `--tag=blog-translations
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `enabled` | `false` (`BLOG_ENABLED`) | Master switch. Off: no public pages, no admin resources. |
 | `routes.enabled` | `true` | Register the public pages. Disable to use the models from your own controllers. |
 | `routes.prefix` | `blog` (`BLOG_PREFIX`) | URL prefix |
 | `routes.middleware` | `['web']` | Middleware for the public pages |

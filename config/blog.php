@@ -4,6 +4,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | On/off switch
+    |--------------------------------------------------------------------------
+    |
+    | Off unless BLOG_ENABLED=true. While off there are no public pages and no
+    | admin screens; the tables and any posts in them are kept.
+    |
+    */
+
+    'enabled' => (bool) env('BLOG_ENABLED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Public routes
     |--------------------------------------------------------------------------
     |

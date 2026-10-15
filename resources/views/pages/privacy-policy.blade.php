@@ -337,6 +337,7 @@
                             </p>
                         </div>
 
+                        @if (config('affiliates.enabled'))
                         <div class="p-4 rounded-xl border border-gray-100 bg-white">
                             <h3 class="font-semibold text-gray-900 mb-1">Affiliate Referral Links (Website Only)</h3>
                             <p class="text-muted leading-relaxed">
@@ -350,6 +351,7 @@
                                 If you apply to our <a href="{{ route('affiliate-program') }}" class="text-primary font-medium hover:underline">affiliate program</a>, we store your name, email address, website, application answers and, once you add them, your payout details (stored encrypted). We use this to review your application, track your referrals and pay your commissions, and keep payment records for as long as tax and accounting law requires.
                             </p>
                         </div>
+                        @endif
                     </div>
                 </section>
 

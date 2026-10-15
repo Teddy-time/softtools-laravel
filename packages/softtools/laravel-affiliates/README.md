@@ -36,6 +36,14 @@ php artisan migrate
 
 The package's migrations, config, guard, password broker, tracking middleware (appended to the `web` group), affiliate panel and daily `affiliates:approve-commissions` schedule are registered automatically. Make sure the Laravel scheduler runs on the server.
 
+The affiliate program is off until you turn it on in `.env`:
+
+```dotenv
+AFFILIATES_ENABLED=true
+```
+
+While it is off, `?ref=` links are not tracked, `checkoutMetadata()` returns `[]`, `recordSale()` and `recordRefund()` record nothing, and the affiliate panel, admin screens, scheduled job and emails are not registered. Migrations still run and existing data is kept. Call `Affiliates::enabled()` to hide your own affiliate links and pages. Run `php artisan config:clear` after changing it if your config is cached.
+
 Add the plugin to your admin panel:
 
 ```php
@@ -85,6 +93,7 @@ Publish with `php artisan vendor:publish --tag=affiliates-config` if you need to
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
+| `AFFILIATES_ENABLED` | false | Master switch for the whole affiliate program |
 | `AFFILIATES_DEFAULT_RATE_BP` | 2500 | Default rate for new affiliates (basis points) |
 | `AFFILIATES_DEFAULT_MODEL` | recurring_months | `first_payment`, `recurring_months` or `recurring_lifetime` |
 | `AFFILIATES_DEFAULT_RECURRING_MONTHS` | 12 | Months for `recurring_months` |

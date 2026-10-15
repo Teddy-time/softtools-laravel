@@ -32,7 +32,7 @@ class BlogServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
-        if (config('blog.routes.enabled', true)) {
+        if (config('blog.enabled') && config('blog.routes.enabled', true)) {
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         }
     }

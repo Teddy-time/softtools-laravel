@@ -4,6 +4,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | On/off switch
+    |--------------------------------------------------------------------------
+    |
+    | Off by default, so a site built from a starter only gets a blog when it
+    | asks for one. While off there are no public pages and no admin screens;
+    | the tables and any posts in them are kept.
+    |
+    */
+
+    'enabled' => (bool) env('BLOG_ENABLED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Public routes
     |--------------------------------------------------------------------------
     |

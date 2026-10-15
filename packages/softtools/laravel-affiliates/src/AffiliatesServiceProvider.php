@@ -39,7 +39,7 @@ class AffiliatesServiceProvider extends PackageServiceProvider
 
         $this->registerAuth();
 
-        if (config('affiliates.panel.enabled', true)) {
+        if (config('affiliates.enabled') && config('affiliates.panel.enabled', true)) {
             $this->app->register(AffiliatePanelProvider::class);
         }
     }
@@ -69,6 +69,10 @@ class AffiliatesServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        if (! config('affiliates.enabled')) {
+            return;
+        }
+
         Event::subscribe(SendAffiliateNotifications::class);
 
         // A completed password reset proves the affiliate owns the inbox, so

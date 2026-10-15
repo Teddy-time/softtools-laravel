@@ -86,6 +86,10 @@ class BlogPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
+        if (! config('blog.enabled')) {
+            return;
+        }
+
         $panel->resources([
             PostResource::class,
             CategoryResource::class,

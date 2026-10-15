@@ -24,7 +24,6 @@ class SitemapController extends Controller
         '/privacy-policy' => ['pages.privacy-policy', '0.3', 'yearly'],
         '/terms-and-conditions' => ['pages.terms-and-conditions', '0.3', 'yearly'],
         '/refund-policy' => ['pages.refund-policy', '0.3', 'yearly'],
-        '/affiliate-program' => ['pages.affiliate-program', '0.4', 'monthly'],
     ];
 
     public function __invoke(): Response
@@ -34,6 +33,10 @@ class SitemapController extends Controller
 
         foreach (self::PAGES as $path => [$view, $priority, $changefreq]) {
             $urls[] = $this->entry($baseUrl.($path === '/' ? '/' : $path), $view, $priority, $changefreq);
+        }
+
+        if (Route::has('affiliate-program')) {
+            $urls[] = $this->entry($baseUrl.'/affiliate-program', 'pages.affiliate-program', '0.4', 'monthly');
         }
 
         foreach (array_keys(config('platforms', [])) as $platform) {

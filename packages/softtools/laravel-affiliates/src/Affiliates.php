@@ -14,6 +14,11 @@ class Affiliates
     /** Key the referral code is stored under in payment provider metadata. */
     public const METADATA_KEY = 'affiliate';
 
+    public function enabled(): bool
+    {
+        return (bool) config('affiliates.enabled');
+    }
+
     public function findApprovedByCode(?string $code): ?Affiliate
     {
         if (! is_string($code)) {
@@ -38,6 +43,10 @@ class Affiliates
      */
     public function referralCode(?Request $request = null): ?string
     {
+        if (! $this->enabled()) {
+            return null;
+        }
+
         $request ??= request();
 
         foreach ([
@@ -67,12 +76,12 @@ class Affiliates
 
     public function recordSale(Sale $sale): ?AffiliateCommission
     {
-        return app(CommissionEngine::class)->recordSale($sale);
+        return $this->enabled() ? app(CommissionEngine::class)->recordSale($sale) : null;
     }
 
     public function recordRefund(Refund $refund): ?AffiliateCommission
     {
-        return app(CommissionEngine::class)->recordRefund($refund);
+        return $this->enabled() ? app(CommissionEngine::class)->recordRefund($refund) : null;
     }
 
     /**

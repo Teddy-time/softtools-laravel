@@ -50,6 +50,10 @@ class InstallCommand extends Command
     {
         $steps = [];
 
+        if (! config('blog.enabled')) {
+            $steps[] = 'Turn the blog on: set BLOG_ENABLED=true in .env (run "php artisan config:clear" if your config is cached).';
+        }
+
         $hasPlugin = collect(Filament::getPanels())->contains(fn (Panel $panel) => $panel->hasPlugin(BlogPlugin::ID));
 
         if (! $hasPlugin) {
@@ -62,9 +66,11 @@ class InstallCommand extends Command
 
         $steps[] = 'Keep the stylesheet current after updates: add "@php artisan vendor:publish --tag=blog-assets --force" to "post-autoload-dump" in composer.json.';
 
-        $this->components->info(Route::has('blog.index')
-            ? 'Blog installed at '.route('blog.index', absolute: false).'. Next steps:'
-            : 'Blog installed (public routes are disabled). Next steps:');
+        $this->components->info(match (true) {
+            Route::has('blog.index') => 'Blog installed at '.route('blog.index', absolute: false).'. Next steps:',
+            ! config('blog.enabled') => 'Blog installed (switched off). Next steps:',
+            default => 'Blog installed (public routes are disabled). Next steps:',
+        });
         $this->components->bulletList($steps);
     }
 }

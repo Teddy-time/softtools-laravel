@@ -51,6 +51,10 @@ class AffiliatesPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
+        if (! config('affiliates.enabled')) {
+            return;
+        }
+
         $panel->resources([
             AffiliateResource::class,
             PayoutResource::class,
