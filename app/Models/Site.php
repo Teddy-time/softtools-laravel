@@ -18,6 +18,8 @@ class Site extends Tenant
 {
     use HasDomains;
 
+    public const ID_PATTERN = '/^[a-z0-9][a-z0-9_-]{0,63}$/';
+
     protected $table = 'sites';
 
     protected $keyType = 'string';
@@ -75,5 +77,39 @@ class Site extends Tenant
         unset($config[$key]);
 
         $this->config = $config ?: null;
+    }
+
+    /**
+     * A config value typed as text (admin form, command line): true, false,
+     * null, numbers and JSON arrays are converted.
+     */
+    public static function configValueFromText(string $value): mixed
+    {
+        $trimmed = trim($value);
+
+        if (str_starts_with($trimmed, '[') || str_starts_with($trimmed, '{')) {
+            $decoded = json_decode($trimmed, true);
+
+            if (is_array($decoded)) {
+                return $decoded;
+            }
+        }
+
+        return match (strtolower($trimmed)) {
+            'true' => true,
+            'false' => false,
+            'null' => null,
+            default => is_numeric($trimmed) ? $trimmed + 0 : $value,
+        };
+    }
+
+    public static function configValueToText(mixed $value): string
+    {
+        return match (true) {
+            is_bool($value) => $value ? 'true' : 'false',
+            $value === null => 'null',
+            is_array($value) => (string) json_encode($value, JSON_UNESCAPED_SLASHES),
+            default => (string) $value,
+        };
     }
 }

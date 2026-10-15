@@ -22,7 +22,7 @@ class CreateSiteCommand extends Command
         $id = strtolower(trim((string) $this->argument('id')));
         $domain = strtolower(trim((string) $this->argument('domain')));
 
-        if (! preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $id)) {
+        if (! preg_match(Site::ID_PATTERN, $id)) {
             $this->error('Use lowercase letters, digits, dashes and underscores for the id.');
 
             return self::FAILURE;

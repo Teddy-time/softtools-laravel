@@ -55,23 +55,13 @@ class SiteConfigCommand extends Command
             return self::SUCCESS;
         }
 
-        $parsed = $this->option('json') ? json_decode($value, true, flags: JSON_THROW_ON_ERROR) : $this->cast($value);
+        $parsed = $this->option('json') ? json_decode($value, true, flags: JSON_THROW_ON_ERROR) : Site::configValueFromText($value);
 
         $site->setConfigValue($key, $parsed);
         $site->save();
         $this->info("Set {$key} for [{$site->getKey()}].");
 
         return self::SUCCESS;
-    }
-
-    protected function cast(string $value): mixed
-    {
-        return match (strtolower($value)) {
-            'true' => true,
-            'false' => false,
-            'null' => null,
-            default => is_numeric($value) ? $value + 0 : $value,
-        };
     }
 
     protected function mask(string $key, mixed $value): string
