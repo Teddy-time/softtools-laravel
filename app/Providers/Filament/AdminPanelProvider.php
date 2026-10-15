@@ -29,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path((string) config('admin.path', 'admin'))
-            ->brandName(config('app.name').' Admin')
+            ->brandName(fn () => config('app.name').' Admin')
             ->login()
             ->passwordReset()
             ->profile(isSimple: false)

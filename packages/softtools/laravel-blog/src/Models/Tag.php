@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use SoftTools\Blog\Database\Factories\TagFactory;
+use SoftTools\Blog\Models\Concerns\BelongsToSite;
 use SoftTools\Blog\Models\Concerns\HasSlug;
 
 /**
@@ -16,7 +17,7 @@ use SoftTools\Blog\Models\Concerns\HasSlug;
 class Tag extends Model
 {
     /** @use HasFactory<TagFactory> */
-    use HasFactory, HasSlug;
+    use BelongsToSite, HasFactory, HasSlug;
 
     protected $table = 'blog_tags';
 

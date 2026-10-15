@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\CaptureAdClickIds;
+use App\Http\Middleware\IdentifySite;
+use App\Http\Middleware\RequireFeature;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -25,6 +27,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) use ($csrfExcept): void {
         // Local tunnels (ngrok) forward https requests as http; signed URLs only validate with the original scheme.
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+        // Global and after TrustProxies, so the forwarded host picks the site.
+        $middleware->append(IdentifySite::class);
+        $middleware->alias(['feature' => RequireFeature::class]);
         $middleware->validateCsrfTokens(except: $csrfExcept ?: ['polar/*']);
         $middleware->appendToGroup('web', CaptureAdClickIds::class);
     })

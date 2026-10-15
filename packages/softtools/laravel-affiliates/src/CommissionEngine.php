@@ -137,6 +137,7 @@ class CommissionEngine
         }
 
         return $referral->commissions()->create([
+            'site_id' => $this->affiliates->siteId(),
             'affiliate_id' => $affiliate->id,
             'type' => CommissionType::Sale,
             'provider' => $sale->provider,
@@ -181,6 +182,7 @@ class CommissionEngine
         }
 
         return $affiliate->referrals()->create([
+            'site_id' => $this->affiliates->siteId(),
             'provider' => $sale->provider,
             'customer_email' => strtolower(trim($sale->customerEmail)),
             'customer_reference' => $sale->customerReference,
@@ -202,6 +204,7 @@ class CommissionEngine
         $now = now();
 
         return $commission->adjustments()->create([
+            'site_id' => $commission->site_id,
             'affiliate_id' => $commission->affiliate_id,
             'referral_id' => $commission->referral_id,
             'type' => CommissionType::Adjustment,

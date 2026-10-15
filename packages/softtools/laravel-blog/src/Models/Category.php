@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use SoftTools\Blog\Database\Factories\CategoryFactory;
+use SoftTools\Blog\Models\Concerns\BelongsToSite;
 use SoftTools\Blog\Models\Concerns\HasSlug;
 
 /**
@@ -21,7 +22,7 @@ use SoftTools\Blog\Models\Concerns\HasSlug;
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
-    use HasFactory, HasSlug;
+    use BelongsToSite, HasFactory, HasSlug;
 
     protected $table = 'blog_categories';
 

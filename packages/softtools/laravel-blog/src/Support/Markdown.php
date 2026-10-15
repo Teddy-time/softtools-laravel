@@ -17,6 +17,9 @@ class Markdown
 {
     private ?MarkdownConverter $converter = null;
 
+    /** Host the converter treats as internal; rebuilt when app.url changes (another site). */
+    private ?string $converterHost = null;
+
     public function toHtml(string $markdown): string
     {
         $html = (string) $this->converter()->convert($markdown);
@@ -57,9 +60,13 @@ class Markdown
 
     private function converter(): MarkdownConverter
     {
-        if ($this->converter) {
+        $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: null;
+
+        if ($this->converter && $this->converterHost === $host) {
             return $this->converter;
         }
+
+        $this->converterHost = $host;
 
         $environment = new Environment([
             'html_input' => 'strip',
@@ -77,7 +84,7 @@ class Markdown
                 'max_heading_level' => 3,
             ],
             'external_link' => [
-                'internal_hosts' => array_filter([parse_url((string) config('app.url'), PHP_URL_HOST)]),
+                'internal_hosts' => array_filter([$host]),
                 'open_in_new_window' => true,
                 'noopener' => 'external',
                 'noreferrer' => '',

@@ -56,7 +56,7 @@ class SendAffiliateNotifications
 
     protected function send(callable $callback): void
     {
-        if (! config('affiliates.notifications.enabled', true)) {
+        if (! config('affiliates.enabled') || ! config('affiliates.notifications.enabled', true)) {
             return;
         }
 

@@ -25,7 +25,7 @@ class TrackAffiliateReferral
     {
         $response = $next($request);
 
-        if (! $request->isMethod('GET') || $request->expectsJson()) {
+        if (! $this->affiliates->enabled() || ! $request->isMethod('GET') || $request->expectsJson()) {
             return $response;
         }
 
@@ -64,8 +64,11 @@ class TrackAffiliateReferral
             (string) config('app.key'),
         );
 
+        $siteId = $this->affiliates->siteId();
+
         $alreadyToday = AffiliateClick::query()
             ->where('affiliate_id', $affiliate->id)
+            ->where('site_id', $siteId)
             ->where('visitor_hash', $visitorHash)
             ->where('created_at', '>=', now()->startOfDay())
             ->exists();
@@ -75,6 +78,7 @@ class TrackAffiliateReferral
         }
 
         $affiliate->clicks()->create([
+            'site_id' => $siteId,
             'visitor_hash' => $visitorHash,
             'landing_url' => mb_substr($request->fullUrl(), 0, 2000),
             'referrer' => mb_substr((string) $request->headers->get('referer'), 0, 2000) ?: null,

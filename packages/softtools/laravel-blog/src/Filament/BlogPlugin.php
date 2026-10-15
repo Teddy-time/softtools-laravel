@@ -11,6 +11,7 @@ use SoftTools\Blog\Filament\Resources\Authors\AuthorResource;
 use SoftTools\Blog\Filament\Resources\Categories\CategoryResource;
 use SoftTools\Blog\Filament\Resources\Posts\PostResource;
 use SoftTools\Blog\Filament\Resources\Tags\TagResource;
+use SoftTools\Blog\Http\Middleware\EnsureBlogIsEnabled;
 use SoftTools\Blog\Models\Post;
 
 /**
@@ -86,9 +87,9 @@ class BlogPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        if (! config('blog.enabled')) {
-            return;
-        }
+        // Always registered; while config('blog.enabled') is off the screens
+        // are hidden and 404, checked per request so it can differ per site.
+        $panel->middleware([EnsureBlogIsEnabled::class]);
 
         $panel->resources([
             PostResource::class,

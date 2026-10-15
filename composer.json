@@ -24,6 +24,7 @@
         "softtools/laravel-affiliates": "@dev",
         "softtools/laravel-blog": "@dev",
         "spatie/laravel-activitylog": "^5.1",
+        "stancl/tenancy": "3.10.1",
         "standard-webhooks/standard-webhooks": "^1.0"
     },
     "require-dev": {

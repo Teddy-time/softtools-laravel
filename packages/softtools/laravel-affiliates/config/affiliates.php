@@ -18,6 +18,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Several sites in one app
+    |--------------------------------------------------------------------------
+    |
+    | When one app serves several sites from one database, set this per
+    | request to the current site's id. Affiliates, their deals and payouts
+    | are shared by every site (one program); each click, referral and
+    | commission records the site it came from. "enabled" is checked per
+    | request, so a site can opt out of the program. Leave null for a single
+    | site.
+    |
+    */
+
+    'site_id' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Link tracking
     |--------------------------------------------------------------------------
     |

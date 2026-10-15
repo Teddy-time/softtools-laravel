@@ -3,7 +3,6 @@
 namespace SoftTools\Affiliates\Tests;
 
 use Carbon\CarbonImmutable;
-use Filament\Facades\Filament;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
@@ -13,6 +12,7 @@ use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\AffiliateResource;
 use SoftTools\Affiliates\Models\Affiliate;
 use SoftTools\Affiliates\Models\AffiliateClick;
 use SoftTools\Affiliates\Models\AffiliateCommission;
+use SoftTools\Affiliates\Tests\Fixtures\User;
 
 /**
  * Boots the test app with AFFILIATES_ENABLED=false, as a site without an affiliate program would.
@@ -78,14 +78,29 @@ class SwitchedOffTest extends TestCase
 
     public function test_no_panel_admin_screens_or_scheduled_job(): void
     {
-        $this->assertFalse(collect(Filament::getPanels())->has('affiliates'));
-        $this->assertNotContains(AffiliateResource::class, Filament::getPanel('admin')->getResources());
         $this->get('/affiliates/login')->assertNotFound();
+        $this->get('/affiliates/apply')->assertNotFound();
+
+        $this->actingAs(User::admin());
+        $this->get('/admin/affiliates')->assertNotFound();
+        $this->get('/admin/payouts')->assertNotFound();
+        $this->assertFalse(AffiliateResource::canAccess());
 
         $scheduled = collect($this->app->make(Schedule::class)->events())
             ->filter(fn ($event) => str_contains((string) $event->command, 'affiliates:approve-commissions'));
 
         $this->assertCount(0, $scheduled);
+    }
+
+    public function test_the_program_can_be_switched_on_per_request(): void
+    {
+        // An app serving several sites sets this per request for the current site.
+        config(['affiliates.enabled' => true]);
+        Affiliate::factory()->create(['code' => 'john']);
+
+        $this->get('/affiliates/login')->assertOk();
+        $this->get('/features?ref=john')->assertOk()->assertCookie('affiliate_ref');
+        $this->assertSame(1, AffiliateClick::query()->count());
     }
 
     /**

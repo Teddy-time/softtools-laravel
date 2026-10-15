@@ -32,7 +32,9 @@ class BlogServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
-        if (config('blog.enabled') && config('blog.routes.enabled', true)) {
+        // Registered even while the blog is off: config('blog.enabled') is
+        // checked per request (EnsureBlogIsEnabled), so it can differ per site.
+        if (config('blog.routes.enabled', true)) {
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         }
     }

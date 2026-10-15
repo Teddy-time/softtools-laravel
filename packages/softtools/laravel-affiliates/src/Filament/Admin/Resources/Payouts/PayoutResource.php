@@ -29,6 +29,12 @@ class PayoutResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    // Hidden while the program is switched off (config('affiliates.enabled'), checked per request).
+    public static function canAccess(): bool
+    {
+        return config('affiliates.enabled') && parent::canAccess();
+    }
+
     public static function getNavigationGroup(): string|UnitEnum|null
     {
         return AffiliatesPlugin::current()?->getNavigationGroup() ?? 'Affiliates';

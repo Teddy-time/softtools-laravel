@@ -6,6 +6,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Unique;
 
 /**
  * A source field (name or title) that fills the slug while creating, and the
@@ -33,7 +34,9 @@ class SlugInput
                 ->label('URL slug')
                 ->helperText('Leave blank to generate it. Changing it later breaks existing links.')
                 ->maxLength(255)
-                ->unique(ignoreRecord: true)
+                ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule) => filled(config('blog.site_id'))
+                    ? $rule->where('site_id', (string) config('blog.site_id'))
+                    : $rule)
                 ->dehydrateStateUsing(fn (?string $state) => filled($state) ? Str::slug($state) : null),
         ];
     }

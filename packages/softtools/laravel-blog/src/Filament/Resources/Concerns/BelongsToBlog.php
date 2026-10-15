@@ -9,11 +9,17 @@ use SoftTools\Blog\Filament\BlogPlugin;
 use UnitEnum;
 
 /**
- * Shared by every blog resource: the plugin's navigation group, and the
- * plugin's authorize() callback applied on top of any model policies.
+ * Shared by every blog resource: the plugin's navigation group, the
+ * plugin's authorize() callback applied on top of any model policies, and
+ * hiding everything while the blog is switched off.
  */
 trait BelongsToBlog
 {
+    public static function canAccess(): bool
+    {
+        return config('blog.enabled') && parent::canAccess();
+    }
+
     public static function getNavigationGroup(): string|UnitEnum|null
     {
         return BlogPlugin::current()?->getNavigationGroup() ?? 'Blog';

@@ -145,6 +145,19 @@ Strings can be translated or reworded the same way with `--tag=blog-translations
 | `feed.enabled`, `feed.limit` | `true`, `20` | RSS feed at `/blog/feed.xml` |
 | `sitemap.enabled` | `true` | Sitemap at `/blog/sitemap.xml` |
 | `sort.column`, `sort.direction` | `published_at`, `desc` | Listing order (`published_at` or `updated_at`) |
+| `site_id` | `null` | Site whose posts are served. `null`: one blog for the whole app. See [Multiple sites](#multiple-sites). |
+
+`enabled` is read on every request, so it can differ per request (for example per site): when it is off the blog's pages and admin resources answer 404.
+
+## Multiple sites
+
+One app can run a separate blog per site (brand, domain). Set `blog.site_id` to the current site's id before the request is handled, for example in a middleware:
+
+```php
+config(['blog.site_id' => $site->id, 'blog.directory' => "blog/{$site->id}"]);
+```
+
+Posts, categories, tags and authors are then read and created for that site only, and slugs only need to be unique within a site. Rows created while `site_id` was `null` have an empty site id; assign them to a site with an update query when you switch over.
 
 ## URLs
 

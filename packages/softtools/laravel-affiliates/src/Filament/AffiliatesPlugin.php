@@ -7,6 +7,7 @@ use Filament\Facades\Filament;
 use Filament\Panel;
 use SoftTools\Affiliates\Filament\Admin\Resources\Affiliates\AffiliateResource;
 use SoftTools\Affiliates\Filament\Admin\Resources\Payouts\PayoutResource;
+use SoftTools\Affiliates\Http\Middleware\EnsureAffiliatesAreEnabled;
 
 /**
  * Adds affiliate management to a host app's admin panel:
@@ -51,9 +52,9 @@ class AffiliatesPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        if (! config('affiliates.enabled')) {
-            return;
-        }
+        // Always registered; while config('affiliates.enabled') is off the screens
+        // are hidden and 404, checked per request so it can differ per site.
+        $panel->middleware([EnsureAffiliatesAreEnabled::class]);
 
         $panel->resources([
             AffiliateResource::class,

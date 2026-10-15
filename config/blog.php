@@ -14,6 +14,11 @@ return [
 
     'enabled' => (bool) env('BLOG_ENABLED', false),
 
+    // Set per request to the site being served (App\Tenancy\ApplySiteConfig);
+    // the default site outside requests. Any key here can be overridden per
+    // site with php artisan site:config, e.g. blog.enabled or blog.site.name.
+    'site_id' => null,
+
     /*
     |--------------------------------------------------------------------------
     | Public routes

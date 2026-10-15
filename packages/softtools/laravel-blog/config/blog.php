@@ -17,6 +17,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Several sites in one app
+    |--------------------------------------------------------------------------
+    |
+    | When one app serves several sites from one database, set this per
+    | request to the current site's id (e.g. from your tenancy middleware):
+    | each site then sees only its own posts, categories, tags and authors,
+    | and slugs only need to be unique within a site. "enabled" and the
+    | other settings here can be changed per request too. Leave null for a
+    | single site.
+    |
+    */
+
+    'site_id' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Public routes
     |--------------------------------------------------------------------------
     |

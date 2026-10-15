@@ -106,6 +106,12 @@ Publish with `php artisan vendor:publish --tag=affiliates-config` if you need to
 | `AFFILIATES_TERMS` | affiliate-program#terms | Route name or URL of the terms; applicants must accept them when it resolves |
 | `AFFILIATES_ADMIN_EMAIL` | (none) | Receives new-application emails |
 
+`affiliates.enabled` is read on every request, so it can differ per request: when it is off the program's pages, panel and admin resources answer 404 and referral links are not tracked. The daily approval schedule follows the value at boot.
+
+## Multiple sites
+
+An app serving several sites (brands, domains) runs one shared program: affiliates log in once and earn on every site. Set `affiliates.site_id` to the current site's id per request and each click, referral and commission records the site it came from (refund adjustments keep the site of the sale).
+
 ## Commands
 
 - `affiliates:create {email} --name= --code= --rate= --model= --months=` creates an approved affiliate and emails them a link to set their password.

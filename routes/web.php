@@ -13,8 +13,9 @@ Route::get('/', [PricingController::class, 'home'])->name('home');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::view('/features', 'pages.features')->name('features');
+// Which platforms exist is per site (config/platforms.php can be overridden), so the controller checks.
 Route::get('/{platform}-folders', [PlatformController::class, 'show'])
-    ->whereIn('platform', array_keys(config('platforms', [])))
+    ->where('platform', '[a-z0-9]+')
     ->name('platform');
 Route::get('/pricing', [PricingController::class, 'show'])->name('pricing');
 Route::get('/checkout/success', [PricingController::class, 'success'])->name('checkout.success');
@@ -42,9 +43,9 @@ Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-and-conditions');
 Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');
 
-if (config('affiliates.enabled')) {
-    Route::view('/affiliate-program', 'pages.affiliate-program')->name('affiliate-program');
-}
+Route::view('/affiliate-program', 'pages.affiliate-program')
+    ->middleware('feature:affiliates')
+    ->name('affiliate-program');
 
 // Live/smoke-test routes — uncomment when testing (local or production)
 // require __DIR__.'/test.php';

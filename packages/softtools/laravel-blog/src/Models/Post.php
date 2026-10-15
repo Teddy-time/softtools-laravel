@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use SoftTools\Blog\Blog;
 use SoftTools\Blog\Database\Factories\PostFactory;
 use SoftTools\Blog\Enums\PostStatus;
+use SoftTools\Blog\Models\Concerns\BelongsToSite;
 use SoftTools\Blog\Models\Concerns\HasSlug;
 use SoftTools\Blog\Support\Markdown;
 
@@ -39,7 +40,7 @@ use SoftTools\Blog\Support\Markdown;
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */
-    use HasFactory, HasSlug;
+    use BelongsToSite, HasFactory, HasSlug;
 
     public const WORDS_PER_MINUTE = 200;
 

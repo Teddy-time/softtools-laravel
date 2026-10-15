@@ -10,6 +10,10 @@
     $checkoutYearly = $checkoutYearly ?? null;
     $checkoutLifetime = $checkoutLifetime ?? null;
 
+    $planPrice = fn (string $plan) => \App\Support\PlanPrices::format($plan);
+    $yearlySavings = \App\Support\PlanPrices::yearlySavingsPercent();
+    $monthlyForAYear = \App\Support\PlanPrices::money(\App\Support\PlanPrices::monthlyForAYear());
+
     $proFeatures = [
         'Everything in Free',
         'Unlimited folders & sub-folders',
@@ -31,7 +35,7 @@
                 Free forever. Pro when you outgrow three folders.
             </{{ $headingTag }}>
             <p class="text-base font-medium mt-4 text-muted">
-                Same Pro features on every paid plan — monthly, yearly (Save 42%), or pay once for lifetime.
+                Same Pro features on every paid plan — monthly, yearly (Save {{ $yearlySavings }}%), or pay once for lifetime.
             </p>
         </div>
 
@@ -97,7 +101,7 @@
                     <h3 class="text-xl font-semibold text-black">Pro Monthly</h3>
                     <p class="text-muted text-sm mt-1">Flexible, cancel anytime</p>
                     <div class="mt-5 flex items-baseline gap-1">
-                        <span class="text-4xl font-bold text-black">$6.99</span>
+                        <span class="text-4xl font-bold text-black">{{ $planPrice('monthly') }}</span>
                         <span class="text-sm font-medium text-muted">/ month</span>
                     </div>
                 </div>
@@ -116,12 +120,12 @@
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>
-                            Get Pro — $6.99/mo
+                            Get Pro — {{ $planPrice('monthly') }}/mo
                         </button>
                     @else
                         @include('payments.checkout-button', [
                             'checkout' => $checkoutMonthly,
-                            'label' => 'Get Pro — $6.99/mo',
+                            'label' => 'Get Pro — '.$planPrice('monthly').'/mo',
                             'class' => $btnSolid,
                         ])
                     @endif
@@ -130,17 +134,17 @@
 
             {{-- Pro Yearly --}}
             <div class="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-lg overflow-hidden relative">
-                <div class="absolute top-0 right-0 z-10 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-bl-lg">Save 42%</div>
+                <div class="absolute top-0 right-0 z-10 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-bl-lg">Save {{ $yearlySavings }}%</div>
                 <div class="px-6 pt-8 pb-5">
                     <h3 class="text-xl font-semibold text-black">Pro Yearly</h3>
                     <p class="text-muted text-sm mt-1">Same Pro features, billed once a year</p>
                     <div class="mt-5 flex items-baseline gap-2 flex-wrap">
-                        <span class="text-4xl font-bold text-black">$49</span>
+                        <span class="text-4xl font-bold text-black">{{ $planPrice('yearly') }}</span>
                         <span class="text-sm font-medium text-muted">/ year</span>
                     </div>
                     <p class="text-xs text-muted mt-2">
-                        <span class="line-through">$83.88</span>
-                        <span class="ml-1">Save 42% vs paying monthly</span>
+                        <span class="line-through">{{ $monthlyForAYear }}</span>
+                        <span class="ml-1">Save {{ $yearlySavings }}% vs paying monthly</span>
                     </p>
                 </div>
                 <div class="px-6 pb-6 flex-1">
@@ -158,12 +162,12 @@
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>
-                            Get Pro — $49/yr
+                            Get Pro — {{ $planPrice('yearly') }}/yr
                         </button>
                     @else
                         @include('payments.checkout-button', [
                             'checkout' => $checkoutYearly,
-                            'label' => 'Get Pro — $49/yr',
+                            'label' => 'Get Pro — '.$planPrice('yearly').'/yr',
                             'class' => $btnSolid,
                         ])
                     @endif
@@ -177,7 +181,7 @@
                     <h3 class="text-xl font-semibold text-black">Lifetime</h3>
                     <p class="text-muted text-sm mt-1">Same Pro features — pay once</p>
                     <div class="mt-5 flex items-baseline gap-1">
-                        <span class="text-4xl font-bold text-black">$79</span>
+                        <span class="text-4xl font-bold text-black">{{ $planPrice('lifetime') }}</span>
                         <span class="text-sm font-medium text-muted">one-time</span>
                     </div>
                     <p class="text-xs text-muted mt-2">One-off payment. No renewals.</p>
@@ -197,12 +201,12 @@
                         <button type="button"
                                 class="{{ $btnSolid }}"
                                 data-verification-modal-open>
-                            Get Lifetime — $79
+                            Get Lifetime — {{ $planPrice('lifetime') }}
                         </button>
                     @else
                         @include('payments.checkout-button', [
                             'checkout' => $checkoutLifetime,
-                            'label' => 'Get Lifetime — $79',
+                            'label' => 'Get Lifetime — '.$planPrice('lifetime'),
                             'class' => $btnSolid,
                         ])
                     @endif

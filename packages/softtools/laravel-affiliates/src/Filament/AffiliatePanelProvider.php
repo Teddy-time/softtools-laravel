@@ -23,6 +23,7 @@ use SoftTools\Affiliates\Filament\Affiliate\Pages\PayoutDetails;
 use SoftTools\Affiliates\Filament\Affiliate\Resources\Commissions\CommissionResource;
 use SoftTools\Affiliates\Filament\Affiliate\Resources\Payouts\PayoutResource;
 use SoftTools\Affiliates\Http\Middleware\EnsureAffiliateIsApproved;
+use SoftTools\Affiliates\Http\Middleware\EnsureAffiliatesAreEnabled;
 
 class AffiliatePanelProvider extends PanelProvider
 {
@@ -31,7 +32,7 @@ class AffiliatePanelProvider extends PanelProvider
         $panel = $panel
             ->id((string) config('affiliates.panel.id', 'affiliates'))
             ->path((string) config('affiliates.panel.path', 'affiliates'))
-            ->brandName(config('affiliates.panel.brand_name') ?? config('app.name').' Affiliates')
+            ->brandName(fn () => config('affiliates.panel.brand_name') ?? config('app.name').' Affiliates')
             ->authGuard((string) config('affiliates.panel.guard', 'affiliate'))
             ->authPasswordBroker((string) config('affiliates.panel.password_broker', 'affiliates'))
             ->login()
@@ -53,6 +54,7 @@ class AffiliatePanelProvider extends PanelProvider
                 Route::get('/application-status', ApplicationStatus::class)->name('application-status');
             })
             ->middleware([
+                EnsureAffiliatesAreEnabled::class.':panel',
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,

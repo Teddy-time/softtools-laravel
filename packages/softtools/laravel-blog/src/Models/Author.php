@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use SoftTools\Blog\Blog;
 use SoftTools\Blog\Database\Factories\AuthorFactory;
+use SoftTools\Blog\Models\Concerns\BelongsToSite;
 use SoftTools\Blog\Models\Concerns\HasSlug;
 
 /**
@@ -25,7 +26,7 @@ use SoftTools\Blog\Models\Concerns\HasSlug;
 class Author extends Model
 {
     /** @use HasFactory<AuthorFactory> */
-    use HasFactory, HasSlug;
+    use BelongsToSite, HasFactory, HasSlug;
 
     /**
      * Profiles an author can link to, used for the admin form and schema.org "sameAs".

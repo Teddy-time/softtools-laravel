@@ -267,7 +267,7 @@ class LicenseService
     {
         do {
             $key = 'AIF-'.Str::upper(Str::random(4)).'-'.Str::upper(Str::random(4)).'-'.Str::upper(Str::random(4));
-        } while (License::query()->where('key', $key)->exists());
+        } while (License::query()->withoutGlobalScope('site')->where('key', $key)->exists());
 
         return $key;
     }

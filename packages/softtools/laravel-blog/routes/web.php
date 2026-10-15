@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use SoftTools\Blog\Http\Controllers\BlogController;
 use SoftTools\Blog\Http\Controllers\FeedController;
 use SoftTools\Blog\Http\Controllers\SitemapController;
+use SoftTools\Blog\Http\Middleware\EnsureBlogIsEnabled;
 
-Route::middleware(config('blog.routes.middleware', ['web']))
+Route::middleware([...(array) config('blog.routes.middleware', ['web']), EnsureBlogIsEnabled::class])
     ->prefix(config('blog.routes.prefix', 'blog'))
     ->name('blog.')
     ->group(function () {

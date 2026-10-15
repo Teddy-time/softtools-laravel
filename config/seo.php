@@ -30,15 +30,16 @@ return [
     | Plan offers for SoftwareApplication structured data
     |--------------------------------------------------------------------------
     |
-    | Keep in sync with the prices shown in sections/pricing-plans.blade.php.
+    | Offers with a "plan" take their price from payments.plan_prices, the
+    | same prices the pricing page shows.
     |
     */
 
     'offers' => [
         ['name' => 'Free', 'price' => '0', 'description' => 'Up to 3 folders, 1 sub-folder, 25 chats in folders, and 5 saved prompts.'],
-        ['name' => 'Pro Monthly', 'price' => '6.99', 'description' => 'Unlimited folders, sub-folders, chats in folders, and prompts, billed monthly.'],
-        ['name' => 'Pro Yearly', 'price' => '49', 'description' => 'Unlimited folders, sub-folders, chats in folders, and prompts, billed yearly.'],
-        ['name' => 'Lifetime', 'price' => '79', 'description' => 'All Pro features with a one-time payment.'],
+        ['name' => 'Pro Monthly', 'plan' => 'monthly', 'description' => 'Unlimited folders, sub-folders, chats in folders, and prompts, billed monthly.'],
+        ['name' => 'Pro Yearly', 'plan' => 'yearly', 'description' => 'Unlimited folders, sub-folders, chats in folders, and prompts, billed yearly.'],
+        ['name' => 'Lifetime', 'plan' => 'lifetime', 'description' => 'All Pro features with a one-time payment.'],
     ],
 
     'currency' => 'USD',

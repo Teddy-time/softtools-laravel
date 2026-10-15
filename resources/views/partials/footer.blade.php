@@ -23,10 +23,10 @@
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('reviews') }}">Reviews</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('download') }}">Download</a></p>
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('faq') }}">FAQ</a></p>
-                    @if (Route::has('blog.index'))
+                    @if (config('blog.enabled') && Route::has('blog.index'))
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('blog.index') }}">Blog</a></p>
                     @endif
-                    @if (Route::has('affiliate-program'))
+                    @if (config('affiliates.enabled'))
                     <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('affiliate-program') }}">Affiliates</a></p>
                     @endif
                 </div>

@@ -39,7 +39,9 @@ class AffiliatesServiceProvider extends PackageServiceProvider
 
         $this->registerAuth();
 
-        if (config('affiliates.enabled') && config('affiliates.panel.enabled', true)) {
+        // Registered even while the program is off: config('affiliates.enabled')
+        // is checked per request, so it can differ per site.
+        if (config('affiliates.panel.enabled', true)) {
             $this->app->register(AffiliatePanelProvider::class);
         }
     }
@@ -69,10 +71,6 @@ class AffiliatesServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
-        if (! config('affiliates.enabled')) {
-            return;
-        }
-
         Event::subscribe(SendAffiliateNotifications::class);
 
         // A completed password reset proves the affiliate owns the inbox, so
@@ -83,7 +81,9 @@ class AffiliatesServiceProvider extends PackageServiceProvider
             }
         });
 
-        if (config('affiliates.schedule', true)) {
+        // The console has no site, so the .env switch decides. In an app serving
+        // several sites, switch the program on in .env and off per site.
+        if (config('affiliates.enabled') && config('affiliates.schedule', true)) {
             $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
                 $schedule->command('affiliates:approve-commissions')->dailyAt('03:15')->withoutOverlapping();
             });

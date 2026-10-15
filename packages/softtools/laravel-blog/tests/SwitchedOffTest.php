@@ -2,7 +2,6 @@
 
 namespace SoftTools\Blog\Tests;
 
-use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use SoftTools\Blog\Filament\Resources\Posts\PostResource;
 use SoftTools\Blog\Models\Post;
@@ -45,7 +44,6 @@ class SwitchedOffTest extends TestCase
     {
         Post::factory()->create(['slug' => 'hello']);
 
-        $this->assertFalse(app('router')->has('blog.index'));
         $this->get('/blog')->assertNotFound();
         $this->get('/blog/hello')->assertNotFound();
         $this->get('/blog/feed.xml')->assertNotFound();
@@ -53,9 +51,21 @@ class SwitchedOffTest extends TestCase
 
     public function test_switched_off_blog_has_no_admin_screens(): void
     {
-        $this->assertNotContains(PostResource::class, Filament::getPanel('admin')->getResources());
+        $this->actingAs(User::admin());
 
-        $this->actingAs(User::admin())->get('/admin/blog/posts')->assertNotFound();
+        $this->assertFalse(PostResource::canAccess());
+        $this->get('/admin/blog/posts')->assertNotFound();
+        $this->get('/admin')->assertOk()->assertDontSee('/admin/blog/posts', false);
+    }
+
+    public function test_the_blog_can_be_switched_on_per_request(): void
+    {
+        // An app serving several sites sets this per request for the current site.
+        config(['blog.enabled' => true]);
+        Post::factory()->create(['slug' => 'hello']);
+
+        $this->get('/blog')->assertOk();
+        $this->get('/blog/hello')->assertOk();
     }
 
     /**

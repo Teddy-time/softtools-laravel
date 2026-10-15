@@ -35,7 +35,7 @@ class SitemapController extends Controller
             $urls[] = $this->entry($baseUrl.($path === '/' ? '/' : $path), $view, $priority, $changefreq);
         }
 
-        if (Route::has('affiliate-program')) {
+        if (config('affiliates.enabled')) {
             $urls[] = $this->entry($baseUrl.'/affiliate-program', 'pages.affiliate-program', '0.4', 'monthly');
         }
 
@@ -43,7 +43,7 @@ class SitemapController extends Controller
             $urls[] = $this->entry($baseUrl.'/'.$platform.'-folders', 'pages.platform', '0.9', 'monthly', "platforms.{$platform}");
         }
 
-        if (Route::has('blog.index')) {
+        if (config('blog.enabled') && Route::has('blog.index')) {
             // The site's pages stay listed even if the blog's tables are unavailable.
             foreach (rescue(fn () => app(Blog::class)->sitemapUrls(), []) as $blogUrl) {
                 $urls[] = [

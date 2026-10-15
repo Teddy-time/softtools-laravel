@@ -18,7 +18,7 @@
             '@type' => 'Offer',
             'name' => $offer['name'],
             'description' => $offer['description'],
-            'price' => $offer['price'],
+            'price' => isset($offer['plan']) ? (string) \App\Support\PlanPrices::amount($offer['plan']) : $offer['price'],
             'priceCurrency' => config('seo.currency'),
             'url' => $saBaseUrl.'/pricing',
         ], config('seo.offers', [])),

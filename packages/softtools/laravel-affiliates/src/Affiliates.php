@@ -19,6 +19,14 @@ class Affiliates
         return (bool) config('affiliates.enabled');
     }
 
+    /**
+     * The site clicks, referrals and commissions are recorded under: '' for a single site.
+     */
+    public function siteId(): string
+    {
+        return (string) config('affiliates.site_id');
+    }
+
     public function findApprovedByCode(?string $code): ?Affiliate
     {
         if (! is_string($code)) {
