@@ -26,7 +26,7 @@ class MultiSiteTest extends TestCase
     {
         parent::setUp();
 
-        config(['sites.enabled' => true, 'analytics.enabled' => false]);
+        config(['sites.enabled' => true, 'analytics.enabled' => false, 'app.url' => 'http://default.test']);
         Http::fake(['*' => Http::response([], 404)]);
 
         app(Sites::class)->default()->createDomain('default.test');

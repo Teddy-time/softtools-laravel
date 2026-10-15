@@ -6,11 +6,13 @@ use App\Http\Controllers\PlatformController;
 use App\Http\Controllers\PolarCheckoutController;
 use App\Http\Controllers\PolarWebhookController;
 use App\Http\Controllers\PricingController;
+use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PricingController::class, 'home'])->name('home');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', RobotsController::class)->name('robots');
 
 Route::view('/features', 'pages.features')->name('features');
 // Which platforms exist is per site (config/platforms.php can be overridden), so the controller checks.

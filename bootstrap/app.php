@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Middleware\AddRobotsHeader;
 use App\Http\Middleware\CaptureAdClickIds;
 use App\Http\Middleware\IdentifySite;
+use App\Http\Middleware\RedirectToCanonicalHost;
 use App\Http\Middleware\RequireFeature;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -29,6 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
         // Global and after TrustProxies, so the forwarded host picks the site.
         $middleware->append(IdentifySite::class);
+        $middleware->append(RedirectToCanonicalHost::class);
+        $middleware->append(AddRobotsHeader::class);
         $middleware->alias(['feature' => RequireFeature::class]);
         $middleware->validateCsrfTokens(except: $csrfExcept ?: ['polar/*']);
         $middleware->appendToGroup('web', CaptureAdClickIds::class);

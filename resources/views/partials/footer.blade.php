@@ -1,3 +1,7 @@
+@php
+    $footerMenu = app(\App\Support\Navigation::class);
+    $footerTagline = $footerMenu->tagline();
+@endphp
 <!-- Footer Start -->
 <footer class="bg-[#17243A]">
     <div class="container">
@@ -5,59 +9,37 @@
             <div class="col-span-full lg:col-span-2">
                 <div class="max-w-2xl">
                     <div class="flex items-center gap-3">
-                        <img src="/images/logo.png" alt="AI Folders" class="h-10" width="40" height="40" loading="lazy">
-                        <span class="text-xl font-bold text-white tracking-tight">AI Folders</span>
+                        @if (config('seo.logo'))
+                        <img src="{{ config('seo.logo') }}" alt="{{ config('seo.site_name') }}" class="h-10" width="40" height="40" loading="lazy">
+                        @endif
+                        <span class="text-xl font-bold text-white tracking-tight">{{ config('seo.site_name') }}</span>
                     </div>
+                    @if ($footerTagline)
                     <p class="text-gray-300 max-w-xs mt-6">
-                        Organize ChatGPT, Gemini, and Claude conversations into folders — without leaving the sites you already use.
+                        {{ $footerTagline }}
                     </p>
-                </div>
-            </div>
-
-            <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Product</h4>
-
-                <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('features') }}">Features</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('pricing') }}">Pricing</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('reviews') }}">Reviews</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('download') }}">Download</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('faq') }}">FAQ</a></p>
-                    @if (config('blog.enabled') && Route::has('blog.index'))
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('blog.index') }}">Blog</a></p>
-                    @endif
-                    @if (config('affiliates.enabled'))
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('affiliate-program') }}">Affiliates</a></p>
                     @endif
                 </div>
             </div>
 
+            @foreach ($footerMenu->footerColumns() as $footerColumn)
             <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Platforms</h4>
+                <h4 class="font-semibold text-gray-100 uppercase">{{ $footerColumn['title'] }}</h4>
 
                 <div class="mt-6 grid space-y-3">
-                    @foreach (config('platforms', []) as $platformKey => $platformData)
-                        <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('platform', $platformKey) }}">{{ $platformData['name'] }} Folders</a></p>
+                    @foreach ($footerColumn['links'] as $footerLink)
+                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ $footerLink['url'] }}"@if ($footerLink['download']) download="{{ $footerLink['download'] }}"@endif @if ($footerLink['external']) target="_blank" rel="noopener"@endif>{{ $footerLink['label'] }}</a></p>
                     @endforeach
                 </div>
             </div>
-
-            <div class="col-span-1">
-                <h4 class="font-semibold text-gray-100 uppercase">Legal</h4>
-
-                <div class="mt-6 grid space-y-3">
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('privacy-policy') }}">Privacy Policy</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('terms-and-conditions') }}">Terms & Conditions</a></p>
-                    <p><a class="inline-flex gap-x-2 text-base text-gray-300 hover:text-gray-400 transition-all duration-300" href="{{ route('refund-policy') }}">Refund Policy</a></p>
-                </div>
-            </div>
+            @endforeach
         </div>
     </div>
 
     <div class="py-4 bg-[#1C2940]">
         <div class="container">
             <p class="text-base text-white">
-                {{ date('Y') }} © SoftTools. All rights reserved.
+                {{ date('Y') }} © {{ config('seo.publisher') }}. All rights reserved.
             </p>
         </div>
     </div>

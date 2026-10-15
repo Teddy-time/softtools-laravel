@@ -120,4 +120,76 @@ class SeoTest extends TestCase
             ->assertOk()
             ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
     }
+
+    public function test_robots_txt_points_to_the_sites_sitemap(): void
+    {
+        $response = $this->get('/robots.txt');
+
+        $response->assertOk();
+        $this->assertStringStartsWith('text/plain', $response->headers->get('Content-Type'));
+        $this->assertStringContainsString("User-agent: *\nDisallow: /checkout/\n", $response->getContent());
+        $this->assertStringContainsString('Sitemap: '.self::BASE_URL.'/sitemap.xml', $response->getContent());
+        $response->assertHeaderMissing('X-Robots-Tag');
+    }
+
+    public function test_a_site_that_is_not_indexable_is_kept_out_of_search_engines(): void
+    {
+        config(['seo.indexable' => false]);
+
+        $robots = $this->get('/robots.txt')->assertOk();
+        $this->assertSame("User-agent: *\nDisallow: /\n", $robots->getContent());
+
+        $this->get('/')
+            ->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
+
+        $this->get('/sitemap.xml')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function test_a_page_override_wins_over_the_pages_own_title_and_description(): void
+    {
+        config(['seo.pages' => ['pricing' => [
+            'title' => 'Brand pricing & plans',
+            'description' => 'Our own pricing description.',
+            'image' => '/images/og/pricing.jpg',
+        ]]]);
+
+        $this->get('/pricing')
+            ->assertOk()
+            ->assertSee('<title>Brand pricing &amp; plans | AI Folders</title>', false)
+            ->assertSee('<meta name="description" content="Our own pricing description.">', false)
+            ->assertSee('<meta property="og:image" content="'.self::BASE_URL.'/images/og/pricing.jpg">', false);
+
+        $this->get('/faq')->assertOk()->assertDontSee('Brand pricing');
+    }
+
+    public function test_site_language_and_logo_come_from_config(): void
+    {
+        config(['seo.locale' => 'de_DE', 'seo.logo' => '/images/brand-logo.png']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<html lang="de">', false)
+            ->assertSee('<meta property="og:locale" content="de_DE">', false)
+            ->assertSee('"logo":"'.self::BASE_URL.'/images/brand-logo.png"', false)
+            ->assertSee('<img src="/images/brand-logo.png"', false);
+    }
+
+    public function test_sitemap_pages_can_be_replaced_and_unknown_routes_are_skipped(): void
+    {
+        config(['seo.sitemap.pages' => [
+            'home' => ['view' => 'pages.index', 'priority' => '1.0', 'changefreq' => 'weekly'],
+            'faq' => ['priority' => '0.7'],
+            'no-such-page' => ['priority' => '0.5'],
+        ]]);
+
+        $content = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+        $this->assertStringContainsString('<loc>'.self::BASE_URL.'/</loc>', $content);
+        $this->assertStringContainsString('<loc>'.self::BASE_URL.'/faq</loc>', $content);
+        $this->assertStringContainsString('<loc>'.self::BASE_URL.'/chatgpt-folders</loc>', $content);
+        $this->assertStringNotContainsString('/pricing</loc>', $content);
+        $this->assertStringNotContainsString('no-such-page', $content);
+    }
 }

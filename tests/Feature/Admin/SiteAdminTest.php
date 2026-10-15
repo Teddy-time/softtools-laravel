@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Filament\Resources\Sites\Pages\CreateSite;
 use App\Filament\Resources\Sites\Pages\EditSite;
 use App\Filament\Resources\Sites\Pages\ListSites;
+use App\Filament\Resources\Sites\Schemas\SiteSettings;
 use App\Models\Site;
 use App\Models\User;
 use App\Tenancy\Sites;
@@ -132,6 +133,78 @@ class SiteAdminTest extends TestCase
         Livewire::test(ListSites::class)
             ->assertTableActionHidden(DeleteAction::class, 'default')
             ->assertTableActionVisible(DeleteAction::class, $this->brandB());
+    }
+
+    public function test_search_engine_and_navigation_settings_are_saved_per_site(): void
+    {
+        $site = $this->brandB();
+        $undoRepeaterFake = Repeater::fake();
+
+        Livewire::test(EditSite::class, ['record' => 'brandb'])
+            ->fillForm([
+                'settings.seo.indexable' => '0',
+                'settings.seo.logo' => '/images/brandb-logo.png',
+                'settings.seo.google_site_verification' => 'google-code-b',
+                'settings.seo.pages' => [
+                    ['route' => 'pricing', 'title' => 'Brand B pricing', 'description' => '', 'image' => ''],
+                ],
+                'settings.navigation.header' => [
+                    ['label' => 'Docs', 'route' => null, 'url' => 'https://docs.brandb.test'],
+                    ['label' => 'Plans', 'route' => 'pricing'],
+                ],
+                'settings.navigation.cta.mode' => 'hidden',
+                'settings.navigation.tagline' => 'Brand B tagline',
+                'settings.navigation.footer' => [
+                    ['title' => 'Apps', 'type' => 'platforms'],
+                    ['title' => 'Company', 'type' => 'links', 'links' => [['label' => 'Contact', 'route' => 'contact']]],
+                ],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $config = $site->fresh()->configOverrides();
+
+        $this->assertFalse($config['seo.indexable']);
+        $this->assertSame('/images/brandb-logo.png', $config['seo.logo']);
+        $this->assertSame('google-code-b', $config['seo.google_site_verification']);
+        $this->assertSame(['pricing' => ['title' => 'Brand B pricing']], $config['seo.pages']);
+        $this->assertSame([
+            ['label' => 'Docs', 'url' => 'https://docs.brandb.test'],
+            ['label' => 'Plans', 'route' => 'pricing'],
+        ], $config['navigation.header']);
+        $this->assertFalse($config['navigation.cta']);
+        $this->assertSame('Brand B tagline', $config['navigation.tagline']);
+        $this->assertSame([
+            ['title' => 'Apps', 'source' => 'platforms'],
+            ['title' => 'Company', 'links' => [['label' => 'Contact', 'route' => 'contact']]],
+        ], $config['navigation.footer']);
+        $this->assertArrayNotHasKey('navigation.header', SiteSettings::formState($site->fresh())['other_settings']);
+
+        Livewire::test(EditSite::class, ['record' => 'brandb'])
+            ->assertSchemaStateSet([
+                'settings.seo.indexable' => '0',
+                'settings.navigation.cta.mode' => 'hidden',
+                'settings.navigation.tagline' => 'Brand B tagline',
+            ]);
+
+        $undoRepeaterFake();
+    }
+
+    public function test_menu_links_must_be_paths_or_web_urls(): void
+    {
+        $this->brandB();
+        $undoRepeaterFake = Repeater::fake();
+
+        Livewire::test(EditSite::class, ['record' => 'brandb'])
+            ->fillForm([
+                'settings.navigation.header' => [['label' => 'Bad', 'route' => null, 'url' => 'javascript:alert(1)']],
+            ])
+            ->call('save')
+            ->assertHasFormErrors(['settings.navigation.header.0.url']);
+
+        $undoRepeaterFake();
+
+        $this->assertArrayNotHasKey('navigation.header', Site::query()->findOrFail('brandb')->configOverrides());
     }
 
     private function brandB(): Site

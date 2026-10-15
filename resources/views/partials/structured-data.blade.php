@@ -1,4 +1,5 @@
 @php
+    $sdBaseUrl = $seo->baseUrl();
     $sdStoreUrls = array_values(array_filter(
         [config('extension.chrome_store_url'), config('extension.edge_store_url')],
         fn ($url) => is_string($url) && str_starts_with($url, 'http')
@@ -7,20 +8,20 @@
     $sdGraph = [
         array_filter([
             '@type' => 'Organization',
-            '@id' => $seoBaseUrl.'/#organization',
+            '@id' => $sdBaseUrl.'/#organization',
             'name' => config('seo.publisher'),
-            'url' => $seoBaseUrl.'/',
-            'logo' => $seoBaseUrl.'/images/logo.png',
+            'url' => $sdBaseUrl.'/',
+            'logo' => $seo->logo() ?: null,
             'email' => config('contact.email'),
             'sameAs' => $sdStoreUrls ?: null,
         ]),
         [
             '@type' => 'WebSite',
-            '@id' => $seoBaseUrl.'/#website',
-            'url' => $seoBaseUrl.'/',
+            '@id' => $sdBaseUrl.'/#website',
+            'url' => $sdBaseUrl.'/',
             'name' => config('seo.site_name'),
-            'inLanguage' => 'en',
-            'publisher' => ['@id' => $seoBaseUrl.'/#organization'],
+            'inLanguage' => $seo->language(),
+            'publisher' => ['@id' => $sdBaseUrl.'/#organization'],
         ],
     ];
 
@@ -29,8 +30,8 @@
         $sdGraph[] = [
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $seoBaseUrl.'/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $sdBreadcrumb, 'item' => $seoCanonical],
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $sdBaseUrl.'/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $sdBreadcrumb, 'item' => $seo->canonical()],
             ],
         ];
     }
