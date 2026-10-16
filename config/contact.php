@@ -15,6 +15,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Feature suggestion email
+    |--------------------------------------------------------------------------
+    |
+    | Shown on the contact page for users who want to propose product ideas.
+    |
+    */
+
+    'suggest_feature' => env('CONTACT_SUGGEST_FEATURE', 'suggest-feature@softtools.dev'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Contact form recipient
     |--------------------------------------------------------------------------
     |

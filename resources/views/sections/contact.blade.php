@@ -18,6 +18,17 @@
                         <a href="mailto:{{ config('contact.email') }}" class="text-xs text-primary font-bold uppercase">Say hello</a>
                     </div>
                 </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-start mt-6">
+                    <div class="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                        <i data-lucide="lightbulb" class="text-2xl text-primary"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-base text-muted font-medium mb-1">{{ config('contact.suggest_feature') }}</h5>
+                        <p class="text-sm text-muted mb-1">Got an idea for AI Folders? Email us your feature suggestions.</p>
+                        <a href="mailto:{{ config('contact.suggest_feature') }}" class="text-xs text-primary font-bold uppercase">Suggest a feature</a>
+                    </div>
+                </div>
             </div>
 
             <div class="lg:col-span-2 lg:ms-24">
