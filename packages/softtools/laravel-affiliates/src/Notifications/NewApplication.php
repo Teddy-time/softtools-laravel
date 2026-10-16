@@ -33,7 +33,17 @@ class NewApplication extends Notification
             ->subject("New affiliate application: {$affiliate->name}")
             ->line("{$affiliate->name} ({$affiliate->email}) has applied to the affiliate program.")
             ->line('Website: '.($affiliate->website ?: 'not given'))
-            ->line('How they will promote: '.Str::limit((string) $affiliate->promotion_plan, 500));
+            ->line('Audience size: '.($affiliate->audience_size ?: 'not given'));
+
+        foreach (Affiliate::SOCIAL_LINK_PLATFORMS as $key => [$label]) {
+            $link = $affiliate->social_links[$key] ?? null;
+
+            if (filled($link)) {
+                $message->line("{$label}: {$link}");
+            }
+        }
+
+        $message->line('How they will promote: '.Str::limit((string) $affiliate->promotion_plan, 500));
 
         if ($url = Links::adminAffiliate($affiliate)) {
             $message->action('Review application', $url);

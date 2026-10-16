@@ -33,7 +33,10 @@ class AffiliatePanelTest extends TestCase
         $this->get('/affiliates/apply')
             ->assertOk()
             ->assertSee('Apply to become an affiliate')
-            ->assertSee('How will you promote us?');
+            ->assertSee('What is your primary promotional method?')
+            ->assertSee('How large is your current audience or subscriber base?')
+            ->assertSee('Other social profiles')
+            ->assertSee('YouTube');
     }
 
     public function test_applying_creates_a_pending_affiliate_and_asks_for_email_verification(): void
@@ -45,6 +48,15 @@ class AffiliatePanelTest extends TestCase
                 'name' => 'Jane Blogger',
                 'email' => 'Jane@Example.com',
                 'website' => 'https://jane.example.com',
+                'social_links' => [
+                    'youtube' => 'https://youtube.com/@jane',
+                    'x' => 'https://x.com/jane',
+                    'facebook' => '',
+                    'instagram' => '',
+                    'linkedin' => '',
+                    'tiktok' => '',
+                ],
+                'audience_size' => '1k-10k',
                 'promotion_plan' => 'I write a weekly newsletter about productivity software.',
                 'password' => 'a-long-secret-password',
                 'passwordConfirmation' => 'a-long-secret-password',
@@ -59,6 +71,11 @@ class AffiliatePanelTest extends TestCase
         $this->assertSame('jane@example.com', $affiliate->email);
         $this->assertSame(AffiliateStatus::Pending, $affiliate->status);
         $this->assertSame('https://jane.example.com', $affiliate->website);
+        $this->assertSame([
+            'youtube' => 'https://youtube.com/@jane',
+            'x' => 'https://x.com/jane',
+        ], $affiliate->social_links);
+        $this->assertSame('1k-10k', $affiliate->audience_size);
         $this->assertTrue(Hash::check('a-long-secret-password', $affiliate->password));
         $this->assertNull($affiliate->email_verified_at);
         $this->assertSame(2500, $affiliate->rate_bp);
@@ -67,7 +84,26 @@ class AffiliatePanelTest extends TestCase
         Notification::assertSentTo($affiliate, VerifyEmail::class);
     }
 
-    public function test_application_requires_a_promotion_plan(): void
+    public function test_application_allows_empty_social_links(): void
+    {
+        Livewire::test(Apply::class)
+            ->fillForm([
+                'name' => 'Jane',
+                'email' => 'jane@example.com',
+                'website' => 'https://jane.example.com',
+                'audience_size' => '1k-10k',
+                'promotion_plan' => 'I write a weekly newsletter about productivity software.',
+                'password' => 'a-long-secret-password',
+                'passwordConfirmation' => 'a-long-secret-password',
+                'accept_terms' => true,
+            ])
+            ->call('register')
+            ->assertHasNoFormErrors();
+
+        $this->assertNull(Affiliate::query()->sole()->social_links);
+    }
+
+    public function test_application_requires_website_audience_size_promotion_plan_and_terms(): void
     {
         Livewire::test(Apply::class)
             ->fillForm([
@@ -77,7 +113,12 @@ class AffiliatePanelTest extends TestCase
                 'passwordConfirmation' => 'a-long-secret-password',
             ])
             ->call('register')
-            ->assertHasFormErrors(['promotion_plan' => 'required', 'accept_terms' => 'accepted']);
+            ->assertHasFormErrors([
+                'website' => 'required',
+                'audience_size' => 'required',
+                'promotion_plan' => 'required',
+                'accept_terms' => 'accepted',
+            ]);
 
         $this->assertSame(0, Affiliate::query()->count());
     }
@@ -91,6 +132,8 @@ class AffiliatePanelTest extends TestCase
             ->fillForm([
                 'name' => 'Jane',
                 'email' => 'jane@example.com',
+                'website' => 'https://jane.example.com',
+                'audience_size' => '1k-10k',
                 'promotion_plan' => 'I review productivity tools on my YouTube channel.',
                 'password' => 'a-long-secret-password',
                 'passwordConfirmation' => 'a-long-secret-password',

@@ -26,6 +26,10 @@ use Spatie\Activitylog\Support\LogOptions;
  * @property string $email
  * @property string $code
  * @property AffiliateStatus $status
+ * @property ?string $website
+ * @property ?array<string, string> $social_links
+ * @property ?string $audience_size
+ * @property ?string $promotion_plan
  * @property int $rate_bp
  * @property CommissionModel $model
  * @property ?int $recurring_months
@@ -36,6 +40,27 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
     use HasFactory, LogsActivity, MustVerifyEmail, Notifiable;
 
     public const CODE_PATTERN = '/^[a-z0-9][a-z0-9_-]{1,63}$/';
+
+    public const AUDIENCE_SIZE_OPTIONS = [
+        '< 1k' => '< 1k',
+        '1k-10k' => '1k-10k',
+        '10k-50k' => '10k-50k',
+        '50k+' => '50k+',
+    ];
+
+    /**
+     * Platform key => [label, placeholder] for optional social profile URLs.
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    public const SOCIAL_LINK_PLATFORMS = [
+        'youtube' => ['YouTube', 'https://youtube.com/@...'],
+        'x' => ['X', 'https://x.com/...'],
+        'facebook' => ['Facebook', 'https://facebook.com/...'],
+        'instagram' => ['Instagram', 'https://instagram.com/...'],
+        'linkedin' => ['LinkedIn', 'https://linkedin.com/in/...'],
+        'tiktok' => ['TikTok', 'https://tiktok.com/@...'],
+    ];
 
     protected $guarded = ['id'];
 
@@ -57,7 +82,33 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
             'rate_bp' => 'integer',
             'recurring_months' => 'integer',
             'payout_details' => 'encrypted',
+            'social_links' => 'array',
         ];
+    }
+
+    /**
+     * Keep only non-empty known platform URLs.
+     *
+     * @param  array<string, mixed>|null  $links
+     * @return array<string, string>|null
+     */
+    public static function cleanSocialLinks(?array $links): ?array
+    {
+        if ($links === null) {
+            return null;
+        }
+
+        $cleaned = [];
+
+        foreach (array_keys(self::SOCIAL_LINK_PLATFORMS) as $platform) {
+            $url = trim((string) ($links[$platform] ?? ''));
+
+            if ($url !== '') {
+                $cleaned[$platform] = $url;
+            }
+        }
+
+        return $cleaned === [] ? null : $cleaned;
     }
 
     protected static function booted(): void
@@ -79,6 +130,10 @@ class Affiliate extends Authenticatable implements FilamentUser, MustVerifyEmail
 
             if ($affiliate->status === AffiliateStatus::Approved && $affiliate->approved_at === null) {
                 $affiliate->approved_at = now();
+            }
+
+            if ($affiliate->isDirty('social_links')) {
+                $affiliate->social_links = self::cleanSocialLinks($affiliate->social_links);
             }
         });
 

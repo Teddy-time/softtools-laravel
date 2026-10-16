@@ -45,11 +45,25 @@ class AffiliateForm
                         TextInput::make('website')
                             ->url()
                             ->maxLength(255),
+                        Select::make('audience_size')
+                            ->label('Audience size')
+                            ->options(Affiliate::AUDIENCE_SIZE_OPTIONS),
                         Textarea::make('promotion_plan')
                             ->label('How they plan to promote')
                             ->rows(3)
                             ->columnSpanFull(),
                     ]),
+
+                Section::make('Other social profiles')
+                    ->description('Optional profile URLs.')
+                    ->columns(2)
+                    ->schema(collect(Affiliate::SOCIAL_LINK_PLATFORMS)->map(
+                        fn (array $meta, string $key) => TextInput::make("social_links.{$key}")
+                            ->label($meta[0])
+                            ->url()
+                            ->maxLength(255)
+                            ->placeholder($meta[1]),
+                    )->values()->all()),
 
                 Section::make('Deal')
                     ->description('Changes apply to customers referred from now on. Existing customers keep the deal they were referred under.')

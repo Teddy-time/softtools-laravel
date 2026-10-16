@@ -48,10 +48,31 @@ class AffiliateInfolist
                             ->state(fn (Affiliate $record) => $record->referralUrl())
                             ->copyable(),
                         TextEntry::make('website')->placeholder('-')->url(fn (?string $state) => $state)->openUrlInNewTab(),
+                        TextEntry::make('audience_size')->label('Audience size')->placeholder('-'),
                         TextEntry::make('created_at')->label('Applied')->dateTime(),
                         TextEntry::make('approved_at')->dateTime()->placeholder('-'),
                         TextEntry::make('email_verified_at')->label('Email verified')->dateTime()->placeholder('Not yet'),
                         TextEntry::make('terms_accepted_at')->label('Accepted terms')->dateTime()->placeholder('-'),
+                        TextEntry::make('social_links')
+                            ->label('Social profiles')
+                            ->placeholder('-')
+                            ->columnSpanFull()
+                            ->formatStateUsing(function (?array $state): string {
+                                if ($state === null || $state === []) {
+                                    return '-';
+                                }
+
+                                $lines = [];
+
+                                foreach (Affiliate::SOCIAL_LINK_PLATFORMS as $key => [$label]) {
+                                    if (! empty($state[$key])) {
+                                        $lines[] = "{$label}: {$state[$key]}";
+                                    }
+                                }
+
+                                return $lines === [] ? '-' : implode("\n", $lines);
+                            })
+                            ->listWithLineBreaks(),
                         TextEntry::make('promotion_plan')
                             ->label('How they plan to promote')
                             ->placeholder('-')
