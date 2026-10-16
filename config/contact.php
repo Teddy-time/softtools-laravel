@@ -22,6 +22,6 @@ return [
     |
     */
 
-    'form_to' => env('CONTACT_FORM_TO', 'supportforms@softtools.dev'),
+    'form_to' => env('CONTACT_FORM_TO', 'support-form@softtools.dev'),
 
 ];
