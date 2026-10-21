@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'FAQ: Platforms, Limits, Prompts & Backup')
-@section('meta_description', 'Answers about AI Folders: supported platforms, Free and Pro limits, prompt management, backup and restore, cloud sync, and search for ChatGPT, Claude, and Gemini.')
+@section('meta_description', 'Answers about Softtools AI Folders: supported platforms, Free and Pro limits, prompt management, backup and restore, cloud sync, and search for ChatGPT, Claude, and Gemini.')
 @section('breadcrumb', 'FAQ')
 
 @push('structured-data')
@@ -21,7 +21,7 @@
 
         <div class="container relative">
             <div class="text-center max-w-2xl mx-auto">
-                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">AI Folders</p>
+                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">{{ config('seo.site_name') }}</p>
                 <h1 class="md:text-5xl/tight text-4xl text-dark tracking-normal font-bold mb-4 mt-3">
                     Frequently Asked Questions
                 </h1>

@@ -23,7 +23,7 @@
         <div class="container relative">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
                 <div class="max-w-xl">
-                    <p class="text-sm text-primary uppercase font-semibold tracking-wider">AI Folders for {{ $platform['name'] }}</p>
+                    <p class="text-sm text-primary uppercase font-semibold tracking-wider">Softtools AI Folders for {{ $platform['name'] }}</p>
                     <h1 class="md:text-5xl/tight text-4xl text-dark tracking-normal font-bold mb-4 mt-3">
                         {{ $platform['h1'] }}
                     </h1>
@@ -60,7 +60,7 @@
             <div class="max-w-2xl mx-auto text-center">
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider">Why folders</span>
                 <h2 class="text-3xl md:text-4xl/tight font-semibold text-black mt-4">
-                    What AI Folders adds to {{ $platform['name'] }}
+                    What Softtools AI Folders adds to {{ $platform['name'] }}
                 </h2>
             </div>
 
@@ -110,7 +110,7 @@
     @include('sections.faq', [
         'items' => $platform['faqs'],
         'heading' => $platform['name'].' folders FAQ',
-        'intro' => 'Common questions about using AI Folders on '.$platform['host'].'.',
+        'intro' => 'Common questions about using Softtools AI Folders on '.$platform['host'].'.',
     ])
 
     <section class="py-16">

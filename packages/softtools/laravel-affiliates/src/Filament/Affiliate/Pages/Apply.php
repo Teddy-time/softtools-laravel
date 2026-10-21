@@ -28,7 +28,7 @@ class Apply extends Register
                 $this->getNameFormComponent(),
                 $this->getEmailFormComponent(),
                 TextInput::make('website')
-                    ->label('Primary URL or platform where you will promote AI Folders')
+                    ->label('Primary URL or platform where you will promote Softtools AI Folders')
                     ->url()
                     ->required()
                     ->maxLength(255)
@@ -52,7 +52,7 @@ class Apply extends Register
                 $this->getPasswordConfirmationFormComponent(),
                 Checkbox::make('accept_terms')
                     ->label(new HtmlString(
-                        'I agree to the <a href="'.e((string) Links::terms()).'" target="_blank" class="underline">Affiliate Terms of Service</a>, which strictly prohibits running brand-bidding search ads (e.g., bidding on \'AI Folders\') and sending unsolicited bulk emails (spam).'
+                        'I agree to the <a href="'.e((string) Links::terms()).'" target="_blank" class="underline">Affiliate Terms of Service</a>, which strictly prohibits running brand-bidding search ads (e.g., bidding on \'Softtools AI Folders\' or \'AI Folders\') and sending unsolicited bulk emails (spam).'
                     ))
                     ->accepted()
                     ->validationMessages(['accepted' => 'Please accept the affiliate terms to apply.'])

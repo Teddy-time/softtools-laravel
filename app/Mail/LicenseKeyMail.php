@@ -18,7 +18,7 @@ class LicenseKeyMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your AI Folders Pro license key',
+            subject: 'Your Softtools AI Folders Pro license key',
         );
     }
 

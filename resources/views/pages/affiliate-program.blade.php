@@ -18,7 +18,7 @@
 @endphp
 
 @section('title', 'Affiliate Program')
-@section('meta_description', 'Earn commission by recommending AI Folders. Apply to the SoftTools affiliate program, share your link and get paid for every customer you refer.')
+@section('meta_description', 'Earn commission by recommending Softtools AI Folders. Apply to the SoftTools affiliate program, share your link and get paid for every customer you refer.')
 @section('breadcrumb', 'Affiliate Program')
 
 @section('content')
@@ -41,7 +41,7 @@
                     Affiliate Program
                 </h1>
                 <p class="text-base md:text-lg font-medium text-muted leading-7 max-w-2xl mx-auto">
-                    Recommend AI Folders to your audience and earn <strong class="text-gray-900">{{ $deal }}</strong> on every customer you refer.
+                    Recommend Softtools AI Folders to your audience and earn <strong class="text-gray-900">{{ $deal }}</strong> on every customer you refer.
                 </p>
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                     @if ($applyUrl)
@@ -66,7 +66,7 @@
                 <div class="p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
                     <i data-lucide="user-plus" class="h-6 w-6 text-primary"></i>
                     <h2 class="font-semibold text-gray-900 mt-3 mb-1">1. Apply</h2>
-                    <p class="text-sm text-muted leading-6">Tell us where you will share AI Folders. We review every application by hand.</p>
+                    <p class="text-sm text-muted leading-6">Tell us where you will share Softtools AI Folders. We review every application by hand.</p>
                 </div>
                 <div class="p-6 rounded-2xl border border-gray-100 bg-white shadow-sm">
                     <i data-lucide="link" class="h-6 w-6 text-primary"></i>
@@ -96,10 +96,10 @@
                         <span class="text-primary text-lg font-mono">1.</span> Joining the Program
                     </h2>
                     <p class="mb-3">
-                        These terms apply between you and SoftTools when you take part in the AI Folders affiliate program. By applying, you agree to them, to our <a href="{{ route('terms-and-conditions') }}" class="text-primary font-medium hover:underline">Terms &amp; Conditions</a> and to our <a href="{{ route('privacy-policy') }}" class="text-primary font-medium hover:underline">Privacy Policy</a>.
+                        These terms apply between you and SoftTools when you take part in the Softtools AI Folders affiliate program. By applying, you agree to them, to our <a href="{{ route('terms-and-conditions') }}" class="text-primary font-medium hover:underline">Terms &amp; Conditions</a> and to our <a href="{{ route('privacy-policy') }}" class="text-primary font-medium hover:underline">Privacy Policy</a>.
                     </p>
                     <p>
-                        We review each application and may accept or decline it at our discretion. You must be at least 18 years old and give accurate information about yourself and how you will promote AI Folders.
+                        We review each application and may accept or decline it at our discretion. You must be at least 18 years old and give accurate information about yourself and how you will promote Softtools AI Folders.
                     </p>
                 </section>
 
@@ -168,11 +168,11 @@
                     <p class="mb-3">The following are not allowed, and commissions earned this way are not paid:</p>
                     <ul class="list-disc pl-5 space-y-2">
                         <li><strong class="text-gray-900">Self-referrals:</strong> buying through your own link, or for yourself, your household or your business.</li>
-                        <li><strong class="text-gray-900">Brand bidding:</strong> bidding on "AI Folders", "SoftTools" or similar terms and misspellings in search or social ads, or using them in domain names or ad account names.</li>
+                        <li><strong class="text-gray-900">Brand bidding:</strong> bidding on "Softtools AI Folders", "AI Folders", "SoftTools" or similar terms and misspellings in search or social ads, or using them in domain names or ad account names.</li>
                         <li>Spam, including unsolicited email, messages or comments.</li>
-                        <li>Misleading claims about AI Folders, its features, pricing or discounts, or posting coupon codes we did not give you.</li>
+                        <li>Misleading claims about Softtools AI Folders, its features, pricing or discounts, or posting coupon codes we did not give you.</li>
                         <li>Cookie stuffing, forced clicks, pop-ups, hidden links or paying people to click.</li>
-                        <li>Promoting AI Folders alongside illegal, hateful or adult content.</li>
+                        <li>Promoting Softtools AI Folders alongside illegal, hateful or adult content.</li>
                     </ul>
                 </section>
 

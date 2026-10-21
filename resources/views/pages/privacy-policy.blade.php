@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Privacy Policy')
-@section('meta_description', 'How AI Folders handles your data: folders and chats stay in your browser, and SoftTools servers only receive license activation details for Pro.')
+@section('meta_description', 'How Softtools AI Folders handles your data: folders and chats stay in your browser, and SoftTools servers only receive license activation details for Pro.')
 @section('breadcrumb', 'Privacy Policy')
 
 @section('content')
@@ -27,7 +27,7 @@
                     Privacy Policy
                 </h1>
                 <p class="text-base md:text-lg font-medium text-muted leading-7 max-w-2xl mx-auto">
-                    AI Folders stores organization data locally in your browser. SoftTools servers receive only the minimum data needed to validate Pro licenses (license key and device ID)—not your chats, prompts, or AI-account credentials.
+                    Softtools AI Folders stores organization data locally in your browser. SoftTools servers receive only the minimum data needed to validate Pro licenses (license key and device ID)—not your chats, prompts, or AI-account credentials.
                 </p>
                 <div class="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
                     <i data-lucide="shield-check" class="h-4 w-4 text-emerald-600"></i>
@@ -116,7 +116,7 @@
                         <span class="text-primary text-lg font-mono">01.</span> Introduction
                     </h2>
                     <p class="mb-3">
-                        SoftTools ("we," "our," or "us") develops <strong>AI Folders</strong>, a browser extension that helps you organize conversations and prompt libraries across ChatGPT, Claude, and Google Gemini.
+                        SoftTools ("we," "our," or "us") develops <strong>Softtools AI Folders</strong>, a browser extension that helps you organize conversations and prompt libraries across ChatGPT, Claude, and Google Gemini.
                     </p>
                     <p class="mb-3">
                         This Privacy Policy describes what the extension processes on your device, what (if anything) is sent to SoftTools servers, and how optional Pro payments are handled. It is intended to be consistent with the Chrome Web Store data-safety disclosures for this product, which indicate that certain categories of data—personally identifiable information, authentication-related information, personal communications, and website content—may be handled <em>locally</em> for product features, while SoftTools servers receive only licensing data as described below.
@@ -134,7 +134,7 @@
                         <span class="text-primary text-lg font-mono">02.</span> Data Processed and Stored Locally
                     </h2>
                     <p class="mb-4">
-                        To provide folder organization and related features, AI Folders may process and store the following information <strong>in your browser’s local extension storage</strong> (<code class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">chrome.storage</code>). This data remains on your device unless you export it yourself:
+                        To provide folder organization and related features, Softtools AI Folders may process and store the following information <strong>in your browser’s local extension storage</strong> (<code class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">chrome.storage</code>). This data remains on your device unless you export it yourself:
                     </p>
 
                     <ul class="list-disc list-inside space-y-2 mb-4 text-gray-700">
@@ -229,7 +229,7 @@
                         <span class="text-primary text-lg font-mono">05.</span> Browser Permissions in Plain English
                     </h2>
                     <p class="mb-4">
-                        Chrome requires extensions to declare permissions. AI Folders requests the following:
+                        Chrome requires extensions to declare permissions. Softtools AI Folders requests the following:
                     </p>
 
                     <div class="space-y-4">
@@ -269,7 +269,7 @@
                                 <span>Side Panel</span>
                             </div>
                             <p class="text-sm text-muted">
-                                Displays the AI Folders side panel UI in Chrome so you can manage folders and prompts alongside the AI site.
+                                Displays the Softtools AI Folders side panel UI in Chrome so you can manage folders and prompts alongside the AI site.
                             </p>
                         </div>
 
@@ -312,7 +312,7 @@
                         <span class="text-primary text-lg font-mono">06.</span> Pro Subscriptions, Payments & Licensing
                     </h2>
                     <p class="mb-4">
-                        AI Folders offers optional paid plans (AI Folders Pro). Transactions and licensing work as follows:
+                        Softtools AI Folders offers optional paid plans (Softtools AI Folders Pro). Transactions and licensing work as follows:
                     </p>
 
                     <div class="space-y-4 text-sm text-gray-700">
@@ -394,7 +394,7 @@
                         <span class="text-primary text-lg font-mono">09.</span> Third-Party AI Platforms
                     </h2>
                     <p class="mb-3">
-                        AI Folders is an organizational layer used alongside ChatGPT (OpenAI), Claude (Anthropic), and Google Gemini. When you chat with those services, you interact with those providers under their own privacy policies and terms.
+                        Softtools AI Folders is an organizational layer used alongside ChatGPT (OpenAI), Claude (Anthropic), and Google Gemini. When you chat with those services, you interact with those providers under their own privacy policies and terms.
                     </p>
                     <p class="mb-3">
                         On supported sites, the extension may locally inspect certain page network responses and account APIs to resolve which account is signed in and which chat is open, so folders can work correctly. SoftTools does <strong>not</strong> receive your AI conversation content as a result of that local processing, and SoftTools does not operate as a relay for your chats to those providers.
@@ -451,7 +451,7 @@
                         <span class="text-primary text-lg font-mono">13.</span> Contact Us
                     </h2>
                     <p class="mb-4">
-                        Questions or privacy requests regarding this policy or AI Folders:
+                        Questions or privacy requests regarding this policy or Softtools AI Folders:
                     </p>
                     <div class="p-5 rounded-xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>

@@ -157,7 +157,7 @@ class SeoTest extends TestCase
 
         $this->get('/pricing')
             ->assertOk()
-            ->assertSee('<title>Brand pricing &amp; plans | AI Folders</title>', false)
+            ->assertSee('<title>Brand pricing &amp; plans | Softtools AI Folders</title>', false)
             ->assertSee('<meta name="description" content="Our own pricing description.">', false)
             ->assertSee('<meta property="og:image" content="'.self::BASE_URL.'/images/og/pricing.jpg">', false);
 

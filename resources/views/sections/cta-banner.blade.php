@@ -8,7 +8,7 @@
                 Ready to stop scrolling through AI chats?
             </h2>
             <p class="text-base font-normal max-w-xl text-center mx-auto text-white/90 mt-5">
-                Join 4,000+ installs organizing ChatGPT, Gemini, and Claude with AI Folders. Free to try — upgrade when you need unlimited folders and chats.
+                Join 4,000+ installs organizing ChatGPT, Gemini, and Claude with Softtools AI Folders. Free to try — upgrade when you need unlimited folders and chats.
             </p>
             <div class="flex flex-wrap items-center justify-center mt-8 gap-3">
                 @include('partials.store-badges')

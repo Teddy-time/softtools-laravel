@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Pricing: Free & Pro Plans')
-@section('meta_description', 'AI Folders is free to install. Upgrade to Pro for unlimited folders, chats, and prompts: '.\App\Support\PlanPrices::format('monthly').' a month, '.\App\Support\PlanPrices::format('yearly').' a year, or '.\App\Support\PlanPrices::format('lifetime').' once for lifetime access.')
+@section('meta_description', 'Softtools AI Folders is free to install. Upgrade to Pro for unlimited folders, chats, and prompts: '.\App\Support\PlanPrices::format('monthly').' a month, '.\App\Support\PlanPrices::format('yearly').' a year, or '.\App\Support\PlanPrices::format('lifetime').' once for lifetime access.')
 @section('breadcrumb', 'Pricing')
 
 @push('structured-data')

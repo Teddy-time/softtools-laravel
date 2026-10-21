@@ -20,12 +20,12 @@ return [
         'title' => 'ChatGPT Folders: Organize ChatGPT Chats',
         'meta_description' => 'Add folders to ChatGPT: sort chats into nested, color-coded folders in the sidebar, save prompts you reuse, and find old conversations fast. Free extension.',
         'h1' => 'ChatGPT folders, right in your sidebar',
-        'intro' => 'ChatGPT lists your conversations by date, so last month’s research ends up buried under today’s quick questions. AI Folders adds a folder tree above your ChatGPT chat list, so you can group conversations by project, client, or topic and open them in one click.',
+        'intro' => 'ChatGPT lists your conversations by date, so last month’s research ends up buried under today’s quick questions. Softtools AI Folders adds a folder tree above your ChatGPT chat list, so you can group conversations by project, client, or topic and open them in one click.',
         'image' => [
             'src' => '/images/product/extension-manager.png',
             'width' => 1156,
             'height' => 949,
-            'alt' => 'AI Folders manager window with unassigned chats and nested folders',
+            'alt' => 'Softtools AI Folders manager window with unassigned chats and nested folders',
         ],
         'benefits' => [
             [
@@ -36,7 +36,7 @@ return [
             [
                 'icon' => 'layers',
                 'title' => 'Works alongside ChatGPT Projects',
-                'text' => 'AI Folders doesn’t replace or change ChatGPT’s own features, including Projects. It adds a lightweight folder layer on top of your chat history, and removing a chat from a folder never deletes it from ChatGPT.',
+                'text' => 'Softtools AI Folders doesn’t replace or change ChatGPT’s own features, including Projects. It adds a lightweight folder layer on top of your chat history, and removing a chat from a folder never deletes it from ChatGPT.',
             ],
             [
                 'icon' => 'message-square-text',
@@ -51,12 +51,12 @@ return [
         ],
         'steps' => [
             [
-                'title' => 'Install AI Folders',
+                'title' => 'Install Softtools AI Folders',
                 'text' => 'Add the free extension from the Chrome Web Store or Edge Add-ons. It also runs on Brave and other Chromium browsers.',
             ],
             [
                 'title' => 'Open chatgpt.com',
-                'text' => 'The AI Folders panel appears above your ChatGPT chat list. Click the folder icon to create your first folder.',
+                'text' => 'The Softtools AI Folders panel appears above your ChatGPT chat list. Click the folder icon to create your first folder.',
             ],
             [
                 'title' => 'File your chats',
@@ -66,18 +66,18 @@ return [
         'faqs' => [
             [
                 'question' => 'How do I create folders in ChatGPT?',
-                'answer' => 'Install AI Folders, open ChatGPT, and click the New folder icon in the AI Folders panel above your chat list. Name the folder, then add chats with the + button or by dragging them in.',
+                'answer' => 'Install Softtools AI Folders, open ChatGPT, and click the New folder icon in the Softtools AI Folders panel above your chat list. Name the folder, then add chats with the + button or by dragging them in.',
             ],
             [
-                'question' => 'Does AI Folders change or delete my ChatGPT chats?',
+                'question' => 'Does Softtools AI Folders change or delete my ChatGPT chats?',
                 'answer' => 'No. Folders are an organizing layer stored in your browser. Removing a chat from a folder only removes it from that folder; the conversation stays in your ChatGPT history.',
             ],
             [
-                'question' => 'Can I use AI Folders together with ChatGPT Projects?',
-                'answer' => 'Yes. AI Folders works alongside ChatGPT’s own features. You can keep using Projects where you need shared files and instructions, and use folders to organize the rest of your chat history.',
+                'question' => 'Can I use Softtools AI Folders together with ChatGPT Projects?',
+                'answer' => 'Yes. Softtools AI Folders works alongside ChatGPT’s own features. You can keep using Projects where you need shared files and instructions, and use folders to organize the rest of your chat history.',
             ],
             [
-                'question' => 'Is AI Folders free for ChatGPT?',
+                'question' => 'Is Softtools AI Folders free for ChatGPT?',
                 'answer' => 'Yes. The Free plan includes up to 3 folders, 1 sub-folder, 25 chats in folders, and 5 saved prompts. Pro removes those limits for $6.99 a month, $49 a year, or $79 once.',
             ],
         ],
@@ -89,12 +89,12 @@ return [
         'title' => 'Claude Folders: Organize Claude Chats',
         'meta_description' => 'Organize Claude conversations into nested folders inside the Claude sidebar. Save and reuse prompts, search chat titles, and back up your folders. Free extension.',
         'h1' => 'Folders for Claude, inside the sidebar you already use',
-        'intro' => 'Long Claude sessions for coding, writing, and research pile up quickly in your recent chats. AI Folders puts a folder tree right in the Claude sidebar, so every conversation has a place and you can get back to it without scrolling.',
+        'intro' => 'Long Claude sessions for coding, writing, and research pile up quickly in your recent chats. Softtools AI Folders puts a folder tree right in the Claude sidebar, so every conversation has a place and you can get back to it without scrolling.',
         'image' => [
             'src' => '/images/product/floating-panel.png',
             'width' => 1330,
             'height' => 713,
-            'alt' => 'AI Folders floating folders panel opened from the Claude sidebar',
+            'alt' => 'Softtools AI Folders floating folders panel opened from the Claude sidebar',
         ],
         'benefits' => [
             [
@@ -105,7 +105,7 @@ return [
             [
                 'icon' => 'layers',
                 'title' => 'A complement to Claude Projects',
-                'text' => 'Claude Projects are useful for shared knowledge and instructions. AI Folders is a lighter way to file every other conversation, and it never moves or edits your chats.',
+                'text' => 'Claude Projects are useful for shared knowledge and instructions. Softtools AI Folders is a lighter way to file every other conversation, and it never moves or edits your chats.',
             ],
             [
                 'icon' => 'picture-in-picture-2',
@@ -120,12 +120,12 @@ return [
         ],
         'steps' => [
             [
-                'title' => 'Install AI Folders',
+                'title' => 'Install Softtools AI Folders',
                 'text' => 'Add the free extension from the Chrome Web Store or Edge Add-ons. No account or signup is needed.',
             ],
             [
                 'title' => 'Open claude.ai',
-                'text' => 'AI Folders loads at the top of the Claude sidebar. Create a folder with the folder icon, and double-click any folder name to rename it.',
+                'text' => 'Softtools AI Folders loads at the top of the Claude sidebar. Create a folder with the folder icon, and double-click any folder name to rename it.',
             ],
             [
                 'title' => 'Drag, drop, and organize',
@@ -135,11 +135,11 @@ return [
         'faqs' => [
             [
                 'question' => 'How do I organize Claude chats into folders?',
-                'answer' => 'Install AI Folders and open claude.ai. Create a folder from the AI Folders panel in the sidebar, then drag chats into it or use the + button on the folder to pick from your unassigned chats.',
+                'answer' => 'Install Softtools AI Folders and open claude.ai. Create a folder from the Softtools AI Folders panel in the sidebar, then drag chats into it or use the + button on the folder to pick from your unassigned chats.',
             ],
             [
                 'question' => 'How is this different from Claude Projects?',
-                'answer' => 'Projects are Claude’s built-in workspaces with their own knowledge and instructions. AI Folders is a browser extension that adds folders to your chat list, so you can organize any conversation without setting up a project.',
+                'answer' => 'Projects are Claude’s built-in workspaces with their own knowledge and instructions. Softtools AI Folders is a browser extension that adds folders to your chat list, so you can organize any conversation without setting up a project.',
             ],
             [
                 'question' => 'Where are my Claude folders stored?',
@@ -158,12 +158,12 @@ return [
         'title' => 'Gemini Folders: Organize Google Gemini Chats',
         'meta_description' => 'Add folders to Google Gemini. Organize Gemini chats into nested folders in the sidebar, open any chat in a new tab, and keep each Google account organized. Free.',
         'h1' => 'Gemini folders for every chat you want to keep',
-        'intro' => 'Gemini keeps a running list of recent chats, which makes older conversations hard to find again. AI Folders adds folders to the Gemini sidebar, so you can group chats by topic and jump back into them in seconds.',
+        'intro' => 'Gemini keeps a running list of recent chats, which makes older conversations hard to find again. Softtools AI Folders adds folders to the Gemini sidebar, so you can group chats by topic and jump back into them in seconds.',
         'image' => [
             'src' => '/images/product/open-chat-new-tab.png',
             'width' => 814,
             'height' => 670,
-            'alt' => 'AI Folders floating panel in Google Gemini with nested folders and open-in-new-tab buttons',
+            'alt' => 'Softtools AI Folders floating panel in Google Gemini with nested folders and open-in-new-tab buttons',
         ],
         'benefits' => [
             [
@@ -179,7 +179,7 @@ return [
             [
                 'icon' => 'users',
                 'title' => 'Separate folders per account',
-                'text' => 'If you switch between Google accounts in Gemini, AI Folders keeps each account’s folders separate, so work and personal chats don’t mix.',
+                'text' => 'If you switch between Google accounts in Gemini, Softtools AI Folders keeps each account’s folders separate, so work and personal chats don’t mix.',
             ],
             [
                 'icon' => 'sun-moon',
@@ -189,12 +189,12 @@ return [
         ],
         'steps' => [
             [
-                'title' => 'Install AI Folders',
+                'title' => 'Install Softtools AI Folders',
                 'text' => 'Add the free extension from the Chrome Web Store or Edge Add-ons in one click.',
             ],
             [
                 'title' => 'Open gemini.google.com',
-                'text' => 'The AI Folders panel appears in the Gemini sidebar. Create a folder and give it a name.',
+                'text' => 'The Softtools AI Folders panel appears in the Gemini sidebar. Create a folder and give it a name.',
             ],
             [
                 'title' => 'Add your chats',
@@ -204,18 +204,18 @@ return [
         'faqs' => [
             [
                 'question' => 'How do I add folders to Gemini?',
-                'answer' => 'Install the AI Folders extension, open gemini.google.com, and use the New folder icon in the AI Folders panel in the sidebar. Then add chats with the + button or by dragging and dropping.',
+                'answer' => 'Install the Softtools AI Folders extension, open gemini.google.com, and use the New folder icon in the Softtools AI Folders panel in the sidebar. Then add chats with the + button or by dragging and dropping.',
             ],
             [
-                'question' => 'Does AI Folders work with multiple Google accounts?',
+                'question' => 'Does Softtools AI Folders work with multiple Google accounts?',
                 'answer' => 'Yes. Folders are tied to the Gemini account you’re signed in to, so each account keeps its own structure.',
             ],
             [
                 'question' => 'Can I search my Gemini chats?',
-                'answer' => 'AI Folders filters folders and chats by title, and a chat’s menu can run Gemini’s own search with that chat’s title. Full-text search across chat contents isn’t available yet.',
+                'answer' => 'Softtools AI Folders filters folders and chats by title, and a chat’s menu can run Gemini’s own search with that chat’s title. Full-text search across chat contents isn’t available yet.',
             ],
             [
-                'question' => 'Does AI Folders upload my Gemini chats?',
+                'question' => 'Does Softtools AI Folders upload my Gemini chats?',
                 'answer' => 'No. Folders and chats are stored in your browser. Your Gemini chat content, prompts, and account email are not sent to SoftTools; only Pro license activation (license key and device ID) reaches our servers.',
             ],
         ],

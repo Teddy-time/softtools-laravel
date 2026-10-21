@@ -10,7 +10,7 @@
     <div class="container relative">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
             <div class="max-w-xl">
-                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">AI Folders</p>
+                <p class="text-2xl md:text-3xl font-bold tracking-tight text-primary">{{ config('seo.site_name') }}</p>
                 <h1 class="md:text-5xl/tight text-4xl text-dark tracking-normal font-bold mb-4 mt-3">
                     The folders ChatGPT, Gemini, and Claude forgot to build
                 </h1>

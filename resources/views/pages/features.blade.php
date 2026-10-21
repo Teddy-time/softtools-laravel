@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Features: Folders, Prompts, Search & Backup')
-@section('meta_description', 'See every AI Folders feature: nested folders, a floating panel, drag-and-drop organizing, saved prompts, title search, and backup for ChatGPT, Claude, and Gemini.')
+@section('meta_description', 'See every Softtools AI Folders feature: nested folders, a floating panel, drag-and-drop organizing, saved prompts, title search, and backup for ChatGPT, Claude, and Gemini.')
 @section('breadcrumb', 'Features')
 
 @section('content')

@@ -13,15 +13,15 @@ return [
     |
     */
 
-    'site_name' => 'AI Folders',
+    'site_name' => 'Softtools AI Folders',
 
     'publisher' => 'SoftTools',
 
-    'default_description' => 'AI Folders is a free browser extension that organizes ChatGPT, Claude, and Gemini chats into folders, with saved prompts, title search, and backup.',
+    'default_description' => 'Softtools AI Folders is a free browser extension that organizes ChatGPT, Claude, and Gemini chats into folders, with saved prompts, title search, and backup.',
 
     'default_image' => '/images/og/ai-folders-og.jpg',
 
-    'default_image_alt' => 'AI Folders: folders for ChatGPT, Claude, and Gemini chats',
+    'default_image_alt' => 'Softtools AI Folders: folders for ChatGPT, Claude, and Gemini chats',
 
     'theme_color' => '#17243A',
 

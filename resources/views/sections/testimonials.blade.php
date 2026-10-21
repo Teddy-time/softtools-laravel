@@ -4,7 +4,7 @@
         <div class="">
             <div class="text-center max-w-xl mx-auto">
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider">Reviews</span>
-                <h2 class="text-3xl md:text-4xl/tight font-semibold mt-4">What people say about AI Folders</h2>
+                <h2 class="text-3xl md:text-4xl/tight font-semibold mt-4">What people say about Softtools AI Folders</h2>
             </div>
         </div>
 

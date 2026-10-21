@@ -6,7 +6,7 @@
                 <div>
                     <span class="text-sm text-primary uppercase font-semibold tracking-wider text-default-950 mb-6">Contact Us</span>
                 </div>
-                <h2 class="text-3xl md:text-4xl/tight font-semibold mt-4">Questions about AI Folders? We're here to help.</h2>
+                <h2 class="text-3xl md:text-4xl/tight font-semibold mt-4">Questions about Softtools AI Folders? We're here to help.</h2>
                 <p class="text-base text-muted mt-4">Email us directly or use the form — we typically respond within one business day.</p>
 
                 <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-start mt-10">
@@ -25,7 +25,7 @@
                     </div>
                     <div>
                         <h5 class="text-base text-muted font-medium mb-1">{{ config('contact.suggest_feature') }}</h5>
-                        <p class="text-sm text-muted mb-1">Got an idea for AI Folders? Email us your feature suggestions.</p>
+                        <p class="text-sm text-muted mb-1">Got an idea for Softtools AI Folders? Email us your feature suggestions.</p>
                         <a href="mailto:{{ config('contact.suggest_feature') }}" class="text-xs text-primary font-bold uppercase">Suggest a feature</a>
                     </div>
                 </div>

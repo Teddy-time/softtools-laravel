@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Refund Policy')
-@section('meta_description', 'First AI Folders Pro purchases can be refunded within 14 days, no reason needed. Renewals are not refundable, so cancel before your renewal date.')
+@section('meta_description', 'First Softtools AI Folders Pro purchases can be refunded within 14 days, no reason needed. Renewals are not refundable, so cancel before your renewal date.')
 @section('breadcrumb', 'Refund Policy')
 
 @section('content')
@@ -45,7 +45,7 @@
                         <span class="text-primary text-lg font-mono">1.</span> Overview
                     </h2>
                     <p class="mb-3">
-                        SoftTools sells <strong class="text-gray-900">AI Folders</strong> Pro plans (Monthly, Yearly, and Lifetime). Purchases are processed by <strong class="text-gray-900">Polar Software, Inc.</strong> (“Polar”), who is the merchant of record for payment, invoicing, tax, and refunds.
+                        SoftTools sells <strong class="text-gray-900">Softtools AI Folders</strong> Pro plans (Monthly, Yearly, and Lifetime). Purchases are processed by <strong class="text-gray-900">Polar Software, Inc.</strong> (“Polar”), who is the merchant of record for payment, invoicing, tax, and refunds.
                     </p>
                     <p>
                         This policy explains when refunds are available, how to request one, and what happens to your Pro license after a refund is approved.
@@ -136,7 +136,7 @@
                         <span class="text-primary text-lg font-mono">7.</span> Pro License After a Refund
                     </h2>
                     <p>
-                        When a refund or chargeback is approved, your AI Folders Pro license for that purchase is revoked and device activations for that license are cleared. You may continue using the Free plan.
+                        When a refund or chargeback is approved, your Softtools AI Folders Pro license for that purchase is revoked and device activations for that license are cleared. You may continue using the Free plan.
                     </p>
                 </section>
 

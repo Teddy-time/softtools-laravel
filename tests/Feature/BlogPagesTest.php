@@ -141,7 +141,7 @@ class BlogPagesTest extends TestCase
     {
         Post::factory()->create(['title' => 'Feed item']);
 
-        $this->get('/blog')->assertOk()->assertSee('type="application/rss+xml" title="Blog | AI Folders"', false);
+        $this->get('/blog')->assertOk()->assertSee('type="application/rss+xml" title="Blog | Softtools AI Folders"', false);
         $this->get('/blog/feed.xml')->assertOk()->assertSee('<title>Feed item</title>', false);
     }
 

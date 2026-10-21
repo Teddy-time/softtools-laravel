@@ -19,7 +19,7 @@
                 <span class="text-sm text-primary uppercase font-semibold tracking-wider">You're Pro</span>
                 <h1 class="text-4xl md:text-6xl/tight font-bold text-black mt-6">Thanks for upgrading</h1>
                 <p class="text-lg text-muted mt-5">
-                    Your payment went through. We’ve emailed your license key. To unlock Pro (up to 4 devices), open AI Folders on ChatGPT, Claude, or Gemini, click Activate at the top of the folder panel, and paste your key under “Already purchased?”.
+                    Your payment went through. We’ve emailed your license key. To unlock Pro (up to 4 devices), open Softtools AI Folders on ChatGPT, Claude, or Gemini, click Activate at the top of the folder panel, and paste your key under “Already purchased?”.
                 </p>
 
                 @php

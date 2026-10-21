@@ -133,7 +133,7 @@ class NavigationTest extends TestCase
 
         $this->get('http://default.test/faq')
             ->assertOk()
-            ->assertSee('alt="AI Folders"', false)
+            ->assertSee('alt="Softtools AI Folders"', false)
             ->assertSee('://default.test/reviews">Reviews</a>', false);
 
         File::ensureDirectoryExists(resource_path('views/sites/'.self::THEME.'/partials'));

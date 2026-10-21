@@ -44,12 +44,12 @@ return [
 
     'index' => [
         'title' => 'Blog',
-        'description' => 'Guides and tips for organizing ChatGPT, Claude, and Gemini chats, prompts, and research with AI Folders.',
+        'description' => 'Guides and tips for organizing ChatGPT, Claude, and Gemini chats, prompts, and research with Softtools AI Folders.',
     ],
 
     'site' => [
         // Defaults to config('app.name').
-        'name' => 'AI Folders',
+        'name' => 'Softtools AI Folders',
 
         // URL or path of the publisher logo used in structured data.
         'logo' => '/images/logo.png',

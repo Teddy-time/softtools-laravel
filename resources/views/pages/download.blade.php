@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Download for Chrome & Edge')
-@section('meta_description', 'Install AI Folders free from the Chrome Web Store or Edge Add-ons. No signup needed: open ChatGPT, Claude, or Gemini and start organizing your chats into folders.')
+@section('meta_description', 'Install Softtools AI Folders free from the Chrome Web Store or Edge Add-ons. No signup needed: open ChatGPT, Claude, or Gemini and start organizing your chats into folders.')
 @section('breadcrumb', 'Download')
 
 @section('content')

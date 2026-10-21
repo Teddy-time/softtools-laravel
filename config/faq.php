@@ -13,8 +13,8 @@
 return [
 
     [
-        'question' => 'Which AI platforms does AI Folders support?',
-        'answer' => 'AI Folders currently works inside ChatGPT, Gemini, and Claude. The extension appears directly in each platform sidebar so you can organize chats where you already work.',
+        'question' => 'Which AI platforms does Softtools AI Folders support?',
+        'answer' => 'Softtools AI Folders currently works inside ChatGPT, Gemini, and Claude. The extension appears directly in each platform sidebar so you can organize chats where you already work.',
     ],
     [
         'question' => 'Are my folders shared between ChatGPT, Gemini, and Claude?',
@@ -34,7 +34,7 @@ return [
     ],
     [
         'question' => 'Do you offer cloud sync?',
-        'answer' => 'Not yet. AI Folders currently uses local storage with backup export/import, rather than always-on cloud sync.',
+        'answer' => 'Not yet. Softtools AI Folders currently uses local storage with backup export/import, rather than always-on cloud sync.',
     ],
     [
         'question' => 'How does prompt management work?',

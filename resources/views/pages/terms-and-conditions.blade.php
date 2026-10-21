@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @section('title', 'Terms & Conditions')
-@section('meta_description', 'The terms that govern your use of the AI Folders browser extension, Pro licenses and subscriptions, and the SoftTools website.')
+@section('meta_description', 'The terms that govern your use of the Softtools AI Folders browser extension, Pro licenses and subscriptions, and the SoftTools website.')
 @section('breadcrumb', 'Terms & Conditions')
 
 @section('content')
