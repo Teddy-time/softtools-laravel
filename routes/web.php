@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ExtensionUninstallController;
 use App\Http\Controllers\PaddleWebhookController;
 use App\Http\Controllers\PlatformController;
 use App\Http\Controllers\PolarCheckoutController;
@@ -41,6 +42,17 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
 Route::view('/download', 'pages.download')->name('download');
+// Extension setUninstallURL may use /uninstall or /extension/uninstall — support both.
+Route::get('/extension/uninstall', [ExtensionUninstallController::class, 'show'])
+    ->middleware('throttle:60,1')
+    ->name('extension.uninstall');
+Route::get('/uninstall', [ExtensionUninstallController::class, 'show'])
+    ->middleware('throttle:60,1');
+Route::post('/extension/uninstall/feedback', [ExtensionUninstallController::class, 'feedback'])
+    ->middleware('throttle:20,1')
+    ->name('extension.uninstall.feedback');
+Route::post('/uninstall/feedback', [ExtensionUninstallController::class, 'feedback'])
+    ->middleware('throttle:20,1');
 Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::view('/terms-and-conditions', 'pages.terms-and-conditions')->name('terms-and-conditions');
 Route::view('/refund-policy', 'pages.refund-policy')->name('refund-policy');

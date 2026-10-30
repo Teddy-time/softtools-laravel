@@ -41,4 +41,25 @@ return [
 
     'license_max_activations' => (int) env('LICENSE_MAX_ACTIVATIONS', 4),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Uninstall feedback reasons
+    |--------------------------------------------------------------------------
+    |
+    | Machine keys stored on extension_installs.uninstall_reasons. Labels are
+    | shown on the optional uninstall landing-page form.
+    |
+    */
+
+    'uninstall_reasons' => [
+        'not_useful' => 'Didn’t find it useful',
+        'too_complicated' => 'Too complicated / hard to use',
+        'missing_features' => 'Missing features I needed',
+        'broke_site' => 'Broke or interfered with ChatGPT, Claude, or Gemini',
+        'performance' => 'Slowed down my browser',
+        'privacy' => 'Privacy concerns',
+        'better_alternative' => 'Found a better alternative',
+        'temporary' => 'Just trying it / temporary',
+    ],
+
 ];
