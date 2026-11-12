@@ -1,3 +1,5 @@
+> **Production SoftTools has moved.** Live deploy for [www.softtools.dev](https://www.softtools.dev) is now from the monorepo [`Teddy-time/softtools-laravel-platform`](https://github.com/Teddy-time/softtools-laravel-platform) (`apps/softtools`, workflow **Deploy SoftTools to cPanel**). The Actions workflow in *this* repo is disabled. Treat this repository as archive/history only — do not push production FTP from here.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
