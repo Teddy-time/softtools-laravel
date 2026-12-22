@@ -32,15 +32,15 @@ SoftTools is a **Laravel 13 + Filament 5** backend and marketing platform built 
 ## Architecture Overview
 
 ```mermaid
-flowchart LR
-    Browser["Browser / Extension"] --> Web["Laravel Web & API Routes"]
-    Web --> Tenancy["Multi-Site Tenancy (config/sites.php)"]
-    Tenancy --> Checkout["Payments Layer (Polar / Paddle)"]
-    Checkout --> Webhook["Signed Webhook Handler"]
-    Webhook --> License["LicenseService (Generate + Email Key)"]
-    Webhook --> Analytics["Conversion Tracking (Google Ads / Reddit CAPI)"]
-    Webhook --> Affiliates["laravel-affiliates (Commission Attribution)"]
-    Admin["Filament 5 Admin (/admin + MFA)"] --> Tenancy
+flowchart TD
+    Browser[Browser & Extension] --> Web[Laravel Web & API Routes]
+    Admin[Filament 5 Admin + MFA] --> Tenancy
+    Web --> Tenancy[Multi-Site Tenancy]
+    Tenancy --> Checkout[Payments: Polar & Paddle]
+    Checkout --> Webhook[Signed Webhook Handler]
+    Webhook --> License[LicenseService: Key & Email]
+    Webhook --> Analytics[Analytics: Google Ads & Reddit CAPI]
+    Webhook --> Affiliates[Affiliates: Commission Attribution]
 ```
 
 ### Repository Layout
