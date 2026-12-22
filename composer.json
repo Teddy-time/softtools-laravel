@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "softtools/softtools-laravel",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Laravel + Filament SaaS platform for browser extensions: Polar/Paddle billing, license keys, multi-brand tenancy, blog and affiliates packages.",
+    "keywords": ["laravel", "filament", "saas", "polar", "paddle", "multi-tenancy"],
     "license": "MIT",
     "repositories": [
         {
