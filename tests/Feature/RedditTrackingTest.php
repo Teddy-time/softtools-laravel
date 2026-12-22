@@ -44,6 +44,7 @@ class RedditTrackingTest extends TestCase
             'analytics.platforms.reddit.capi_token' => self::CAPI_TOKEN,
             'analytics.platforms.reddit.test_id' => null,
             'analytics.platforms.reddit.endpoint' => 'https://ads-api.reddit.com/api/v3/pixels/{pixel_id}/conversion_events',
+            'payments.polar.access_token' => 'polar_test_token',
             'payments.polar.webhook_secret' => $this->webhookSecret,
             'payments.polar.server' => 'sandbox',
             'payments.polar.product_monthly' => 'prod_monthly',
