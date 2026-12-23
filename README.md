@@ -4,7 +4,6 @@
 
 SoftTools is a **Laravel 13 + Filament 5** backend and marketing platform built to power a browser-extension SaaS (**AI Folders** for Claude, ChatGPT, and Gemini). It handles subscription and lifetime billing, webhook-driven license key provisioning, activation limits, multi-brand tenancy, server-side conversion tracking, a Filament admin panel with MFA, and two reusable local Composer packages for blogging and affiliate marketing.
 
-![SoftTools AI Folders Sidebar Panel](public/images/product/sidebar-panel.png)
 
 ---
 
